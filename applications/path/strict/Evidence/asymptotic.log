@@ -1,0 +1,8 @@
+three exact flattenings and six mutations checked
+AM exact shared-vector success exponent [2.3466505242986 +/- 6.35e-15] middle entropy ceiling [1.9588685343294 +/- 5.53e-15]
+alignment decay rate [0.53051471669878 +/- 2.03e-16]
+AT exact shared-vector success exponent [3.0717906830680 +/- 1.02e-14] middle entropy ceiling [2.0007591669678 +/- 1.84e-14]
+alignment decay rate [0.65207669657969 +/- 3.15e-15]
+required AT intersection-rate sum [0.046254203328473 +/- 4.10e-17]
+one-copy Lean bound [2.08944228390540 +/- 1.76e-15]
+two-copy Lean floor [4.44796018113863 +/- 1.05e-15]

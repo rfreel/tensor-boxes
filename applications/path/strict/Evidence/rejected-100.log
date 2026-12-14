@@ -1,0 +1,8 @@
+Solution.lean:7:2: error: Tactic `decide` proved that the proposition
+  have w := output fA fB fC fD;
+  have n := dot w w;
+  have p := purity (cut w 4 64);
+  have q := purity (cut w 16 16);
+  have r := purity (transpose (cut w 64 4));
+  n > 0 ∧ 100 * p * q * r < n ^ 6
+is false
