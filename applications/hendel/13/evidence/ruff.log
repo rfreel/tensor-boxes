@@ -1,0 +1,6 @@
+discover.py:78:13: C408 Unnecessary `dict()` call (rewrite as a literal)
+discover.py:90:12: C408 Unnecessary `dict()` call (rewrite as a literal)
+discover.py:139:12: C408 Unnecessary `dict()` call (rewrite as a literal)
+discover.py:181:20: C408 Unnecessary `dict()` call (rewrite as a literal)
+Found 4 errors.
+4 unsafe fixes available with `--fix --unsafe-fixes`.

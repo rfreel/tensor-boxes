@@ -1,0 +1,45 @@
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+git version 2.56.1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+✔ [2/6] Built WindowSpec (847ms)
+⚠ [4/6] Built Challenge (336ms)
+warning: Challenge.lean:5:8: declaration uses `sorry`
+Build completed successfully (6 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Runs.hendel13, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Proof13
+✔ [4/26] Built Spec (396ms)
+✔ [6/26] Built Solution (2.3s)
+✔ [8/26] Built ExactProof (1.4s)
+✔ [10/26] Built WindowProof (552ms)
+✔ [12/26] Built Markers (1.6s)
+✔ [14/26] Built Generated (304ms)
+✔ [16/26] Built Witness (2.3s)
+✔ [18/26] Built Algebra (400ms)
+✔ [20/26] Built Seed (1.8s)
+✔ [22/26] Built Lift (702ms)
+✔ [24/26] Built Proof13 (606ms)
+Build completed successfully (26 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Runs.hendel13, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Proof13
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 1872 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 1871 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 1871 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

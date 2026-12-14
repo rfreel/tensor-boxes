@@ -1,0 +1,21 @@
+{'sync': 'm-1', 'stable_predicates': [6, 9], 'phase': (1, -1, 1, 0), 'alignment_mask': 2, 'word_counts': [2], 'key': 1, 'seed_constant': True, 'normalized': 1}
+discover.py: OK
+Generated.lean: OK
+candidates.json: OK
+Challenge.lean: OK
+ExactProof.lean: OK
+Markers.lean: OK
+Solution.lean: OK
+Spec.lean: OK
+WindowProof.lean: OK
+WindowSpec.lean: OK
+Witness.lean: OK
+lakefile.toml: OK
+lean-toolchain: OK
+comparator.json: OK
+lake-manifest.json: OK
+boxes.py: OK
+symbolic.py: OK
+zwicky.py: OK
+raw1 reproduced
+raw2 reproduced
