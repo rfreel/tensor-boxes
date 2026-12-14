@@ -1,0 +1,11 @@
+source sample True 1258 ['BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD/Proof.lean', 'BusyBeaver/BB6/Halt/M_1RB0RA_1LC0RE_1LD0LC_1RA1LE_1LC0LF_0RAHHH.lean', 'BusyBeaver/BB6/NonHalt/M_1RBHHH_0RC1LF_1LC1LD_1RE0RA_0RD1RF_0LD0LF.lean']
+source sample False 54 ['BusyBeaver/BB6/A6/Cert.lean', 'BusyBeaver/BB6/A6/Entry5.lean', 'BusyBeaver/BB6/blog/js/tm_inspector.js']
+prefix checks agree 58500 50477 (350, 77031)
+Bend residue masks and counterexamples agree
+Lean machine roundtrip 1RB0RC_1LC0LD_1RA1RC_1RA1LE_0LB1RE_HHH1RA
+Lean machine roundtrip 1RB0RC_1LC1RD_1RA1LE_1LA0RD_0LE1RF_1LBHHH
+distinct 692 category memberships 693
+1RB0RB_1LC1RA_0LF0LD_1LE1RB_1RA1LC_HHH1LA ['Accelerations/SegmentedReduction', 'Accelerations/WordRunReduction']
+Halt 38 certified 0
+NonHalt 194 certified 2
+Accelerations 460 certified 0

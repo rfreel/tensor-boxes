@@ -1,0 +1,32 @@
+Spec.lean: OK
+Model.lean: OK
+Trials.lean: OK
+Scan.bend: OK
+scan.mjs: OK
+discover.mjs: OK
+generate.py: OK
+bb.cpp: OK
+machines: OK
+scope: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Spec replay passed
+Model replay passed
+'noPeriodicSafety' depends on axioms: [propext, Quot.sound]
+Barrier replay passed
+'noSemi' depends on axioms: [propext, Quot.sound]
+Semi replay passed
+'safe1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'safe2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows replay passed
+'third' depends on axioms: [propext, Quot.sound]
+Third replay passed
+'beaver_math_olympiad_problem_4' depends on axioms: [propext, Quot.sound]
+Fourth replay passed
+'beaver_math_olympiad_problem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact replay passed
+'third' depends on axioms: [propext, Quot.sound]
+'beaver_math_olympiad_problem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'beaver_math_olympiad_problem_4' depends on axioms: [propext, Quot.sound]
+Solution replay passed
+  obs1 (0, fun x => false) ∈ R1 ∧ R1.all (legal1 M1 R1) = true
+is false
