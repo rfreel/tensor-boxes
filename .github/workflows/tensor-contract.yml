@@ -1,6 +1,7 @@
 name: Tensor-Contract v1
 on:
   push:
+    branches: [main]
   pull_request:
   merge_group:
 permissions:
@@ -33,6 +34,10 @@ jobs:
           elif [[ "$GITHUB_EVENT_NAME" != push ]]; then
             exit 1
           fi
+      - name: Check policy and signature controls
+        run: |
+          python3 tensor/v1/test_guard.py
+          python3 tensor/admin/test_release.py
       - name: Install pinned Lean release
         run: |
           set -euo pipefail
