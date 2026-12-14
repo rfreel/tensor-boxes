@@ -1,0 +1,31 @@
+name: Frame C integrity
+on:
+  push:
+    branches: [main, frame-c]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify prior ledger prefix and frozen challenges
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            python3 harness/check.py
+          else
+            python3 harness/check.py "$BEFORE"
+          fi
+          python3 harness/ledger.py rebuild
+          git diff --exit-code -- ledger/summaries
+          test -z "$(git status --porcelain -- ledger/summaries)"
+      - name: Check controls and budget in disposable copies
+        run: python3 harness/tests.py

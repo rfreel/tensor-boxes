@@ -1,5 +1,7 @@
 # Tensor boxes | v0.1.0
 
+[Frame C factory and review guide](lean/docs/frame-c.md) · [Conjecture ledger](LEDGER.md)
+
 One Git history for the tensor-box, invariant-discovery and descent projects.
 The original projects remain independently runnable. Each retains its own
 Lean module names, inputs, frozen experiments, logs and local instructions.

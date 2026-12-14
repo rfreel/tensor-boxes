@@ -1,0 +1,8 @@
+challenge write probe EACCES
+✔ [2/13] Built Algebra (200ms)
+⚠ [4/13] Built Challenge (200ms)
+warning: Challenge.lean:7:8: declaration uses `sorry`
+✔ [7/13] Built Seed (236ms)
+✔ [9/13] Built Lift (204ms)
+✔ [11/13] Built Solution (317ms)
+Build completed successfully (13 jobs).

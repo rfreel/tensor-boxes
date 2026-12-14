@@ -1,0 +1,4 @@
+challenge write probe EACCES
+bwrap: setting up uid map: Operation not permitted
+error: Child exited with 1
+Resolving dependencies

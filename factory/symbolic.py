@@ -191,28 +191,39 @@ def nodes(t):
 def leaves(t):
     return [a.value for a in nodes(t) if not a.edges]
 
+
 class QuotientBackend:
-    finite=staticmethod(Box.solve)
+    finite = staticmethod(Box.solve)
+
     @staticmethod
-    def linear(observations,actions):
+    def linear(observations, actions):
         """Least invariant rational row space. Its kernel identifies equivalent inputs."""
         from fractions import Fraction
+
         def row(v):
-            if any(type(z) not in (int,Fraction) for z in v):raise ValueError("exact coordinates required")
-            return tuple(map(Fraction,v))
-        q=list(map(row,observations))
-        n=len(q[0])
-        A=[list(map(row,a)) for a in actions]
-        if not n or any(len(v)!=n for v in q) or any(len(a)!=n or any(len(r)!=n for r in a) for a in A):
-            raise ValueError('shape')
-        basis={}
+            if any(type(z) not in (int, Fraction) for z in v):
+                raise ValueError("exact coordinates required")
+            return tuple(map(Fraction, v))
+
+        q = list(map(row, observations))
+        n = len(q[0])
+        A = [list(map(row, a)) for a in actions]
+        if (
+            not n
+            or any(len(v) != n for v in q)
+            or any(len(a) != n or any(len(r) != n for r in a) for a in A)
+        ):
+            raise ValueError("shape")
+        basis = {}
         while q:
-            v=q.pop()
+            v = q.pop()
             for p in sorted(basis):
-                v=tuple(x-v[p]*y for x,y in zip(v,basis[p]))
-            if not any(v):continue
-            p=next(i for i,x in enumerate(v) if x)
-            v=tuple(x/v[p] for x in v)
-            basis[p]=v
-            for a in A:q.append(tuple(sum(x*y for x,y in zip(v,col)) for col in zip(*a)))
+                v = tuple(x - v[p] * y for x, y in zip(v, basis[p]))
+            if not any(v):
+                continue
+            p = next(i for i, x in enumerate(v) if x)
+            v = tuple(x / v[p] for x in v)
+            basis[p] = v
+            for a in A:
+                q.append(tuple(sum(x * y for x, y in zip(v, col)) for col in zip(*a)))
         return tuple(basis[p] for p in sorted(basis))

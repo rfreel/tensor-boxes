@@ -143,25 +143,37 @@ def check():
 if __name__ == "__main__":
     check()
 
+
 @dataclass(frozen=True)
 class WirePlan:
     """Simultaneous disjoint pairs of (tensor number, port number)."""
+
     pairs: tuple
-    def run(self,*ts):
-        ports={(j,i):p for j,t in enumerate(ts) for i,p in enumerate(t.ports)}
-        tied={}
-        for i,(l,r) in enumerate(self.pairs):
-            if l==r or l in tied or r in tied or l not in ports or r not in ports:
+
+    def run(self, *ts):
+        ports = {(j, i): p for j, t in enumerate(ts) for i, p in enumerate(t.ports)}
+        tied = {}
+        for i, (l, r) in enumerate(self.pairs):
+            if l == r or l in tied or r in tied or l not in ports or r not in ports:
                 raise ValueError("invalid endpoint")
-            a,d,v=ports[l]
-            if ports[r]!=(a,d,-v):raise ValueError("incompatible endpoints")
-            tied[l]=tied[r]=i
-        free=[p for p in ports if p not in tied]
+            a, d, v = ports[l]
+            if ports[r] != (a, d, -v):
+                raise ValueError("incompatible endpoints")
+            tied[l] = tied[r] = i
+        free = [p for p in ports if p not in tied]
+
         def cell(ix):
-            coords=dict(zip(free,ix,strict=True))
-            acc=Fraction(0)
-            for ks in product(*(range(ports[l][1]) for l,r in self.pairs)):
-                coords.update({p:ks[j] for p,j in tied.items()})
-                acc+=prod(t.at(*(coords[j,i] for i in range(len(t.ports)))) for j,t in enumerate(ts))
+            coords = dict(zip(free, ix, strict=True))
+            acc = Fraction(0)
+            for ks in product(*(range(ports[l][1]) for l, r in self.pairs)):
+                coords.update({p: ks[j] for p, j in tied.items()})
+                acc += prod(
+                    t.at(*(coords[j, i] for i in range(len(t.ports))))
+                    for j, t in enumerate(ts)
+                )
             return acc
-        return Tensor(tuple(ports[p] for p in free),tuple(cell(ix) for ix in product(*(range(ports[p][1]) for p in free))))
+
+        return Tensor(
+            tuple(ports[p] for p in free),
+            tuple(cell(ix) for ix in product(*(range(ports[p][1]) for p in free))),
+        )

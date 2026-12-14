@@ -1,0 +1,4 @@
+challenge write probe EACCES
+error: Challenge and solution theorem statement do not match: 'Runs.target'
+challenge write probe EACCES
+error: Illegal axiom detected: 'Runs.forged'

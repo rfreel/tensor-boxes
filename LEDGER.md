@@ -10,3 +10,6 @@ Empirical failures concern candidates unless Lean checks a negation.
 | 3 | pulse | Quarantined | heldout_pass |
 | 7 | pulse | Staging | staged |
 | 8 | pulse_delayed | Open | freeze |
+| 9 | pulse_delayed | Proposed | proposal |
+| 16 | pulse_delayed | Quarantined | refutation_requested |
+| 18 | pulse_delayed | Staging | staged |
