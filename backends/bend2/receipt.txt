@@ -1,0 +1,12 @@
+bend 2.0.41
+ALL PROOFS CHECK
+ALL PROOFS CHECK
+In main:
+forged proof rejected
+ALL PROOFS CHECK
+ALL PROOFS CHECK
+median_ms 6.690655000000021
+    assert got==list(w)
+incorrect tensor rejected
+median_ms 6.908699999999996
+entries 256 inverse purity product 89.29049450863677
