@@ -1,0 +1,2 @@
+'noSingle' depends on axioms: [propext, Quot.sound]
+replayed

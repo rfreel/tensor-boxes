@@ -1,0 +1,2 @@
+'Alternative.failure' does not depend on any axioms
+'failure' depends on axioms: [propext, Quot.sound]
