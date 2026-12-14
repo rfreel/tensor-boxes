@@ -1,0 +1,1 @@
+-- Aggregator for independent proved projects. Replay each through its own manifest.

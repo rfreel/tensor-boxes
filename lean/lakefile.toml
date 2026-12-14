@@ -1,0 +1,13 @@
+name = "tensor_boxes"
+defaultTargets = ["Lib"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Lib"
+srcDir = "lib"
+
+[[lean_lib]]
+name = "Proved"
