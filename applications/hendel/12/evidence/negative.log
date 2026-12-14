@@ -1,0 +1,23 @@
+✔ [2/20] Built Spec (393ms)
+✔ [4/20] Built WindowSpec (375ms)
+✔ [6/20] Built Solution (1.9s)
+✔ [8/20] Built ExactProof (1.1s)
+✔ [10/20] Built WindowProof (358ms)
+✔ [12/20] Built Markers (1.0s)
+✔ [14/20] Built Witness (3.5s)
+✔ [16/20] Built Exclude (4.4s)
+✔ [18/20] Built SquareProof (242ms)
+Build completed successfully (20 jobs).
+error: Challenge and solution theorem statement do not match: 'Runs.hendel12'
+✔ [2/20] Built WindowSpec (284ms)
+✔ [4/20] Built Spec (317ms)
+✔ [6/20] Built Solution (1.2s)
+✔ [8/20] Built ExactProof (916ms)
+✔ [10/20] Built WindowProof (343ms)
+✔ [12/20] Built Markers (1.1s)
+✔ [14/20] Built Witness (1.8s)
+✔ [16/20] Built Exclude (2.8s)
+⚠ [18/20] Built SquareProof (289ms)
+warning: SquareProof.lean:16:8: declaration uses `sorry`
+Build completed successfully (20 jobs).
+error: Illegal axiom detected: 'sorryAx'

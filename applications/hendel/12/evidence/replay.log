@@ -1,0 +1,24 @@
+ExactProof.lean: OK
+Solution.lean: OK
+Spec.lean: OK
+SquareChallenge.lean: OK
+WindowProof.lean: OK
+WindowSpec.lean: OK
+lean-toolchain: OK
+comparator.json: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+'Runs.hendel12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.powerSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.nearSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.plusSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec kernel replay passed
+WindowSpec kernel replay passed
+Solution kernel replay passed
+ExactProof kernel replay passed
+WindowProof kernel replay passed
+Markers kernel replay passed
+Witness kernel replay passed
+Exclude kernel replay passed
+SquareProof kernel replay passed
