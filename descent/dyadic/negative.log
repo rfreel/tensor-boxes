@@ -1,0 +1,4 @@
+Bad.lean:7:48: error: Tactic `decide` proved that the proposition
+  ∀ (a : S), col (d.r a) = !col (d.l a)
+is false
+'certified' depends on axioms: [propext, sorryAx, Quot.sound]
