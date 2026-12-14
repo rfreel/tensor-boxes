@@ -1,0 +1,82 @@
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+git version 2.56.1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+✔ [2/10] Built Syntax (233ms)
+✔ [4/10] Built Spec (301ms)
+✔ [6/10] Built Learned (283ms)
+⚠ [8/10] Built Challenge (294ms)
+warning: Challenge.lean:5:8: declaration uses `sorry`
+warning: Challenge.lean:6:8: declaration uses `sorry`
+warning: Challenge.lean:7:8: declaration uses `sorry`
+warning: Challenge.lean:8:8: declaration uses `sorry`
+warning: Challenge.lean:9:8: declaration uses `sorry`
+warning: Challenge.lean:10:8: declaration uses `sorry`
+warning: Challenge.lean:11:8: declaration uses `sorry`
+warning: Challenge.lean:12:8: declaration uses `sorry`
+warning: Challenge.lean:13:8: declaration uses `sorry`
+warning: Challenge.lean:14:8: declaration uses `sorry`
+warning: Challenge.lean:15:8: declaration uses `sorry`
+warning: Challenge.lean:16:8: declaration uses `sorry`
+warning: Challenge.lean:17:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:19:8: declaration uses `sorry`
+warning: Challenge.lean:20:8: declaration uses `sorry`
+warning: Challenge.lean:21:8: declaration uses `sorry`
+warning: Challenge.lean:22:8: declaration uses `sorry`
+warning: Challenge.lean:23:8: declaration uses `sorry`
+warning: Challenge.lean:24:8: declaration uses `sorry`
+warning: Challenge.lean:25:8: declaration uses `sorry`
+warning: Challenge.lean:26:8: declaration uses `sorry`
+warning: Challenge.lean:27:8: declaration uses `sorry`
+warning: Challenge.lean:28:8: declaration uses `sorry`
+warning: Challenge.lean:29:8: declaration uses `sorry`
+warning: Challenge.lean:30:8: declaration uses `sorry`
+warning: Challenge.lean:31:8: declaration uses `sorry`
+warning: Challenge.lean:32:8: declaration uses `sorry`
+warning: Challenge.lean:33:8: declaration uses `sorry`
+warning: Challenge.lean:34:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+warning: Challenge.lean:36:8: declaration uses `sorry`
+warning: Challenge.lean:37:8: declaration uses `sorry`
+warning: Challenge.lean:38:8: declaration uses `sorry`
+warning: Challenge.lean:39:8: declaration uses `sorry`
+warning: Challenge.lean:40:8: declaration uses `sorry`
+warning: Challenge.lean:41:8: declaration uses `sorry`
+warning: Challenge.lean:42:8: declaration uses `sorry`
+warning: Challenge.lean:43:8: declaration uses `sorry`
+warning: Challenge.lean:44:8: declaration uses `sorry`
+warning: Challenge.lean:45:8: declaration uses `sorry`
+warning: Challenge.lean:46:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:48:8: declaration uses `sorry`
+Build completed successfully (10 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Power2.valid, Power4.valid, Power7.valid, Warp.valid, B144K59.ok, B144K59.degree, B144K59.tree, B144K59.upper, B144K1.ok, B144K1.degree, B144K1.tree, B144K1.partialResult, B144K1.needed, B144K1.nonempty, B104K4.ok, B104K4.degree, B104K4.tree, B104K4.upper, B104K1.ok, B104K1.degree, B104K1.tree, B104K1.partialResult, B104K1.needed, B104K1.nonempty, B174K6.ok, B174K6.degree, B174K6.tree, B174K6.upper, B174K4.ok, B174K4.degree, B174K4.tree, B174K4.partialResult, B174K4.needed, B174K4.nonempty, B92K32.ok, B92K32.degree, B92K32.tree, B92K32.upper, B92K1.ok, B92K1.degree, B92K1.tree, B92K1.partialResult, B92K1.needed, B92K1.nonempty, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Answers
+✔ [8/14] Built Kernel (202ms)
+✔ [10/14] Built Sound (251ms)
+✔ [12/14] Built Answers (655ms)
+Build completed successfully (14 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Power2.valid, Power4.valid, Power7.valid, Warp.valid, B144K59.ok, B144K59.degree, B144K59.tree, B144K59.upper, B144K1.ok, B144K1.degree, B144K1.tree, B144K1.partialResult, B144K1.needed, B144K1.nonempty, B104K4.ok, B104K4.degree, B104K4.tree, B104K4.upper, B104K1.ok, B104K1.degree, B104K1.tree, B104K1.partialResult, B104K1.needed, B104K1.nonempty, B174K6.ok, B174K6.degree, B174K6.tree, B174K6.upper, B174K4.ok, B174K4.degree, B174K4.tree, B174K4.partialResult, B174K4.needed, B174K4.nonempty, B92K32.ok, B92K32.degree, B92K32.tree, B92K32.upper, B92K1.ok, B92K1.degree, B92K1.tree, B92K1.partialResult, B92K1.needed, B92K1.nonempty, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Answers
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 2786 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 2785 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2785 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

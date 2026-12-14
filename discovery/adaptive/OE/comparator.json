@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Answers",
+  "theorem_names": [
+    "A047618.result",
+    "A270682.result",
+    "A273489.result",
+    "A267681.result",
+    "A360278.result",
+    "A153367.result",
+    "A153367odd.result",
+    "inhabitedSource",
+    "original"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

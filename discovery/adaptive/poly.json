@@ -1,0 +1,55 @@
+{
+  "Power2": {
+    "rules": [
+      "x0 ^ 2 - x1"
+    ],
+    "degree": 2,
+    "trace": [
+      [
+        "x0**2 - x1"
+      ]
+    ]
+  },
+  "Power4": {
+    "rules": [
+      "x0 ^ 4 - x1"
+    ],
+    "degree": 4,
+    "trace": [
+      [
+        "x0**4 - x1"
+      ]
+    ]
+  },
+  "Power7": {
+    "rules": [
+      "x0 ^ 7 - x1"
+    ],
+    "degree": 7,
+    "trace": [
+      [
+        "x0**7 - x1"
+      ]
+    ]
+  },
+  "Warp": {
+    "rules": [
+      "k * x1 + x0 ^ 3 - 3 * x0 ^ 2 * x1 ^ 2 + 3 * x0 * x1 ^ 4 - x1 ^ 6 - x2"
+    ],
+    "degree": 6,
+    "trace": [
+      [
+        "k*x1 + x0**3 - 3*x0**2*x1**2 + 3*x0*x1**4 - x1**6 - x2"
+      ]
+    ]
+  },
+  "Break": {
+    "rules": [],
+    "degree": null,
+    "trace": [
+      [
+        "x0**2 - x1"
+      ]
+    ]
+  }
+}

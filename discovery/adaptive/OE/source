@@ -1,0 +1,5 @@
+def Good (m : Nat) := m%8 = 0 ∨ m%8 = 2 ∨ m%8 = 5
+def ListsResidues (a : Nat → Nat) :=
+  a 0 = 0 ∧ ∀ n, Good (a n) ∧ a n < a (n+1) ∧
+    ∀ m, Good m → a n < m → a (n+1) ≤ m
+def direct (n : Nat) := 8*n/3

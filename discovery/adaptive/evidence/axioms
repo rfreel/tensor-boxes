@@ -1,0 +1,44 @@
+'Power2.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Power4.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Power7.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Warp.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B144K59.ok' does not depend on any axioms
+'B144K59.degree' depends on axioms: [propext, Quot.sound]
+'B144K59.tree' depends on axioms: [propext]
+'B144K59.upper' depends on axioms: [propext, Quot.sound]
+'B144K1.ok' does not depend on any axioms
+'B144K1.degree' depends on axioms: [propext, Quot.sound]
+'B144K1.tree' depends on axioms: [propext]
+'B144K1.partialResult' depends on axioms: [propext, Quot.sound]
+'B144K1.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B144K1.nonempty' depends on axioms: [propext]
+'B104K4.ok' does not depend on any axioms
+'B104K4.degree' depends on axioms: [propext, Quot.sound]
+'B104K4.tree' depends on axioms: [propext]
+'B104K4.upper' depends on axioms: [propext, Quot.sound]
+'B104K1.ok' does not depend on any axioms
+'B104K1.degree' depends on axioms: [propext, Quot.sound]
+'B104K1.tree' depends on axioms: [propext]
+'B104K1.partialResult' depends on axioms: [propext, Quot.sound]
+'B104K1.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B104K1.nonempty' depends on axioms: [propext]
+'B174K6.ok' does not depend on any axioms
+'B174K6.degree' depends on axioms: [propext, Quot.sound]
+'B174K6.tree' depends on axioms: [propext]
+'B174K6.upper' depends on axioms: [propext, Quot.sound]
+'B174K4.ok' does not depend on any axioms
+'B174K4.degree' depends on axioms: [propext, Quot.sound]
+'B174K4.tree' depends on axioms: [propext]
+'B174K4.partialResult' depends on axioms: [propext, Quot.sound]
+'B174K4.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B174K4.nonempty' depends on axioms: [propext]
+'B92K32.ok' does not depend on any axioms
+'B92K32.degree' depends on axioms: [propext, Quot.sound]
+'B92K32.tree' depends on axioms: [propext]
+'B92K32.upper' depends on axioms: [propext, Quot.sound]
+'B92K1.ok' does not depend on any axioms
+'B92K1.degree' depends on axioms: [propext, Quot.sound]
+'B92K1.tree' depends on axioms: [propext]
+'B92K1.partialResult' depends on axioms: [propext, Quot.sound]
+'B92K1.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B92K1.nonempty' depends on axioms: [propext]
