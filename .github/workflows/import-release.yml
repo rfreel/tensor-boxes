@@ -1,37 +1,44 @@
-name: Import verified tensor boxes release
+name: Check imported release from a clean GitHub checkout
 on:
   push:
     branches: ['archive/v0.1.0']
-    paths: ['release/READY']
 permissions:
   contents: write
 jobs:
-  import:
-    if: github.repository == 'rfreel/tensor-boxes'
+  verify:
+    if: github.repository == 'rfreel/tensor-boxes' && github.event.before == '1f1235d3c9769725b79effa22136766f0c82a1d5'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
-      - name: Verify the original objects and fast-forward main with an import merge
+      - name: Check main, history and tag objects and record only on the archive branch
         shell: bash
         run: |
           set -euo pipefail
-          bundle="$RUNNER_TEMP/release.bundle"
-          cat release/part-* | base64 --decode > "$bundle"
-          echo "a6adc88b81b96273c6cc75ae9c7e38b44fc9a8f203df8156c6127b24f1baa80a  $bundle" | sha256sum -c -
-          git bundle verify "$bundle"
-          git fetch --no-tags "$bundle" refs/heads/main:refs/remotes/release/main 'refs/tags/*:refs/tags/*'
-          original=0d94cedb2e57b92653e4ff463cdf4b5c9d913176
-          initial=851642491313d2ebd2f8d6170c97054c38bec306
-          tree=7a62845963ccecbba95d7d0519bae5e7c932ad34
-          test "$(git rev-parse refs/remotes/release/main)" = "$original"
-          test "$(git rev-parse "$original^{tree}")" = "$tree"
-          test "$(git rev-parse origin/main)" = "$initial"
-          git for-each-ref --format='%(objectname) %(refname)' refs/tags | sha256sum | grep '^37d46ae20eeb3cca59fc858db8f6e5a301964a5a22ba185ce205bff9d4e3a58d '
+          release=0d94cedb2e57b92653e4ff463cdf4b5c9d913176
+          test "$(git rev-parse HEAD)" = b563363578e74f00fd1d557e1345674a50b6c649
+          test "$(git rev-parse HEAD^{tree})" = 7a62845963ccecbba95d7d0519bae5e7c932ad34
+          test "$(git rev-parse v0.1.0^{commit})" = "$release"
+          git merge-base --is-ancestor "$release" HEAD
           git fsck --full --strict
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          merge=$(git commit-tree "$tree" -p "$initial" -p "$original" -m 'Import complete tensor-boxes v0.1.0 history')
-          git push --atomic origin "$merge:refs/heads/main" 'refs/tags/*:refs/tags/*'
+          git for-each-ref --format='%(objectname) %(refname)' refs/tags | sha256sum | grep '^37d46ae20eeb3cca59fc858db8f6e5a301964a5a22ba185ce205bff9d4e3a58d '
+          test "$(git rev-list --count "$release")" = 25
+          test "$(git ls-files | wc -l)" = 2559
+          {
+            echo 'PASS | clean checkout and git fsck --full --strict'
+            echo "Main $(git rev-parse HEAD)"
+            echo "Tree $(git rev-parse HEAD^{tree})"
+            echo "Original commits $(git rev-list --count "$release")"
+            echo "Tracked files $(git ls-files | wc -l)"
+            echo "Tags $(git tag -l | wc -l)"
+            echo "Run https://github.com/rfreel/tensor-boxes/actions/runs/$GITHUB_RUN_ID"
+            git for-each-ref --format='%(objectname) %(refname)' refs/tags
+          } > "$RUNNER_TEMP/verified"
+          git checkout --detach "$GITHUB_SHA"
+          cp "$RUNNER_TEMP/verified" release/verified.txt
+          git add release/verified.txt
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record independent release checkout and tag verification'
+          git push origin HEAD:refs/heads/archive/v0.1.0
