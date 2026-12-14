@@ -1,0 +1,89 @@
+{
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "files": {
+    "build.py": "4d59a34f46e82d9d2f8f59810a39bec9faacb41beee793263db4e22ff410949f",
+    "extras": "0669f33c6543b236faed944c8bbfdc33e134d0a4f4ebbb42cbda9c841abc977e",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "names": "493f9f3ef6a96720d92b4be8ced8a1382bb916eb7e29d2ef52c485df577b02c8",
+    "nano.json": "60b923b7d7a2aeaa1d4d7230dcc3381951e0f125cd1c7fcb139109e9cda913c4",
+    "replay.py": "3674c98f2543090fba10598b724297e000f6b54589ac73c6939dc83cac8dd590",
+    "solver.jsonl": "95f484b471beeccf7829e23ecfb6e17b8f8508f794154cccc4db9af9feccf251",
+    "src/Five.lean": "0f86e53acb982de233093a9b3ce705def38823a10e0d0423397b0d2960a3410c",
+    "src/Gate.lean": "eceefdf0c81cf01f1e9526e5ded2e85015799e683abf724373cd3797ce6cc307",
+    "src/Negative.lean": "47cfa2cffa3be0406731e9d13163c9274c9abb451a5592f5ac1c9d775b653769",
+    "src/Negative.txt": "40fd7c17949d0f3465962d156ee93de0fb921067494da612e1a6561e92a23719",
+    "src/Positive.lean": "127384a2260e649b4c46cc12d97fea633b9354cf822c6c7e4509e342a392974d",
+    "src/Positive.txt": "ad4aa04cac7f9f62d9538619f45708c550238437ad47762d8c39250c2b25f659",
+    "verify.py": "8ab7cfcf5ba39b0dee2144213226c67fd3bf2c3ef4faae6d7d7ad6cf974ad5c5"
+  },
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "objectives": {
+    "A": "uniform digit criterion for every b,m>=2",
+    "B": "minimal affine observable quotient",
+    "C": "sound enumeration and relative completeness",
+    "D": "minimum for base 104",
+    "E": "accepted implies exact signed proposition"
+  },
+  "profile": "development-replay-only",
+  "promotion": "requires external independent execution",
+  "required": [
+    "frozen",
+    "isolated",
+    "comparator1",
+    "comparator2",
+    "leanDefault",
+    "paranoid",
+    "lean4lean",
+    "nanoda",
+    "conLeche",
+    "conRon",
+    "trueKilled",
+    "axiomKilled",
+    "axiomAudit",
+    "independent",
+    "custody"
+  ],
+  "tasks": {
+    "09d4552d3cbe29b5b1831180aaec0b97647cc5679b749b14ca0e5fd0b7f55d65": {
+      "certificate": "cert111",
+      "family": "digit",
+      "side": "prove"
+    },
+    "1832327e731d44ab1da5fd0a5d50373e7d31ebbb67381c3f00ab920f09f39fd5": {
+      "certificate": "cert107",
+      "family": "digit",
+      "side": "prove"
+    },
+    "3f0db4c25fb7433b56a0b76b1c97885f7703aea852202bc4b977b9a91547190c": {
+      "certificate": "Positive.cert",
+      "family": "clock",
+      "side": "prove"
+    },
+    "4489297f4f5e3f36a2084557eaab5e92eb359672e738556a6e29c1dd8b996037": {
+      "certificate": "cert103",
+      "family": "digit",
+      "side": "prove"
+    },
+    "83b0b22c166f6b8aaed5f8fa8630ac412677f51ba5a6de1efc8082038211810c": {
+      "certificate": "cert106",
+      "family": "digit",
+      "side": "prove"
+    },
+    "dd2c0f579fdac076359138009ecd3ba021e09ccb53a3f597c8ae1180029d7b71": {
+      "certificate": "Negative.cert",
+      "family": "clock",
+      "side": "refute"
+    },
+    "df1f55aa1bfccb869764e4d36cc2fca62be2c01dc06749654f04be085b8da5a2": {
+      "certificate": "cert101",
+      "family": "digit",
+      "side": "prove"
+    }
+  },
+  "unknown": "unsolved",
+  "version": "tensor-boxes/1.0"
+}
