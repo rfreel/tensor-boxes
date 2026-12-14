@@ -1,0 +1,11 @@
+# Tensor Boxes
+
+> Independently runnable tensor-box, invariant-discovery, and descent experiments. Documentation does not grant proof-promotion authority.
+
+## Documentation
+
+- [Overview](./index.html): map of the Git repository.
+- [Getting started](./getting-started.html): baseline checks and focused replay.
+- [Architecture](./architecture.html): rational tensors, search, and certificates.
+- [Verification](./verification.html): integrity, proof replay, and promotion.
+- [Onboarding](./onboarding.html): begin an experiment without changing the baseline.

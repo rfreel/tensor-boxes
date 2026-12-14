@@ -1,0 +1,10 @@
+# Tensor Boxes
+
+> Independently runnable tensor-box, invariant-discovery, and descent experiments. The root AGENTS.md and proof gates remain authoritative.
+
+## Documentation
+
+- [Repository wiki](wiki/index.md): start here.
+- [Deep Wiki setup](wiki/README.md): pinned plugin and preview commands.
+- [Project index](docs/index.md): imported packages and source locations.
+- [Release checks](docs/checks.md): results and scope of the archive validation.
