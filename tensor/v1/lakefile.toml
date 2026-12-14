@@ -1,0 +1,8 @@
+name = "tensor"
+defaultTargets = ["Bundle"]
+
+[[lean_lib]]
+name = "Bundle"
+
+[[lean_lib]]
+name = "Challenge"

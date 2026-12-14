@@ -1,0 +1,64 @@
+name: Tensor-Contract v1
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Tensor-Contract v1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Enforce protected paths from the baseline
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" =~ ^[0-9a-f]{40}$ && ! "$BEFORE" =~ ^0+$ ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" != refs/heads/main ]]; then
+              BEFORE=$(git rev-parse refs/remotes/origin/main)
+            fi
+            git cat-file -e "$BEFORE^{commit}"
+            if git cat-file -e "$BEFORE:tensor/v1/guard.py"; then
+              git show "$BEFORE:tensor/v1/guard.py" | python3 -I - "$BEFORE" HEAD
+            else
+              echo "Initial installation requires separate administrator review."
+            fi
+          elif [[ "$GITHUB_EVENT_NAME" != push ]]; then
+            exit 1
+          fi
+      - name: Check policy and signature controls
+        run: |
+          python3 tensor/v1/test_guard.py
+          python3 tensor/admin/test_release.py
+      - name: Install pinned Lean release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap zstd
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o lean.tar.zst
+          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst' | sha256sum -c -
+          mkdir verified-lean
+          tar --zstd -xf lean.tar.zst --strip-components=1 -C verified-lean
+          echo "$RUNNER_TEMP/verified-lean/bin" >> "$GITHUB_PATH"
+      - name: Build pinned checkers with explicit mismatch errors
+        run: |
+          set -euo pipefail
+          bash tensor/v1/build-checkers.sh "$RUNNER_TEMP/checkers"
+          echo "REBUILT=$RUNNER_TEMP/checkers" >> "$GITHUB_ENV"
+      - name: Require every mechanical gate
+        run: bash tensor/v1/ci.sh "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tensor-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
