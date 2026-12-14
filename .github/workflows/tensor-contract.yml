@@ -44,6 +44,11 @@ jobs:
           mkdir verified-lean
           tar --zstd -xf lean.tar.zst --strip-components=1 -C verified-lean
           echo "$RUNNER_TEMP/verified-lean/bin" >> "$GITHUB_PATH"
+      - name: Build pinned checkers with explicit mismatch errors
+        run: |
+          set -euo pipefail
+          bash tensor/v1/build-checkers.sh "$RUNNER_TEMP/checkers"
+          echo "REBUILT=$RUNNER_TEMP/checkers" >> "$GITHUB_ENV"
       - name: Require every mechanical gate
         run: bash tensor/v1/ci.sh "$RUNNER_TEMP/evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
