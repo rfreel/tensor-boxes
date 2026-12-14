@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Bundle",
+  "theorem_names": [
+    "Gate.sound",
+    "Gate.exclusive",
+    "Gate.mandatory",
+    "Gate.failClosed",
+    "Gate.feasible",
+    "Gate.acceptedSound",
+    "Gate.noRegression",
+    "Positive.cert",
+    "Negative.cert",
+    "cert101",
+    "cert103",
+    "cert106",
+    "cert107",
+    "cert111"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
