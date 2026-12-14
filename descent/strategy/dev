@@ -1,0 +1,1 @@
+[{"group": "reencoded", "target": "overlap", "obs": [0, 1, 2], "rules": [[[0, 1, 2], [1, 2, 0], [1, 2, 0], [2, 0, 1]]]}, {"group": "constant", "target": "overlap", "obs": [0, 1], "rules": [[[0, 1], [0, 1]]]}]

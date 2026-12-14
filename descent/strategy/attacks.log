@@ -1,0 +1,8 @@
+rank 4535b58ca174f3a11208d286c4620483df3440449186e0cd767d5a4a793def3f Bad.lean:30:53: error: omega could not prove the goal:
+y 369178b5ccfeaaf084e0e0eb09c37f17aa271813e1b80a7c252460cbc8c39262 Bad.lean:34:32: error: omega could not prove the goal:
+x 7375d1a38fe13a8c7b64f6368c1fa25d115dc60778a04a7534c060965d9519c8 Bad.lean:37:49: error: omega could not prove the goal:
+sample 104694104268819c556543bc03e594d048350537980fa3cbfa5ff0646a2dcdf3 Bad.lean:37:49: error: omega could not prove the goal:
+wait 7b9949895943978634aaf817f7bdd0ab1e3c396d4afb54f93b74292a4ff38160 Bad.lean:26:30: error: Tactic `decide` proved that the proposition
+next 2e4034eca56432e8aef0737d2a8e628699c3c7a61ea9b7935a00423dcb650960 Bad.lean:26:10: error: Tactic `decide` proved that the proposition
+pull 6f6e5fc3d543c3f5c909d74ddf7b1c00f4c2f0b613f842f462f697423e12243f Bad.lean:17:46: error: Tactic `decide` failed to reduce
+changed theorem modulus d4992c7cee06c63274408f199b637ce7fb92bae841c8027b31476410e996291a Bad.lean:13:2: error: Type mismatch

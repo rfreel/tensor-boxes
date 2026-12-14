@@ -1,0 +1,2 @@
+'globalSafety' depends on axioms: [propext, Quot.sound]
+Switch replayed
