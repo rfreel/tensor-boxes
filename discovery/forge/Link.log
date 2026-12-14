@@ -1,0 +1,2 @@
+'beaver_math_olympiad_problem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'beaver_math_olympiad_problem_4' depends on axioms: [propext, Quot.sound]

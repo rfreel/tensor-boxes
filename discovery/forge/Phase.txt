@@ -1,0 +1,26 @@
+'case_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Phase.lean:77:24: error: Tactic `decide` proved that the proposition
+  5 * 2 + 6 = 3 * 2 ^ 0 + 0 ∨ 5 * 2 + 0 = 3 * 2 ^ 0 + 3 ∨ 5 * 2 + 0 = 3 * 2 ^ 0 + 6 ∨ 5 * 2 + 0 = 3 * 2 ^ 0 + 8
+is false
+Phase.lean:81:16: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+where
+ b := ↑(a n) / 3
+Phase.lean:81:16: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+where
+ b := Lean.Omega.bmod_div_term 3 [0, 0, 0, 0, 0, 2, 0, -3]
+  (Lean.Omega.Coeffs.ofList
+    [↑(a 0), ↑2 ^ n, ↑((a n - 2) / 3 + 2 ^ n - 1), ↑(a n - 2) / 3, ↑(a n - 2), ↑(a n), ↑(a n) / 3,
+      Lean.Omega.bmod_div_term 4 [0, 0, 3, -3, 0, -5]
+        (Lean.Omega.Coeffs.ofList
+          [↑(a 0), ↑2 ^ n, ↑((a n - 2) / 3 + 2 ^ n - 1), ↑(a n - 2) / 3, ↑(a n - 2), ↑(a n), ↑(a n) / 3])])
+Phase.lean:84:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  b ≥ 1
+where
+ b := ↑(a n) / 3
+'case_1' depends on axioms: [propext, sorryAx]

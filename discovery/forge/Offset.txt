@@ -1,0 +1,42 @@
+Offset.lean:28:89: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  h ≥ 0
+  h - 4*l ≥ -1
+  g ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  b ≥ 0
+  2*b - 4*g - h + 4*l ≥ 3
+  2*b - h + 4*l ≥ 4
+where
+ b := ↑2 ^ k
+ c := ↑j
+ d := ↑i
+ g := ↑2 ^ v j
+ h := ↑(a (i + 1))
+ l := ↑2 ^ v i
+Offset.lean:32:61: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  2*b - c ≤ -1
+  2*b + c ≥ 2
+where
+ b := ↑2 ^ v j
+ c := ↑2 ^ k
+ d := ↑j
+ g := ↑(v j)
+Offset.lean:68:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 1
+  b ≥ 1
+where
+ b := ↑4 ^ k
+ c := ↑n
+'case_0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'case_1' depends on axioms: [propext, Quot.sound]

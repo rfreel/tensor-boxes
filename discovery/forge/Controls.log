@@ -1,0 +1,2 @@
+'case_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'case_1' depends on axioms: [propext, Quot.sound]

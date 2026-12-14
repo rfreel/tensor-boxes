@@ -1,0 +1,26 @@
+'audited4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audited9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audited12' depends on axioms: [propext]
+'audited13' depends on axioms: [propext]
+'audited14' depends on axioms: [propext, Quot.sound]
+'audited15' depends on axioms: [propext]
+'audited16' depends on axioms: [propext]
+'audited17' depends on axioms: [propext]
+'audited18' depends on axioms: [propext]
+'audited19' depends on axioms: [propext]
+'audited20' depends on axioms: [propext]
+'audited21' depends on axioms: [propext]
+'audited22' depends on axioms: [propext]
+'audited23' depends on axioms: [propext]
+'audited24' does not depend on any axioms
+'audited25' depends on axioms: [propext, Quot.sound]
+'audited26' does not depend on any axioms
+'audited27' depends on axioms: [propext, Quot.sound]
+'audited28' depends on axioms: [propext, Quot.sound]
+'audited29' does not depend on any axioms
+'audited30' depends on axioms: [propext, Quot.sound]
+'audited31' depends on axioms: [propext, Quot.sound]
+'audited32' depends on axioms: [propext, Quot.sound]
+'audited33' depends on axioms: [propext, Quot.sound]
+'audited34' does not depend on any axioms
+'audited35' depends on axioms: [propext, Quot.sound]

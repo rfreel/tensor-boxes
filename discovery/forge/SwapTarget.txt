@@ -1,0 +1,8 @@
+'audited0' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwapTarget.lean:11:2: error: Type mismatch
+  case_1 orbit1 rfl fun x => rfl
+has type
+  ¬∃ n, orbit1 n % 3 = 1
+but is expected to have type
+  ¬∃ i, orbit1 i % 3 = 2
+'audited1' depends on axioms: [propext, sorryAx]

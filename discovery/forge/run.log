@@ -1,0 +1,20 @@
+protocol: OK
+engine.py: OK
+auditor.py: OK
+draw.py: OK
+run.sh: OK
+Core.lean: OK
+Bridge.lean: OK
+Link.lean: OK
+controls: OK
+dev: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Core replay passed
+Bridge replay passed
+Controls replay passed
+Link replay passed
+Checked replay passed
+Blind.lean:254:24: error: No goals to be solved
+Blind.lean:260:31: error(lean.unknownIdentifier): Unknown identifier `h`
+Blind.lean:303:24: error: No goals to be solved
+Blind.lean:309:31: error(lean.unknownIdentifier): Unknown identifier `h`
