@@ -1,0 +1,30 @@
+PASS | clean checkout and git fsck --full --strict
+Main b563363578e74f00fd1d557e1345674a50b6c649
+Tree 7a62845963ccecbba95d7d0519bae5e7c932ad34
+Original commits 25
+Tracked files 2559
+Tags 23
+Run https://github.com/rfreel/tensor-boxes/actions/runs/49228465643
+eade0014b8eeab92c19e512f811cd77afef64ceb refs/tags/baseline/imports
+56d7b550a4e14674321743e5d1d5d99c1c87f056 refs/tags/import/applications/hendel/08
+54d812ca5978d9913330aad0c1191086c104fee9 refs/tags/import/applications/hendel/12
+05b606211c2097c720b0e383f3827ff31a35812e refs/tags/import/applications/hendel/13
+b6affef437589acc325b41146f23deeb4fa0ae88 refs/tags/import/applications/path/asymptotic
+2a6de88e0d75e412bfd1cd35d60d0c8aa0d91584 refs/tags/import/applications/path/proof
+8f824a9de35d0bad19bf9880ecb32d9e89739ba3 refs/tags/import/applications/path/strict
+63e9cdbe242976f04393a45467fcf37359faec11 refs/tags/import/backends/bend2
+29112564230d6940ac8d1062475bc6af760b18cc refs/tags/import/core/lean
+abdd6b4fe954f874df4d063fbb08c1d0301f673c refs/tags/import/core/quotient
+94e2bc645a54885101748bde2861af35b28ee120 refs/tags/import/core/recursive
+4db03958a0ae41e24930334385b838f559975454 refs/tags/import/core/tensor
+1fc780a311dc0e7551dca119c89b18f76aff4ac8 refs/tags/import/descent/dyadic
+f40b3598206dd2d25ce0bbd7082ba7a35a1a9e7f refs/tags/import/descent/joint
+1f2ce7dbe2287b6a45cb24d88066aed4483916c3 refs/tags/import/descent/strategy
+550db81353b2f6cdeec55695d9ebfac7610988d4 refs/tags/import/discovery/adaptive
+4fecbb0480243ec31a05a47ce464a82e2fcbee69 refs/tags/import/discovery/escape
+63c812346a1b12bb36e0783e42f2d0435d719df0 refs/tags/import/discovery/finite
+89fc62aaf0f1cf2417402907f11e5d6710545a27 refs/tags/import/discovery/forge
+a1e1d9375e8d864a3a42c01f128b560699941f83 refs/tags/import/discovery/recursive
+c38f8b7f60b47095056b6821477117c404df109e refs/tags/import/discovery/symbolic
+3725775a69b249f29b213566b0601292d79b4f1d refs/tags/import/provenance/original
+e06f4819a46c375ee33032897808eaad9fc2344b refs/tags/v0.1.0
