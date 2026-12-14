@@ -1,0 +1,1 @@
+{"challenge_module":"WindowChallenge","solution_module":"WindowProof","theorem_names":["Runs.classification"],"definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}

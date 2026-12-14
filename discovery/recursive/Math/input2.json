@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "model": {
+    "id": "ring2",
+    "variables": {
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 4,
+        "initial": 0
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 4,
+        "initial": 1
+      }
+    },
+    "transitions": [
+      {
+        "id": "move0",
+        "when": "true",
+        "updates": {
+          "x": "(x+3) if (x+3) < 5 else (x+3) - 5",
+          "y": "(y+3) if (y+3) < 5 else (y+3) - 5"
+        }
+      },
+      {
+        "id": "move1",
+        "when": "true",
+        "updates": {
+          "x": "4-x",
+          "y": "4-y"
+        }
+      }
+    ]
+  },
+  "properties": [
+    {
+      "id": "injective",
+      "type": "invariant",
+      "expression": "x != y"
+    },
+    {
+      "id": "ordered",
+      "type": "invariant",
+      "expression": "x < y"
+    },
+    {
+      "id": "avoid",
+      "type": "invariant",
+      "expression": "x != 2"
+    },
+    {
+      "id": "orientation",
+      "type": "invariant",
+      "expression": "y-x == 1 or y-x == -4"
+    }
+  ]
+}

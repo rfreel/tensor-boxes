@@ -1,0 +1,33 @@
+Syntax.lean: OK
+Kernel.lean: OK
+core.txt: OK
+challenge.py: OK
+draw.py: OK
+render.py: OK
+seed.py: OK
+synth.py: OK
+training.py: OK
+blind.sh: OK
+export.sh: OK
+isolated.sh: OK
+pipeline.sh: OK
+verify.sh: OK
+protocol.md: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+seed.txt: OK
+laws.json: OK
+families.json: OK
+goals.json: OK
+outside.json: OK
+Inputs.lean: OK
+Goals.lean: OK
+Challenge.lean: OK
+Audit.lean: OK
+comparator.json: OK
+certs.json: OK
+Guesses.lean: OK
+Invariants.lean: OK
+Your solution is okay!
+Your solution is okay!

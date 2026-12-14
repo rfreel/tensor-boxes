@@ -1,0 +1,26 @@
+AL entropy ceiling [1.9188426809000 +/- 4.02e-15] F ceiling [2.4730319758543 +/- 4.96e-14]
+AM entropy ceiling [1.5851158635166 +/- 3.05e-14] F ceiling [2.2895096109078 +/- 4.99e-14]
+AT entropy ceiling [1.5738054696521 +/- 2.96e-14] F ceiling [2.2835343473183 +/- 2.59e-14]
+LM entropy ceiling [1.5738054696521 +/- 2.96e-14] F ceiling [2.2835343473183 +/- 2.59e-14]
+LT entropy ceiling [1.5851158635166 +/- 3.05e-14] F ceiling [2.2895096109078 +/- 4.99e-14]
+MT entropy ceiling [1.9188426809000 +/- 4.02e-15] F ceiling [2.4730319758543 +/- 4.96e-14]
+necessary log2 condition product rate [1.512768239869769 +/- 3.97e-16]
+three-way zero and perturbation verified
+star edge 1 99
+star edge 2 22
+star edge 3 -18
+seed 1421710723739399431
+24 random complex trials passed
+AL entropy ceiling [1.9188426809000 +/- 4.02e-15] F ceiling [2.4730319758543 +/- 4.96e-14]
+AM entropy ceiling [1.5851158635166 +/- 3.05e-14] F ceiling [2.2895096109078 +/- 4.99e-14]
+AT entropy ceiling [1.5738054696521 +/- 2.96e-14] F ceiling [2.2835343473183 +/- 2.59e-14]
+LM entropy ceiling [1.5738054696521 +/- 2.96e-14] F ceiling [2.2835343473183 +/- 2.59e-14]
+LT entropy ceiling [1.5851158635166 +/- 3.05e-14] F ceiling [2.2895096109078 +/- 4.99e-14]
+MT entropy ceiling [1.9188426809000 +/- 4.02e-15] F ceiling [2.4730319758543 +/- 4.96e-14]
+necessary log2 condition product rate [1.512768239869769 +/- 3.97e-16]
+three-way zero and perturbation verified
+star edge 1 99
+star edge 2 22
+star edge 3 -18
+seed 13489831449545445223
+24 random complex trials passed

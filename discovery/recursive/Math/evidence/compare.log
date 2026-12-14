@@ -1,0 +1,9 @@
+input0.json 24 0 [True, True, True] []
+input1.json 12 0 [True, False, True] []
+input2.json 10 0 [True, False, False, False] []
+input3.json 18 0 [True, False, False, False] []
+input4.json 7 4 [True, False, True, True] []
+input5.json 4 7 [True, False, True, True] []
+rejected edges
+rejected labels
+rejected set

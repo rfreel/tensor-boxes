@@ -1,0 +1,9 @@
+# Bend 2.0.41 and Lean 4.36.0
+
+On Linux x64 with Lean and leanc 4.36.0, Clang 14+, Node 24, Python 3 with SymPy and standard shell utilities, run bash restore.sh. The release hash came from the official installer. The script installs locally under this folder. On a configured system set BENDTT to the kernel binary and run bash verify.sh. Run without Python optimization. The recovery script combines the acquisition and build steps used here. The verification script was run against the installed release.
+
+The stock launcher checks for exactly 4.34.0 when building its own kernel. Building the unchanged source separately and selecting it with BENDTT works with 4.36.0. No version string was altered.
+
+proof.bend makes a true proposition the entry point. The script changes its exported right side to zero and requires a direct kernel rejection. path.bend computes the sparse contraction of two copies of 2G, with the four integer matrices from the path witness. The native binary checks one basis entry. Node calls the Bend-generated JavaScript contraction on all 256 entries over ten prime moduli. Python reconstructs signed integers and checks the modulus product against a rigorous magnitude bound, then compares every entry against an independently assembled dense Kronecker product. The inverse product of the three collision probabilities must lie strictly between 88 and 100.
+
+The numerical mutation changes coefficients from 121 to 120. BendTT checks both programs because neither contains a proof that the coefficients represent G. The independent comparison must catch the change. This is a computation test, not a translation of the Lean entropy theorem. Timings in the receipt are warm medians in milliseconds over 20 full residue computations after five warmups, excluding compilation, startup, reconstruction and independent checking. The first timing is the faulty control.

@@ -1,0 +1,90 @@
+suite,module,source,method,detail,scale,witness
+walnut,E10,B4,unknown,empty,,
+walnut,E11,BS,hit,,,"[20, 1]"
+walnut,E12,C,unknown,search,1,
+walnut,E13,CA,hit,,,"[3, 1]"
+walnut,E14,DEJ,unknown,search,1,
+walnut,E15,FS,hit,,,"[2, 4]"
+walnut,E16,G3B4,unknown,empty,,
+walnut,E17,G6B4,unknown,empty,,
+walnut,E18,GG,hit,,,"[14, 1]"
+walnut,E19,HC,hit,,,"[30, 1]"
+walnut,E20,LE,unknown,search,1,
+walnut,E21,MW,hit,,,"[5, 1]"
+walnut,E22,P,hit,,,"[7, 1]"
+walnut,E23,P2,hit,,,"[5, 1]"
+walnut,E24,PD,hit,,,"[2, 1]"
+walnut,E25,RS,hit,,,"[0, 1]"
+walnut,E26,SB,hit,,,"[0, 1]"
+walnut,E27,SC,hit,,,"[0, 3]"
+walnut,E28,T,synth,run,2,
+walnut,E29,TH,unknown,empty,,
+walnut,E30,TTM,unknown,empty,,
+walnut,E31,VN,hit,,,"[14, 2]"
+walnut,E32,VTM,unknown,empty,,
+walnut,E33,WSA,hit,,,"[0, 1]"
+walnut,E34,ZP,hit,,,"[0, 1]"
+latin,E100,Latin5-0,joint,,,
+latin,E101,Latin5-1,joint,,,
+latin,E102,Latin5-2,joint,,,
+latin,E103,Latin5-3,joint,,,
+latin,E104,Latin5-4,joint,,,
+latin,E105,Latin5-5,joint,,,
+latin,E106,Latin5-6,joint,,,
+latin,E107,Latin5-7,joint,,,
+latin,E108,Latin5-8,joint,,,
+latin,E109,Latin5-9,joint,,,
+latin,E110,Latin5-10,joint,,,
+latin,E111,Latin5-11,joint,,,
+latin,E112,Latin5-12,joint,,,
+latin,E113,Latin5-13,joint,,,
+latin,E114,Latin5-14,synth,run,5,
+latin,E115,Latin5-15,joint,,,
+latin,E116,Latin5-16,joint,,,
+latin,E117,Latin5-17,joint,,,
+latin,E118,Latin5-18,joint,,,
+latin,E119,Latin5-19,joint,,,
+latin,E120,Latin5-20,joint,,,
+latin,E121,Latin5-21,joint,,,
+latin,E122,Latin5-22,joint,,,
+latin,E123,Latin5-23,synth,phase,5,
+latin,E124,Latin5-24,synth,phase,5,
+latin,E125,Latin5-25,joint,,,
+latin,E126,Latin5-26,joint,,,
+latin,E127,Latin5-27,joint,,,
+latin,E128,Latin5-28,joint,,,
+latin,E129,Latin5-29,joint,,,
+latin,E130,Latin5-30,joint,,,
+latin,E131,Latin5-31,joint,,,
+latin,E132,Latin5-32,joint,,,
+latin,E133,Latin5-33,joint,,,
+latin,E134,Latin5-34,joint,,,
+latin,E135,Latin5-35,joint,,,
+latin,E136,Latin5-36,joint,,,
+latin,E137,Latin5-37,joint,,,
+latin,E138,Latin5-38,synth,phase,5,
+latin,E139,Latin5-39,joint,,,
+latin,E140,Latin5-40,synth,phase,5,
+latin,E141,Latin5-41,joint,,,
+latin,E142,Latin5-42,joint,,,
+latin,E143,Latin5-43,joint,,,
+latin,E144,Latin5-44,joint,,,
+latin,E145,Latin5-45,joint,,,
+latin,E146,Latin5-46,joint,,,
+latin,E147,Latin5-47,joint,,,
+latin,E148,Latin5-48,joint,,,
+latin,E149,Latin5-49,joint,,,
+latin,E150,Latin5-50,synth,phase,5,
+latin,E151,Latin5-51,joint,,,
+latin,E152,Latin5-52,joint,,,
+latin,E153,Latin5-53,joint,,,
+latin,E154,Latin5-54,joint,,,
+latin,E155,Latin5-55,joint,,,
+other,E50,A096268,hit,,,"[2, 1]"
+other,E51,A191255,hit,,,"[12, 2]"
+other,E52,A326420,hit,,,"[11, 3]"
+other,E53,A284775,hit,,,"[5, 2]"
+other,E54,1210.3146,synth,run,2,
+other,E55,1701.00948,synth,run,2,
+other,E56,0706.0907-cyclic,synth,run,3,
+other,E57,0706.0907-second,synth,run,3,

@@ -1,0 +1,8 @@
+name="external"
+defaultTargets=["Answers"]
+[[lean_lib]]
+name="Inputs"
+[[lean_lib]]
+name="Answers"
+[[lean_lib]]
+name="Challenge"

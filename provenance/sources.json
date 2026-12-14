@@ -1,0 +1,222 @@
+[
+  {
+    "name": "zwicky.py",
+    "created_at": "2026-12-14T03:46:54.905096+00:00",
+    "size_bytes": 5024,
+    "sha256": "052d998af2234da1a462a9c59c144ddea3b0209a1ba964f6c103ab5849c66a91",
+    "folder": "core/tensor",
+    "removed_prefix": "",
+    "tag": "import/core/tensor",
+    "commit": "a4ceba2a289fddfc293017040cc6659dcf71905d"
+  },
+  {
+    "name": "zwicky-quotient.zip",
+    "created_at": "2026-12-14T03:52:41.307616+00:00",
+    "size_bytes": 17484,
+    "sha256": "2f5261c935a5edb2329e698a082f37ac1647819137bed07e72695138f8e9a452",
+    "folder": "core/quotient",
+    "removed_prefix": "",
+    "tag": "import/core/quotient",
+    "commit": "dc735373c6ebe3976ec71ace04a7f663107567d3"
+  },
+  {
+    "name": "path-proof.zip",
+    "created_at": "2026-12-14T03:58:28.892804+00:00",
+    "size_bytes": 10480,
+    "sha256": "a7d1efd2cc55bf87d87521fba249aae8254ed9438873a433032911a7cee02291",
+    "folder": "applications/path/proof",
+    "removed_prefix": "",
+    "tag": "import/applications/path/proof",
+    "commit": "4535cfb6e8cbd55e13e22b300790ba632b29a20d"
+  },
+  {
+    "name": "recursive-zwicky.zip",
+    "created_at": "2026-12-14T04:01:11.067165+00:00",
+    "size_bytes": 28906,
+    "sha256": "0f3bac33e2d4293b4db47c15b8f602fe8efd0d417ced0041b2335d7aa70f3589",
+    "folder": "core/recursive",
+    "removed_prefix": "",
+    "tag": "import/core/recursive",
+    "commit": "ee02999b3197a01e43509d144e3071c00ea65606"
+  },
+  {
+    "name": "Zwicky-Lean4.zip",
+    "created_at": "2026-12-14T04:15:13.985982+00:00",
+    "size_bytes": 898236,
+    "sha256": "cf1d7e87464d7c98ddbed75f78c3e0ee54b052ae8e983042d5e56a794f421960",
+    "folder": "core/lean",
+    "removed_prefix": "",
+    "tag": "import/core/lean",
+    "commit": "7cde1ce170b72f5c6259a30b2dbcb0f67efdf3d4"
+  },
+  {
+    "name": "Hendel8-Lean.zip",
+    "created_at": "2026-12-14T04:27:26.454221+00:00",
+    "size_bytes": 1529550,
+    "sha256": "b296dc53e7ee6633b4493563b9bb1266f6b622955703db1b2245816bcb05351d",
+    "folder": "applications/hendel/08",
+    "removed_prefix": "",
+    "tag": "import/applications/hendel/08",
+    "commit": "26ea436a03c963923a42e64def10b5b2e2e550a7"
+  },
+  {
+    "name": "path-asymptotic.zip",
+    "created_at": "2026-12-14T04:30:43.443037+00:00",
+    "size_bytes": 7073,
+    "sha256": "6d227ff1cc7d15737008118d9ccd24cfeda51eda2259b9e911fc2427901ea89f",
+    "folder": "applications/path/asymptotic",
+    "removed_prefix": "",
+    "tag": "import/applications/path/asymptotic",
+    "commit": "d5999ed0e15bb46203bcb4b4f889db31b438430d"
+  },
+  {
+    "name": "Hendel12-Lean.zip",
+    "created_at": "2026-12-14T04:38:02.899101+00:00",
+    "size_bytes": 2412581,
+    "sha256": "97c7b0cf2b37063536296a894dc35968113050ee515428d1ddf893d3776bec13",
+    "folder": "applications/hendel/12",
+    "removed_prefix": "",
+    "tag": "import/applications/hendel/12",
+    "commit": "29ee487a6b74ddbde9206e0169b99e5499322d13"
+  },
+  {
+    "name": "Hendel13-Lean.zip",
+    "created_at": "2026-12-14T04:48:58.606455+00:00",
+    "size_bytes": 1898297,
+    "sha256": "252bec825fab0d14734ad1439d8255b8cfa9ba1ee8bafc4a3efded8491ed0350",
+    "folder": "applications/hendel/13",
+    "removed_prefix": "",
+    "tag": "import/applications/hendel/13",
+    "commit": "60d4933e9ba79fc406c2ce3c8bad6718f7ea803b"
+  },
+  {
+    "name": "Path-Strict-Lean4.zip",
+    "created_at": "2026-12-14T04:49:58.511495+00:00",
+    "size_bytes": 40690,
+    "sha256": "ef1ff53cef470b2470ae0e47c8f98d0130da8fd165333d7efaee07a5afd83736",
+    "folder": "applications/path/strict",
+    "removed_prefix": "",
+    "tag": "import/applications/path/strict",
+    "commit": "45f9f4768ecc1426016a3e3e0e4ded050a21801d"
+  },
+  {
+    "name": "Bend2-436.zip",
+    "created_at": "2026-12-14T04:58:17.200896+00:00",
+    "size_bytes": 6141,
+    "sha256": "a59fe43f06c6e57290bdce717a1a73867f6a9dfe15ad19a5e746b766e31b3b91",
+    "folder": "backends/bend2",
+    "removed_prefix": "",
+    "tag": "import/backends/bend2",
+    "commit": "178d0656d56199ef834c7f3fa7416ef20efc1736"
+  },
+  {
+    "name": "Invariant-Run.zip",
+    "created_at": "2026-12-14T05:11:28.847148+00:00",
+    "size_bytes": 929222,
+    "sha256": "122faf04f113f4e4bd0b3460d7d4d378bb8da77b4603f84bc9917f2b42bb3653",
+    "folder": "discovery/finite",
+    "removed_prefix": "",
+    "tag": "import/discovery/finite",
+    "commit": "35d4acdf9d195d1be9335c11e8669488de6166ba"
+  },
+  {
+    "name": "Recursive-Invariants-Lean4.zip",
+    "created_at": "2026-12-14T05:15:18.919922+00:00",
+    "size_bytes": 5223037,
+    "sha256": "18e6f9f6e89b6c3e0e3c182f5de4cfe9b9a56e1df1d683eec332152f0b74b585",
+    "folder": "discovery/recursive",
+    "removed_prefix": "",
+    "tag": "import/discovery/recursive",
+    "commit": "299e46aae3a566910abebd24015f1a9f26f4da0c"
+  },
+  {
+    "name": "Invariant-Forge.zip",
+    "created_at": "2026-12-14T05:21:04.783770+00:00",
+    "size_bytes": 49384,
+    "sha256": "6e3cb3b4482d87867a7c66ac7e044a819ea534637ecdbef1ce777e711f84f641",
+    "folder": "discovery/forge",
+    "removed_prefix": "",
+    "tag": "import/discovery/forge",
+    "commit": "f5cf925806ddad1f2fb34d0289093c67914c2d53"
+  },
+  {
+    "name": "Dyadic-Lean.zip",
+    "created_at": "2026-12-14T05:29:57.780876+00:00",
+    "size_bytes": 9207,
+    "sha256": "b59ccb4b45bb770f8daac087e6a2d6ee42601e1cc56063e0774f21f52980c402",
+    "folder": "descent/dyadic",
+    "removed_prefix": "",
+    "tag": "import/descent/dyadic",
+    "commit": "cc209aedec438bb33df7e189bfde80e15b884b5a"
+  },
+  {
+    "name": "Symbolic-Tensor-Boxes-Lean4.zip",
+    "created_at": "2026-12-14T05:32:11.086018+00:00",
+    "size_bytes": 7864060,
+    "sha256": "acdc4851a800e027bc10081461a8876fea862996d462f7507011b3ced412509d",
+    "folder": "discovery/symbolic",
+    "removed_prefix": "",
+    "tag": "import/discovery/symbolic",
+    "commit": "39037c6d32e3263cf6e8bbf9e9614a5c1ab8fc8b"
+  },
+  {
+    "name": "Joint-Discovery.zip",
+    "created_at": "2026-12-14T05:41:24.123868+00:00",
+    "size_bytes": 226142,
+    "sha256": "1884e78d2e7ed6b7a80f2829f9602651539c8e32d9b8713ee2efd35753c8e96b",
+    "folder": "descent/joint",
+    "removed_prefix": "",
+    "tag": "import/descent/joint",
+    "commit": "067bcdcbe96e196c9a85355addfecdf8b0d5f8b2"
+  },
+  {
+    "name": "Adaptive-Tensor-Lean4.zip",
+    "created_at": "2026-12-14T05:49:38.461295+00:00",
+    "size_bytes": 6591535,
+    "sha256": "a9af7896801cc111f9a62b0e7cb5fd3f7a22b71c62e33e382ae33e254c2dfce8",
+    "folder": "discovery/adaptive",
+    "removed_prefix": "Adaptive/",
+    "tag": "import/discovery/adaptive",
+    "commit": "a6937fd958e6a8294a3bd285d9658bda7e5673b9"
+  },
+  {
+    "name": "Proof Discovery File Manifest.txt",
+    "created_at": "2026-12-14T05:52:03.839444+00:00",
+    "size_bytes": 50198,
+    "sha256": "acfadfdcf81cab4cb88f0bbcf3891e51a9c6552c10faa2afd3b0508d1df1938e",
+    "folder": "provenance/original",
+    "removed_prefix": "",
+    "tag": "import/provenance/original",
+    "commit": "237c45c5ef27fed906201d34ca2bc51e56d133b5"
+  },
+  {
+    "name": "Tensor-Language-Escape.zip",
+    "created_at": "2026-12-14T05:58:03.027135+00:00",
+    "size_bytes": 2455690,
+    "sha256": "127d1eeb0229f10e41a081eeb42445744638cd363a599f5609b01418e7b0ca79",
+    "folder": "discovery/escape",
+    "removed_prefix": "Lift/",
+    "tag": "import/discovery/escape",
+    "commit": "72d2fc9bfccb4a871f2a4cbb697feda04a00d77b"
+  },
+  {
+    "name": "Descent-Discovery.zip",
+    "created_at": "2026-12-14T05:58:13.832459+00:00",
+    "size_bytes": 340185,
+    "sha256": "e5fda6df1d3acece6d87e2044b852d7b2b51968e48181f8f1e99e648749cbd1c",
+    "folder": "descent/strategy",
+    "removed_prefix": "",
+    "tag": "import/descent/strategy",
+    "commit": "4f03208162000ad6f82407e912471ad760bea5c3"
+  },
+  {
+    "name": "Five.lean",
+    "created_at": "2026-12-14T05:58:13.908734+00:00",
+    "size_bytes": 28186,
+    "sha256": "0f86e53acb982de233093a9b3ce705def38823a10e0d0423397b0d2960a3410c",
+    "folder": "descent/strategy",
+    "removed_prefix": "",
+    "tag": "import/descent/strategy",
+    "commit": "4f03208162000ad6f82407e912471ad760bea5c3"
+  }
+]

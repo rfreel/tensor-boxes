@@ -1,0 +1,12 @@
+lower bounds in millionths of a bit [1971965, 2680656, 1971955]
+three negative controls rejected
+['[1.972074392768586710 +/- 2.77e-20]', '[2.680743755373644497 +/- 3.15e-19]', '[1.972041806056813625 +/- 6.99e-20]']
+[4.621261252836693287 +/- 4.89e-19] [2.149711899961642136 +/- 2.12e-20]
+audit seed 14295451977214733526
+symbolic checks, rational comparisons and stress tests passed
+lower bounds in millionths of a bit [1971965, 2680656, 1971955]
+three negative controls rejected
+['[1.972074392768586710 +/- 2.77e-20]', '[2.680743755373644497 +/- 3.15e-19]', '[1.972041806056813625 +/- 6.99e-20]']
+[4.621261252836693287 +/- 4.89e-19] [2.149711899961642136 +/- 2.12e-20]
+audit seed 16013179121679223953
+symbolic checks, rational comparisons and stress tests passed

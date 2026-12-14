@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "model": {
+    "id": "ring3",
+    "variables": {
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "initial": 0
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "initial": 1
+      }
+    },
+    "transitions": [
+      {
+        "id": "move0",
+        "when": "true",
+        "updates": {
+          "x": "(x+8) if (x+8) < 9 else (x+8) - 9",
+          "y": "(y+8) if (y+8) < 9 else (y+8) - 9"
+        }
+      },
+      {
+        "id": "move1",
+        "when": "true",
+        "updates": {
+          "x": "8-x",
+          "y": "8-y"
+        }
+      }
+    ]
+  },
+  "properties": [
+    {
+      "id": "injective",
+      "type": "invariant",
+      "expression": "x != y"
+    },
+    {
+      "id": "ordered",
+      "type": "invariant",
+      "expression": "x < y"
+    },
+    {
+      "id": "avoid",
+      "type": "invariant",
+      "expression": "x != 2"
+    },
+    {
+      "id": "orientation",
+      "type": "invariant",
+      "expression": "y-x == 1 or y-x == -8"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+examples/peterson/broken_mutex.yaml.0.json 32 24 [False] []
+examples/peterson/broken_mutex.yaml.1.json 32 24 [False] []
+examples/peterson/model.yaml.0.json 20 30 [True, True, False] [['can-always-reset', 'ctl'], ['p0-not-starved', 'response'], ['p0-eventually-requests', 'response']]
+examples/peterson/model.yaml.1.json 20 30 [True, True, False] [['can-always-reset', 'ctl'], ['p0-not-starved', 'response'], ['p0-eventually-requests', 'response']]
+rejected edges
+rejected labels
+rejected set

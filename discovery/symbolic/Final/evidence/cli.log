@@ -1,0 +1,28 @@
+Generated project: /tmp/tmp.7Tm6wEK2Vw
+/:
+bin
+dev
+frame.py
+lib
+lib64
+opt
+proc
+render.py
+synth.py
+tmp
+usr
+work
+
+/work:
+laws.json
+0 [[5, 1, 0], [15, 5, 0], [35, 16, 1, 1]] ['-2*k**3 - 6*k**2*x0 + 8*k**2*x1 - 12*k**2 - 6*k*x0**2 + 16*k*x0*x1 - 24*k*x0 - 12*k*x1**2 + 32*k*x1 - 23*k - 2*x0**3 + 8*x0**2*x1 - 12*x0**2 - 12*x0*x1**2 + 32*x0*x1 - 23*x0 + 8*x1**3 - 24*x1**2 + 31*x1 + x2 - 14']
+1 [[5, 1, 0], [15, 6, 0], [35, 19, 1, 1]] ['-2*k**3 + 4*k**2*x1 + 2*k*x0 - 2*k*x1**2 - x0**2 - 2*x0*x1 + x0 + x2 + 2']
+2 [[7, 0], [28, 6, 6]] ['k - x1**2 + x4', 'x1*x3 + x1 - x2', '-x0*x1 - x1*x2 + x2*x3 + 2*x2', '-x0 - x2 + x3**2 + 3*x3 + 2']
+3 [[6, 0], [21, 1, 1]] ['k*x0 - k*x1 - k + x0**2 - x0*x3 - 2*x0 + x1*x2 + x1*x3 + x3 + 1']
+4 [[6, 2, 2]] ['x0 - x3', 'x0 - x2 + 2']
+✔ [2/12] Built Syntax (292ms)
+✔ [4/12] Built Kernel (346ms)
+✔ [6/12] Built Inputs (2.2s)
+✔ [8/12] Built Guesses (430ms)
+✔ [10/12] Built Invariants (3.8s)
+Build completed successfully (12 jobs).

@@ -1,0 +1,22 @@
+name = "Hendel12"
+defaultTargets = ["SquareProof"]
+[[lean_lib]]
+name = "Spec"
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "ExactProof"
+[[lean_lib]]
+name = "WindowSpec"
+[[lean_lib]]
+name = "WindowProof"
+[[lean_lib]]
+name = "SquareChallenge"
+[[lean_lib]]
+name = "Markers"
+[[lean_lib]]
+name = "Exclude"
+[[lean_lib]]
+name = "Witness"
+[[lean_lib]]
+name = "SquareProof"

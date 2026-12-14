@@ -1,0 +1,9 @@
+ℹ [4/6] Built Answers (1.4s)
+info: Answers.lean:12:0: 'A047618.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:23:0: 'A270682.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:34:0: 'A273489.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:45:0: 'A267681.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:56:0: 'A360278.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:67:0: 'A153367.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:78:0: 'A153367odd.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6 jobs).

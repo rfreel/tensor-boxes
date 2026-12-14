@@ -1,0 +1,28 @@
+name = "Hendel13"
+defaultTargets = ["Proof13"]
+[[lean_lib]]
+name = "Spec"
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "ExactProof"
+[[lean_lib]]
+name = "WindowSpec"
+[[lean_lib]]
+name = "WindowProof"
+[[lean_lib]]
+name = "Markers"
+[[lean_lib]]
+name = "Witness"
+[[lean_lib]]
+name = "Challenge"
+[[lean_lib]]
+name = "Generated"
+[[lean_lib]]
+name = "Algebra"
+[[lean_lib]]
+name = "Seed"
+[[lean_lib]]
+name = "Lift"
+[[lean_lib]]
+name = "Proof13"

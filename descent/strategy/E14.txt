@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8a60d9fd7ec3/Strategy/synth.py", line 196, in <module>
+    if __name__=='__main__':run(json.load(open(sys.argv[1])),sys.argv[2])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8a60d9fd7ec3/Strategy/synth.py", line 192, in run
+    if not c:return previous(z,name)
+                    ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8a60d9fd7ec3/Strategy/joint.py", line 133, in run
+    c=search(z)
+      ^^^^^^^^^
+  File "/workspace/scratch/8a60d9fd7ec3/Strategy/joint.py", line 51, in search
+    assert 2<=b<=10 and 1<=a<=24 and all(len(r)==b and r[0][0]==0 and
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

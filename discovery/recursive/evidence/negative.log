@@ -1,0 +1,19 @@
+✔ [2/16] Built Spec (386ms)
+✔ [4/16] Built Model (371ms)
+✔ [6/16] Built Solution (396ms)
+✔ [8/16] Built TensorSpec (330ms)
+✔ [10/16] Built Engine (495ms)
+✔ [12/16] Built Inputs (2.5s)
+✔ [14/16] Built Answers (1.0s)
+Build completed successfully (16 jobs).
+error: Challenge and solution theorem statement do not match: 'M0.claim0'
+✔ [2/16] Built Spec (337ms)
+✔ [4/16] Built Solution (432ms)
+✔ [6/16] Built TensorSpec (377ms)
+✔ [8/16] Built Model (472ms)
+✔ [10/16] Built Engine (430ms)
+✔ [12/16] Built Inputs (2.4s)
+⚠ [14/16] Built Answers (1.8s)
+warning: Answers.lean:18:8: declaration uses `sorry`
+Build completed successfully (16 jobs).
+error: Illegal axiom detected: 'sorryAx'

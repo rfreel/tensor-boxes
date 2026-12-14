@@ -1,0 +1,4 @@
+Offset rejected Offset.lean:28:89: error: omega could not prove the goal:
+Phase rejected Phase.lean:77:24: error: Tactic `decide` proved that the proposition
+SwapTarget rejected SwapTarget.lean:11:2: error: Type mismatch
+mismatched input rejected

@@ -1,0 +1,24 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Joint.certify' depends on axioms: [propext, Quot.sound]
+'Lift.minimal' does not depend on any axioms
+'Lift.exclude' depends on axioms: [propext, Quot.sound]
+'observed' depends on axioms: [propext, Quot.sound]
+T101 replayed
+'published_2_3' depends on axioms: [propext, Quot.sound]
+A101 replayed
+'observed' depends on axioms: [propext, Quot.sound]
+T103 replayed
+'published_2_5' depends on axioms: [propext, Quot.sound]
+A103 replayed
+'observed' depends on axioms: [propext, Quot.sound]
+T106 replayed
+'published_3_4' depends on axioms: [propext, Quot.sound]
+A106 replayed
+'observed' depends on axioms: [propext, Quot.sound]
+T107 replayed
+'published_3_5' depends on axioms: [propext, Quot.sound]
+A107 replayed
+'observed' depends on axioms: [propext, Quot.sound]
+T111 replayed
+'published_4_5' depends on axioms: [propext, Quot.sound]
+A111 replayed

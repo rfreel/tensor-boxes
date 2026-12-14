@@ -1,0 +1,12 @@
+accepted 24 of 36
+bit Counter({'unknown': 10, 'safe': 2})
+branch Counter({'hit': 11, 'safe': 1})
+poly Counter({'safe': 6, 'hit': 4, 'unproved': 2})
+None Counter({'hit': 15, 'unknown': 10, 'safe': 9, 'unproved': 2})
+hits at start 1
+accepted 26 of 36
+bit Counter({'unknown': 10, 'safe': 2})
+branch Counter({'hit': 11, 'safe': 1})
+poly Counter({'safe': 8, 'hit': 4})
+None Counter({'hit': 15, 'safe': 11, 'unknown': 10})
+hits at start 1

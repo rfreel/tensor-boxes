@@ -1,0 +1,5 @@
+Mutant.lean:105:2: error: Tactic `decide` proved that the proposition
+  obs1 (0, fun x => false) ∈ R1 ∧ R1.all (legal1 M1 R1) = true
+is false
+'safe1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'safe2' depends on axioms: [propext, Classical.choice, Quot.sound]

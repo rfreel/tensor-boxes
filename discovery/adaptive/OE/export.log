@@ -1,0 +1,13 @@
+ℹ [4/6] Replayed Answers
+info: Answers.lean:12:0: 'A047618.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:23:0: 'A270682.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:34:0: 'A273489.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:45:0: 'A267681.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:56:0: 'A360278.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:67:0: 'A153367.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Answers.lean:78:0: 'A153367odd.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6 jobs).
+Export accepted
+bb4b3798f5d192c85fb198dc48f0c69d10c4fad6b6e8abb960a0a01538eaa6c4  solution.ndjson
+Inputs passed
+Answers passed

@@ -1,0 +1,1 @@
+{"challenge_module": "Challenge", "solution_module": "Answers", "theorem_names": ["B144K59.sharp", "B144K1.sharp", "B104K4.sharp", "B104K1.sharp", "B174K6.sharp", "B174K4.sharp", "B92K32.sharp", "B92K1.sharp"], "definition_names": [], "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]}

@@ -1,0 +1,8 @@
+N108.lean:4:11: warning: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Alternative.failure' does not depend on any axioms
+'failure' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,1 @@
+{"mode": "synth", "strategy": "run", "width": 2, "pull": [[0, 1, 2], [1, 2, 0]], "next": [1, 2, 0], "good": [true, false], "wait": [1, 0, 3, 2], "bound": 2, "cuts": [1], "x": [1, 0, 0, 2], "y": [0, 1, 0, 2], "rank": [0, 1], "sample": [2, 0], "tested": 37}

@@ -1,0 +1,5 @@
+records 24 Counter({'safe': 16, 'refuted': 8}) canonical tables 21 safe canonical 13
+extra.log 13 Counter({'unknown': 5, 'safe': 4, 'refuted': 4}) canonical tables 13 safe canonical 4
+extra.log 4 Counter({'safe': 4}) canonical tables 4 safe canonical 4
+stress.log 16 Counter({'refuted': 12, 'safe': 4}) canonical tables 16 safe canonical 4
+cross.log 16 Counter({'safe': 16}) canonical tables 16 safe canonical 16

@@ -1,0 +1,499 @@
+{
+  "model": {
+    "sync": "m-1",
+    "stable_predicates": [
+      6,
+      9
+    ],
+    "phase": [
+      1,
+      -1,
+      1,
+      0
+    ],
+    "alignment_mask": 2,
+    "word_counts": [
+      2
+    ],
+    "key": 1,
+    "seed_constant": true,
+    "normalized": 1
+  },
+  "training": [
+    {
+      "m": 3,
+      "relations": [
+        [
+          36,
+          []
+        ],
+        [
+          20,
+          []
+        ],
+        [
+          12,
+          [
+            6,
+            9
+          ]
+        ]
+      ],
+      "rows": [
+        {
+          "m": 3,
+          "t": 0,
+          "depth": 2,
+          "states": 6,
+          "phase": [
+            7
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": true,
+          "normalized": 1
+        },
+        {
+          "m": 3,
+          "t": 1,
+          "depth": 3,
+          "states": 6,
+          "phase": [
+            14
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 3,
+          "t": 2,
+          "depth": 4,
+          "states": 6,
+          "phase": [
+            28
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 3,
+          "t": 3,
+          "depth": 5,
+          "states": 6,
+          "phase": [
+            56
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 3,
+          "t": 4,
+          "depth": 6,
+          "states": 6,
+          "phase": [
+            112
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        }
+      ]
+    },
+    {
+      "m": 4,
+      "relations": [
+        [
+          64,
+          []
+        ],
+        [
+          40,
+          []
+        ],
+        [
+          24,
+          []
+        ],
+        [
+          16,
+          [
+            6,
+            9
+          ]
+        ]
+      ],
+      "rows": [
+        {
+          "m": 4,
+          "t": 0,
+          "depth": 3,
+          "states": 8,
+          "phase": [
+            15
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": true,
+          "normalized": 1
+        },
+        {
+          "m": 4,
+          "t": 1,
+          "depth": 4,
+          "states": 8,
+          "phase": [
+            30
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 4,
+          "t": 2,
+          "depth": 5,
+          "states": 8,
+          "phase": [
+            60
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 4,
+          "t": 3,
+          "depth": 6,
+          "states": 8,
+          "phase": [
+            120
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 4,
+          "t": 4,
+          "depth": 7,
+          "states": 8,
+          "phase": [
+            240
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        }
+      ]
+    },
+    {
+      "m": 5,
+      "relations": [
+        [
+          100,
+          []
+        ],
+        [
+          68,
+          []
+        ],
+        [
+          44,
+          []
+        ],
+        [
+          28,
+          []
+        ],
+        [
+          20,
+          [
+            6,
+            9
+          ]
+        ]
+      ],
+      "rows": [
+        {
+          "m": 5,
+          "t": 0,
+          "depth": 4,
+          "states": 10,
+          "phase": [
+            31
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": true,
+          "normalized": 1
+        },
+        {
+          "m": 5,
+          "t": 1,
+          "depth": 5,
+          "states": 10,
+          "phase": [
+            62
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 5,
+          "t": 2,
+          "depth": 6,
+          "states": 10,
+          "phase": [
+            124
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 5,
+          "t": 3,
+          "depth": 7,
+          "states": 10,
+          "phase": [
+            248
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 5,
+          "t": 4,
+          "depth": 8,
+          "states": 10,
+          "phase": [
+            496
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        }
+      ]
+    },
+    {
+      "m": 6,
+      "relations": [
+        [
+          144,
+          []
+        ],
+        [
+          104,
+          []
+        ],
+        [
+          72,
+          []
+        ],
+        [
+          48,
+          []
+        ],
+        [
+          32,
+          []
+        ],
+        [
+          24,
+          [
+            6,
+            9
+          ]
+        ]
+      ],
+      "rows": [
+        {
+          "m": 6,
+          "t": 0,
+          "depth": 5,
+          "states": 12,
+          "phase": [
+            63
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": true,
+          "normalized": 1
+        },
+        {
+          "m": 6,
+          "t": 1,
+          "depth": 6,
+          "states": 12,
+          "phase": [
+            126
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 6,
+          "t": 2,
+          "depth": 7,
+          "states": 12,
+          "phase": [
+            252
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 6,
+          "t": 3,
+          "depth": 8,
+          "states": 12,
+          "phase": [
+            504
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 6,
+          "t": 4,
+          "depth": 9,
+          "states": 12,
+          "phase": [
+            1008
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        }
+      ]
+    },
+    {
+      "m": 7,
+      "relations": [
+        [
+          196,
+          []
+        ],
+        [
+          148,
+          []
+        ],
+        [
+          108,
+          []
+        ],
+        [
+          76,
+          []
+        ],
+        [
+          52,
+          []
+        ],
+        [
+          36,
+          []
+        ],
+        [
+          28,
+          [
+            6,
+            9
+          ]
+        ]
+      ],
+      "rows": [
+        {
+          "m": 7,
+          "t": 0,
+          "depth": 6,
+          "states": 14,
+          "phase": [
+            127
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": true,
+          "normalized": 1
+        },
+        {
+          "m": 7,
+          "t": 1,
+          "depth": 7,
+          "states": 14,
+          "phase": [
+            254
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 7,
+          "t": 2,
+          "depth": 8,
+          "states": 14,
+          "phase": [
+            508
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 7,
+          "t": 3,
+          "depth": 9,
+          "states": 14,
+          "phase": [
+            1016
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        },
+        {
+          "m": 7,
+          "t": 4,
+          "depth": 10,
+          "states": 14,
+          "phase": [
+            2032
+          ],
+          "words": 2,
+          "key": 1,
+          "constant": false,
+          "normalized": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+git version 2.56.1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+✔ [2/12] Built Syntax (294ms)
+✔ [4/12] Built Inputs (2.3s)
+✔ [6/12] Built Goals (524ms)
+✔ [8/12] Built Guesses (522ms)
+⚠ [10/12] Built Challenge (219ms)
+warning: Challenge.lean:5:8: declaration uses `sorry`
+warning: Challenge.lean:7:8: declaration uses `sorry`
+warning: Challenge.lean:9:8: declaration uses `sorry`
+Build completed successfully (12 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, T4.oneStep, T4.necessary, T4.insufficient, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Strength
+✔ [10/18] Built Kernel (246ms)
+✔ [12/18] Built Invariants (4.9s)
+✔ [14/18] Built Answers (533ms)
+ℹ [16/18] Built Strength (841ms)
+info: Strength.lean:21:0: 'T4.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strength.lean:22:0: 'T4.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strength.lean:23:0: 'T4.insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, T4.oneStep, T4.necessary, T4.insufficient, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Strength
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 2663 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 2662 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 2662 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

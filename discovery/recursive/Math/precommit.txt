@@ -1,0 +1,8 @@
+All six generated instance files. Include every property, every failure.
+Two modular Fibonacci sequences with a phase clock, two simultaneous
+rotation/reflection actions on polygon vertices, two three-vertex
+chip-firing games. Random parameters selected only after freezing. No training
+on these inputs. Check all steps and verdicts with the fixed reference and
+compare the signed conclusions. Apply one uniform dependency wrapper for
+kernel export before every check. Use drand quicknet if available and
+different from the first round, otherwise OS entropy. Local hashes only.

@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+systems 243 factor comparisons 972
+first failure 1 naive 4
+cache (1, 1) (3, 2)
+full alphabet certificates 48
+(0, 2, 3, 1) (1, 3, 2, 0) (False, True, False, True)
+'exactSeams' depends on axioms: [propext, Quot.sound]
+'allPeriods' depends on axioms: [propext, Quot.sound]
+'generated' depends on axioms: [propext, Quot.sound]
+Dyad passed replay
+'feasible' depends on axioms: [propext, Quot.sound]
+'impossible' depends on axioms: [propext, Quot.sound]
+'frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cover passed replay
+'certified' depends on axioms: [propext, Quot.sound]
+Example passed replay
+is false

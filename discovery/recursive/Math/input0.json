@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "model": {
+    "id": "ring0",
+    "variables": {
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "initial": 0
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "initial": 1
+      },
+      "t": {
+        "type": "integer",
+        "min": 0,
+        "max": 3,
+        "initial": 0
+      }
+    },
+    "transitions": [
+      {
+        "id": "move0",
+        "when": "true",
+        "updates": {
+          "x": "y",
+          "y": "(x+y) if (x+y) < 9 else (x+y) - 9",
+          "t": "(t+1) if (t+1) < 4 else (t+1) - 4"
+        }
+      }
+    ]
+  },
+  "properties": [
+    {
+      "id": "nonzero",
+      "type": "invariant",
+      "expression": "x != 0 or y != 0"
+    },
+    {
+      "id": "phase",
+      "type": "invariant",
+      "expression": "x != 0 or t == 0"
+    },
+    {
+      "id": "repeat",
+      "type": "invariant",
+      "expression": "x != 0 or y != 1 or t == 0"
+    }
+  ]
+}

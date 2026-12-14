@@ -1,0 +1,12 @@
+Spec.lean: OK
+Solution.lean: OK
+TensorSpec.lean: OK
+TensorChallenge.lean: OK
+comparator.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+'Z.tablesExact' depends on axioms: [propext]
+'Z.matrixTrace' depends on axioms: [propext, Quot.sound]
+'Z.matrixFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel replay passed

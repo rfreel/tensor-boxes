@@ -1,0 +1,12 @@
+examples/producer_consumer/buffer_overflow.yaml 5 1 [False] []
+examples/producer_consumer/model.yaml 4 1 [True, False, True] [['can-always-drain', 'ctl'], ['full-implies-no-produce', 'ctl'], ['full-eventually-drained', 'response']]
+examples/resource_protocol/model.yaml 6 22 [True, True, False, False] []
+examples/resource_protocol/ordered.yaml 5 24 [True, True] [['can-always-restart', 'ctl']]
+examples/traffic_light/model.yaml 5 18 [True, True, True, False] [['always-recoverable', 'ctl'], ['green-ends', 'response'], ['ns-eventually-served', 'response']]
+1072791738 4 96 [True, True, False] []
+682310680 16 48 [True, False, False] []
+82150785 16 48 [True, False, False] []
+33152106 4 100 [True, True, False] []
+rejected edges
+rejected labels
+rejected set

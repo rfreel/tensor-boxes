@@ -1,0 +1,2 @@
+theorem original (a : Nat → Nat) (h : ListsResidues a) (n : Nat) :
+    a n + a (n+1) + a (n+2) + 1 = 8*(n+1)

@@ -1,0 +1,1 @@
+{"challenge_module":"ExactChallenge","solution_module":"ExactProof","theorem_names":["Runs.exactSpectrum"],"definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}

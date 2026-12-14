@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","solution_module":"Strength","theorem_names":["T4.oneStep","T4.necessary","T4.insufficient"],"definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}

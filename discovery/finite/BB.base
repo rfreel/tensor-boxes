@@ -1,0 +1,20 @@
+abbrev Rule := Option (Nat × Bool × Nat)
+abbrev Machine := List (Rule × Rule)
+abbrev Tape := Int → Bool
+abbrev State := Nat × Tape
+abbrev Window := Nat × List Nat
+def lookup (m : Machine) (q a : Nat) : Rule :=
+  let p := m[q]?.getD (none,none)
+  if a = 0 then p.1 else p.2
+def writeMove (t : Tape) (v : Nat × Bool × Nat) : State :=
+  (v.2.2,fun i =>
+    let j := if v.2.1 then i+1 else i-1
+    if j=0 then decide (v.1≠0) else t j)
+def step (m : Machine) (x : State) :=
+  (lookup m x.1 (x.2 0).toNat).map (writeMove x.2)
+def run (m : Machine) : Nat → Option State
+  | 0 => some (0, fun _ => false)
+  | n+1 => (run m n).bind (step m)
+def bit (v : Nat × Bool × Nat) := (decide (v.1≠0)).toNat
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000

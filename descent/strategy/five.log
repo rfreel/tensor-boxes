@@ -1,0 +1,6 @@
+'Case101.published_2_3' depends on axioms: [propext, Quot.sound]
+'Case103.published_2_5' depends on axioms: [propext, Quot.sound]
+'Case106.published_3_4' depends on axioms: [propext, Quot.sound]
+'Case107.published_3_5' depends on axioms: [propext, Quot.sound]
+'Case111.published_4_5' depends on axioms: [propext, Quot.sound]
+Five replayed

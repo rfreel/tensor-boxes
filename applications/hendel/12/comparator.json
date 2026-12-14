@@ -1,0 +1,1 @@
+{"challenge_module":"SquareChallenge","solution_module":"SquareProof","theorem_names":["Runs.hendel12"],"definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}

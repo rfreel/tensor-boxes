@@ -1,0 +1,8 @@
+name = "hendel"
+defaultTargets = ["Solution"]
+[[lean_lib]]
+name = "Spec"
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "Challenge"

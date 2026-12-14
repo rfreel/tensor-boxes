@@ -1,0 +1,1301 @@
+{
+  "sha": "73638c055d76ffaeb54e393a276c62df30c080ae",
+  "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/73638c055d76ffaeb54e393a276c62df30c080ae",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10539571d37fa06423770e6fb8fc312b4c487945",
+      "size": 263,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/10539571d37fa06423770e6fb8fc312b4c487945"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac6ab10c7cd4fe98264626ce9a619f0331c4fdad",
+      "size": 434,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/ac6ab10c7cd4fe98264626ce9a619f0331c4fdad"
+    },
+    {
+      "path": "CITATION.cff",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68b09b8ad1ad316393a1a0b50e02049b26911901",
+      "size": 568,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/68b09b8ad1ad316393a1a0b50e02049b26911901"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57330883fbb1526e660e359cfc0a627afc935c27",
+      "size": 1843,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/57330883fbb1526e660e359cfc0a627afc935c27"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f564d2f6bbf8d4c2505c92d7df05bca01c9995ba",
+      "size": 1095,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/f564d2f6bbf8d4c2505c92d7df05bca01c9995ba"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c5571a6bda9322f6403b3d5dbdd170cd695536f",
+      "size": 14290,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/1c5571a6bda9322f6403b3d5dbdd170cd695536f"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97ea5158486c53c8ec146b96b4ed8c2d66fe330a",
+      "size": 1201,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/97ea5158486c53c8ec146b96b4ed8c2d66fe330a"
+    },
+    {
+      "path": "benchmarks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a8c2a8be08b2ffc8cbc84ff0fc120fa6cc442b12",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/a8c2a8be08b2ffc8cbc84ff0fc120fa6cc442b12"
+    },
+    {
+      "path": "benchmarks/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "675c679ace26f652d37db98d8fef01f2391d8f0f",
+      "size": 1009,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/675c679ace26f652d37db98d8fef01f2391d8f0f"
+    },
+    {
+      "path": "benchmarks/generators.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "515d73fbb26c15de257056828804584de0fd98b2",
+      "size": 6030,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/515d73fbb26c15de257056828804584de0fd98b2"
+    },
+    {
+      "path": "benchmarks/results",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba973a3d7573f9e93563e2b41207b1d5f0821f8f",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/ba973a3d7573f9e93563e2b41207b1d5f0821f8f"
+    },
+    {
+      "path": "benchmarks/results/RESULTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dad3dbc8e728430efa880eb24bdedcd674d87e2",
+      "size": 2412,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/0dad3dbc8e728430efa880eb24bdedcd674d87e2"
+    },
+    {
+      "path": "benchmarks/results/memory-vs-indexing.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6df559fbd921ebf3181ca8f545e7bea6d02d94b",
+      "size": 62897,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b6df559fbd921ebf3181ca8f545e7bea6d02d94b"
+    },
+    {
+      "path": "benchmarks/results/results.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bf2f32f0c68151f901c168755efdd707789ee85",
+      "size": 4256,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/4bf2f32f0c68151f901c168755efdd707789ee85"
+    },
+    {
+      "path": "benchmarks/results/results.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22271a664135463916ae960b597e579f4a641ec3",
+      "size": 11170,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/22271a664135463916ae960b597e579f4a641ec3"
+    },
+    {
+      "path": "benchmarks/results/runtime-vs-indexing.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d48ae530bce69c7f0547afdb59627c0a96e9d37f",
+      "size": 60758,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/d48ae530bce69c7f0547afdb59627c0a96e9d37f"
+    },
+    {
+      "path": "benchmarks/results/runtime-vs-properties.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b637192e169c61cd2a820b84bae22c5b850d7f52",
+      "size": 50061,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b637192e169c61cd2a820b84bae22c5b850d7f52"
+    },
+    {
+      "path": "benchmarks/results/runtime-vs-states.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "084bb12c855697d9d921d9794d4109469a47bda5",
+      "size": 42088,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/084bb12c855697d9d921d9794d4109469a47bda5"
+    },
+    {
+      "path": "benchmarks/results/runtime-vs-trace-length.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25df4144b8175d529a5654a67295d80da7aa2de6",
+      "size": 54286,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/25df4144b8175d529a5654a67295d80da7aa2de6"
+    },
+    {
+      "path": "benchmarks/results/strategy-and-cache.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bd4548eb14dd5252c7a3aba24f197fc363ba31f",
+      "size": 37585,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/3bd4548eb14dd5252c7a3aba24f197fc363ba31f"
+    },
+    {
+      "path": "benchmarks/run_benchmarks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93822c5dc8475c4df5144caa6770d465edfd8493",
+      "size": 22772,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/93822c5dc8475c4df5144caa6770d465edfd8493"
+    },
+    {
+      "path": "corpus-results.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c530ee53d6b0b1f892803a1a53b2d99795b70736",
+      "size": 3446,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/c530ee53d6b0b1f892803a1a53b2d99795b70736"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "46143fa58e4db092ceba246d99f117ff512fd19c",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/46143fa58e4db092ceba246d99f117ff512fd19c"
+    },
+    {
+      "path": "docs/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cf4f93a08679bbe7b32cdad0543959d0f4923292",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/cf4f93a08679bbe7b32cdad0543959d0f4923292"
+    },
+    {
+      "path": "docs/images/algorithms.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dacf7093ca6b7bd593643169975e17d44906f7aa",
+      "size": 3763,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/dacf7093ca6b7bd593643169975e17d44906f7aa"
+    },
+    {
+      "path": "docs/images/architecture.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff2cc40ac03e2a73e266fdbb5c90d85d306493ac",
+      "size": 4187,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/ff2cc40ac03e2a73e266fdbb5c90d85d306493ac"
+    },
+    {
+      "path": "docs/images/benchmark-methodology.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81aaefb5962b817dc07f60feeddadb13017630cc",
+      "size": 3101,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/81aaefb5962b817dc07f60feeddadb13017630cc"
+    },
+    {
+      "path": "docs/images/benchmarks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2479b9468ae432441cf7adff32c57a94dcaf363b",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/2479b9468ae432441cf7adff32c57a94dcaf363b"
+    },
+    {
+      "path": "docs/images/benchmarks/memory-vs-indexing.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6df559fbd921ebf3181ca8f545e7bea6d02d94b",
+      "size": 62897,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b6df559fbd921ebf3181ca8f545e7bea6d02d94b"
+    },
+    {
+      "path": "docs/images/benchmarks/runtime-vs-indexing.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d48ae530bce69c7f0547afdb59627c0a96e9d37f",
+      "size": 60758,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/d48ae530bce69c7f0547afdb59627c0a96e9d37f"
+    },
+    {
+      "path": "docs/images/benchmarks/runtime-vs-properties.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b637192e169c61cd2a820b84bae22c5b850d7f52",
+      "size": 50061,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b637192e169c61cd2a820b84bae22c5b850d7f52"
+    },
+    {
+      "path": "docs/images/benchmarks/runtime-vs-states.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "084bb12c855697d9d921d9794d4109469a47bda5",
+      "size": 42088,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/084bb12c855697d9d921d9794d4109469a47bda5"
+    },
+    {
+      "path": "docs/images/benchmarks/runtime-vs-trace-length.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25df4144b8175d529a5654a67295d80da7aa2de6",
+      "size": 54286,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/25df4144b8175d529a5654a67295d80da7aa2de6"
+    },
+    {
+      "path": "docs/images/benchmarks/strategy-and-cache.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bd4548eb14dd5252c7a3aba24f197fc363ba31f",
+      "size": 37585,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/3bd4548eb14dd5252c7a3aba24f197fc363ba31f"
+    },
+    {
+      "path": "docs/images/correctness.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e431ee41cb7fda5436d3fb4dab2e585f4a377e0d",
+      "size": 4310,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/e431ee41cb7fda5436d3fb4dab2e585f4a377e0d"
+    },
+    {
+      "path": "docs/images/formal-semantics.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db8986bfcf12b7883ece87fc87eb2f17184a712d",
+      "size": 5467,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/db8986bfcf12b7883ece87fc87eb2f17184a712d"
+    },
+    {
+      "path": "docs/images/limitations.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8014788a8396c0b68e268765742444c124060d0",
+      "size": 2729,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/a8014788a8396c0b68e268765742444c124060d0"
+    },
+    {
+      "path": "docs/images/local_run",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6aa2ecfaf558b9c55001e687b4bb35314f99c0c6",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/6aa2ecfaf558b9c55001e687b4bb35314f99c0c6"
+    },
+    {
+      "path": "docs/images/local_run/prooftrail-code-quality.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1df20b45bbc71964a3cdf94fd4f500f7ab403c9",
+      "size": 46997,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/f1df20b45bbc71964a3cdf94fd4f500f7ab403c9"
+    },
+    {
+      "path": "docs/images/local_run/prooftrail-corpus.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28bee348ae065c82bd5e27ed10a3ce94c53eca4c",
+      "size": 182656,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/28bee348ae065c82bd5e27ed10a3ce94c53eca4c"
+    },
+    {
+      "path": "docs/images/local_run/prooftrail-coverage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27a7a5b953d6d1b5c9a54c23c0f819e868cf8185",
+      "size": 202347,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/27a7a5b953d6d1b5c9a54c23c0f819e868cf8185"
+    },
+    {
+      "path": "docs/images/local_run/prooftrail-tests.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "774f59331643c4dffc26235df488b14ea14f7329",
+      "size": 97774,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/774f59331643c4dffc26235df488b14ea14f7329"
+    },
+    {
+      "path": "docs/images/security.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddb0f1b0c0d02c10d8775689f3fd2a1b05c809d5",
+      "size": 2921,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/ddb0f1b0c0d02c10d8775689f3fd2a1b05c809d5"
+    },
+    {
+      "path": "docs/images/verification",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "56b099b343965e1cc100bb086b30b147219a384e",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/56b099b343965e1cc100bb086b30b147219a384e"
+    },
+    {
+      "path": "docs/images/verification/counterexample-trace.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63626f32453943bfd94b089f1098925e6215536a",
+      "size": 50404,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/63626f32453943bfd94b089f1098925e6215536a"
+    },
+    {
+      "path": "docs/images/verification/ctl-verification.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb62bd40ba9d1863f5e7ecd05b0e92875ecee56a",
+      "size": 73189,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/cb62bd40ba9d1863f5e7ecd05b0e92875ecee56a"
+    },
+    {
+      "path": "docs/images/verification/json-verification-report.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e99f8b50421b5ce3d4f12b6ccfbd5b1f01aefaa3",
+      "size": 34634,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/e99f8b50421b5ce3d4f12b6ccfbd5b1f01aefaa3"
+    },
+    {
+      "path": "docs/images/verification/traffic-light-state-graph.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "708ed9c8f0ee6b4cbad18bc2eca71980b4a5cfe1",
+      "size": 45378,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/708ed9c8f0ee6b4cbad18bc2eca71980b4a5cfe1"
+    },
+    {
+      "path": "examples",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d62ae1aacc083bc3f9f56a8a7a8db3dc17e82dab",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/d62ae1aacc083bc3f9f56a8a7a8db3dc17e82dab"
+    },
+    {
+      "path": "examples/counter",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "018dd29af19062164d1e1e8de3c7f5427355e4d4",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/018dd29af19062164d1e1e8de3c7f5427355e4d4"
+    },
+    {
+      "path": "examples/counter/domain_error.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12ade6b1ae6c94a1bcc24a6786cf764801924c6b",
+      "size": 514,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/12ade6b1ae6c94a1bcc24a6786cf764801924c6b"
+    },
+    {
+      "path": "examples/counter/safe_counter.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b41021452674d8e11cad29d644540a69f7be9355",
+      "size": 1144,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b41021452674d8e11cad29d644540a69f7be9355"
+    },
+    {
+      "path": "examples/counter/unsafe_counter.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cdacc32fc803232b3b7023317900c656cc838bc",
+      "size": 494,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/5cdacc32fc803232b3b7023317900c656cc838bc"
+    },
+    {
+      "path": "examples/counter/unsafe_counter.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "350844db5ebd1074bf8ecf49f992f36e632dbd26",
+      "size": 577,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/350844db5ebd1074bf8ecf49f992f36e632dbd26"
+    },
+    {
+      "path": "examples/invalid",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cf0b82dbd89656192735a32ff780f1d35cd0168b",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/cf0b82dbd89656192735a32ff780f1d35cd0168b"
+    },
+    {
+      "path": "examples/invalid/bad_ctl.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a26d5a10f2c771f5ec1c7ae7e9d0a38cc48b0c7",
+      "size": 149,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/0a26d5a10f2c771f5ec1c7ae7e9d0a38cc48b0c7"
+    },
+    {
+      "path": "examples/invalid/bad_schema_version.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8b08651a58a46bf366d3137b7591c4a593bb4e4",
+      "size": 92,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/d8b08651a58a46bf366d3137b7591c4a593bb4e4"
+    },
+    {
+      "path": "examples/invalid/bool_as_int.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9233b0db81a31f152aaab81abfcfd7bc87115052",
+      "size": 100,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/9233b0db81a31f152aaab81abfcfd7bc87115052"
+    },
+    {
+      "path": "examples/invalid/code_injection.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf6c74de36c8f4e6e2f2f406c3d6d86f5f6598c",
+      "size": 305,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/3bf6c74de36c8f4e6e2f2f406c3d6d86f5f6598c"
+    },
+    {
+      "path": "examples/invalid/duplicate_key.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96896c71eb65ef9d66ba6843559e0605d70ba7a6",
+      "size": 113,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/96896c71eb65ef9d66ba6843559e0605d70ba7a6"
+    },
+    {
+      "path": "examples/invalid/duplicate_property.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0c1f491d69c5192ec84a405d96554fd3f5f7c57",
+      "size": 216,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/c0c1f491d69c5192ec84a405d96554fd3f5f7c57"
+    },
+    {
+      "path": "examples/invalid/initial_out_of_domain.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dc9247cb6b7d0a8aedf0e15c12162deefa602b5",
+      "size": 113,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/6dc9247cb6b7d0a8aedf0e15c12162deefa602b5"
+    },
+    {
+      "path": "examples/invalid/syntax_error.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be1dc90b8625db860d35f2a6d3a9aca481cb79da",
+      "size": 193,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/be1dc90b8625db860d35f2a6d3a9aca481cb79da"
+    },
+    {
+      "path": "examples/invalid/type_error.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb83396563736ef2eed04054c2cd3352fb7863fe",
+      "size": 174,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/bb83396563736ef2eed04054c2cd3352fb7863fe"
+    },
+    {
+      "path": "examples/invalid/unknown_key.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3431a2d34ef34b933a72794e0b34f1ef92acbc3",
+      "size": 145,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b3431a2d34ef34b933a72794e0b34f1ef92acbc3"
+    },
+    {
+      "path": "examples/invalid/unknown_variable.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc1de656f3f41838fd34599d67b07d44961f89a0",
+      "size": 191,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/bc1de656f3f41838fd34599d67b07d44961f89a0"
+    },
+    {
+      "path": "examples/invalid/yaml_alias.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e48e4d77a819fa5d18471c26b7af4d45146ac851",
+      "size": 109,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/e48e4d77a819fa5d18471c26b7af4d45146ac851"
+    },
+    {
+      "path": "examples/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31470e86a0d797cee2010d07e2c68ae6092040ef",
+      "size": 22629,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/31470e86a0d797cee2010d07e2c68ae6092040ef"
+    },
+    {
+      "path": "examples/misc",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c831a17223d55879dc7206b533256bbd01140e05",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/c831a17223d55879dc7206b533256bbd01140e05"
+    },
+    {
+      "path": "examples/misc/cycle.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d72cb387285957691f138d5b5f8096083a2b5929",
+      "size": 843,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/d72cb387285957691f138d5b5f8096083a2b5929"
+    },
+    {
+      "path": "examples/misc/diamond.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db998918fcd667e085ea5a2bb66e1c23d501b925",
+      "size": 1118,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/db998918fcd667e085ea5a2bb66e1c23d501b925"
+    },
+    {
+      "path": "examples/misc/long_trace.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9409bc31e0066d8adf7022360f03deafe50e7220",
+      "size": 431,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/9409bc31e0066d8adf7022360f03deafe50e7220"
+    },
+    {
+      "path": "examples/misc/multi_init.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6af82ea13fa63bcb2ef410e00174a79238ea2e9e",
+      "size": 612,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/6af82ea13fa63bcb2ef410e00174a79238ea2e9e"
+    },
+    {
+      "path": "examples/peterson",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "829af794ed88466a2905d7670e328d655f393c2c",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/829af794ed88466a2905d7670e328d655f393c2c"
+    },
+    {
+      "path": "examples/peterson/broken_mutex.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7837bb8ec0ddef8a098499aacfbf0ad382294da0",
+      "size": 1386,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/7837bb8ec0ddef8a098499aacfbf0ad382294da0"
+    },
+    {
+      "path": "examples/peterson/model.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5540146a56e3884df3a9bd5837a3d4ab2432ea0a",
+      "size": 2329,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/5540146a56e3884df3a9bd5837a3d4ab2432ea0a"
+    },
+    {
+      "path": "examples/producer_consumer",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f5cc5f56f521eb244c8150480a21b8671c50f91d",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/f5cc5f56f521eb244c8150480a21b8671c50f91d"
+    },
+    {
+      "path": "examples/producer_consumer/buffer_overflow.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e231fece4881b314201c25ee916741ca2b0e841",
+      "size": 703,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/5e231fece4881b314201c25ee916741ca2b0e841"
+    },
+    {
+      "path": "examples/producer_consumer/model.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5522e76817b73f76828b379f8ba78ee78eb6281",
+      "size": 1333,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/a5522e76817b73f76828b379f8ba78ee78eb6281"
+    },
+    {
+      "path": "examples/resource_protocol",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c5a2abd7a83e857e6f2a132cc0f1d2829e5d7b19",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/c5a2abd7a83e857e6f2a132cc0f1d2829e5d7b19"
+    },
+    {
+      "path": "examples/resource_protocol/model.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "713ae83add2a58151cf8e8aac7a619b386491bf6",
+      "size": 1865,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/713ae83add2a58151cf8e8aac7a619b386491bf6"
+    },
+    {
+      "path": "examples/resource_protocol/ordered.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a7b113ac58c2e125243c6cde61c3edd5618c117",
+      "size": 1610,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/0a7b113ac58c2e125243c6cde61c3edd5618c117"
+    },
+    {
+      "path": "examples/traffic_light",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1abeacdf4d5168759cb46a44762bf7ec7b88bdeb",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/1abeacdf4d5168759cb46a44762bf7ec7b88bdeb"
+    },
+    {
+      "path": "examples/traffic_light/model.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16bf2eb88dd2b69181f4875f4701ae7c412c875e",
+      "size": 2065,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/16bf2eb88dd2b69181f4875f4701ae7c412c875e"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1759f3a603175c8f95ae25ba41f8d63f25016e2a",
+      "size": 1461,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/1759f3a603175c8f95ae25ba41f8d63f25016e2a"
+    },
+    {
+      "path": "reports",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f90ac8650b3c576f54948968c7578dd03f6f62c2",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/f90ac8650b3c576f54948968c7578dd03f6f62c2"
+    },
+    {
+      "path": "reports/counter.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b16ae2c70b09c230953b5d7eca9a338cace076e6",
+      "size": 2112,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b16ae2c70b09c230953b5d7eca9a338cace076e6"
+    },
+    {
+      "path": "research",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d302f9ee39aec536b09aaa842f75c53577b7fd4b",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/d302f9ee39aec536b09aaa842f75c53577b7fd4b"
+    },
+    {
+      "path": "research/design-decisions",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a8d8bf29e81f6faa1aaf9daa75eb600ef6e29439",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/a8d8bf29e81f6faa1aaf9daa75eb600ef6e29439"
+    },
+    {
+      "path": "research/design-decisions/0001-explicit-state-python-first.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47ef40f17b5161ba3a9ad6fccf1475cf5ab97080",
+      "size": 575,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/47ef40f17b5161ba3a9ad6fccf1475cf5ab97080"
+    },
+    {
+      "path": "research/design-decisions/0002-verdict-semantics.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98ba5b3c682089e59250cbd8ae187dca734c8967",
+      "size": 546,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/98ba5b3c682089e59250cbd8ae187dca734c8967"
+    },
+    {
+      "path": "research/design-decisions/0003-totalization-and-no-fairness.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d1cd4020273300ca03d467aaa0f77ddcfc08b6d",
+      "size": 515,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/0d1cd4020273300ca03d467aaa0f77ddcfc08b6d"
+    },
+    {
+      "path": "research/design-decisions/0004-restricted-expressions.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f58058fa51e945953c134601092fa4bb7458e741",
+      "size": 368,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/f58058fa51e945953c134601092fa4bb7458e741"
+    },
+    {
+      "path": "research/experiment-notes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ae5e10193baa61cfe7f2a18f316eb472fe3f8b31",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/ae5e10193baa61cfe7f2a18f316eb472fe3f8b31"
+    },
+    {
+      "path": "research/experiment-notes/2026-10-31-first-benchmark-run.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b4e398f6c8aab9d9a40e6bd3ffda3967fea6c00",
+      "size": 1004,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/9b4e398f6c8aab9d9a40e6bd3ffda3967fea6c00"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f084e0e32e7ce702edb2130aa1d19f2e533fb6ad",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/f084e0e32e7ce702edb2130aa1d19f2e533fb6ad"
+    },
+    {
+      "path": "scripts/render_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4abe936eab5d6271729c5533cf16a012f24e124b",
+      "size": 1232,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/4abe936eab5d6271729c5533cf16a012f24e124b"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5a9fd3d3e26a03162d780da13732f1372d3ef224",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/5a9fd3d3e26a03162d780da13732f1372d3ef224"
+    },
+    {
+      "path": "src/prooftrail",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e6d5b5c6ced864b34915ad618eb1594c428e4788",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/e6d5b5c6ced864b34915ad618eb1594c428e4788"
+    },
+    {
+      "path": "src/prooftrail/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd62a3a7f4dd1f7bb051fe074bd018dbde4551d9",
+      "size": 644,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/cd62a3a7f4dd1f7bb051fe074bd018dbde4551d9"
+    },
+    {
+      "path": "src/prooftrail/__main__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7ec598fb0c20b5d4600ed1c42355c621207600a",
+      "size": 137,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/d7ec598fb0c20b5d4600ed1c42355c621207600a"
+    },
+    {
+      "path": "src/prooftrail/cli.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9007b540156119b7e8f456e1df0a09e8af989a8",
+      "size": 11713,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/f9007b540156119b7e8f456e1df0a09e8af989a8"
+    },
+    {
+      "path": "src/prooftrail/corpus.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee2325897e45dd268e53f47ae3b882824874b1b1",
+      "size": 8377,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/ee2325897e45dd268e53f47ae3b882824874b1b1"
+    },
+    {
+      "path": "src/prooftrail/errors.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c9cc371a0d1cdb427d7a7f6b5ff3e6067362581",
+      "size": 987,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/5c9cc371a0d1cdb427d7a7f6b5ff3e6067362581"
+    },
+    {
+      "path": "src/prooftrail/exploration",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "333eb6c3a5f0858e90e1a973e4ff1605a373be64",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/333eb6c3a5f0858e90e1a973e4ff1605a373be64"
+    },
+    {
+      "path": "src/prooftrail/exploration/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9c2b3533a20db72aefbe3f6752c958f36fc4129",
+      "size": 403,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b9c2b3533a20db72aefbe3f6752c958f36fc4129"
+    },
+    {
+      "path": "src/prooftrail/exploration/bfs.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edf9a6617d6511e66a7374cf19c082ec43b7077b",
+      "size": 8377,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/edf9a6617d6511e66a7374cf19c082ec43b7077b"
+    },
+    {
+      "path": "src/prooftrail/exploration/indexing.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b401db05ede586cdf0f3874b63b55c9451d844d3",
+      "size": 3118,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b401db05ede586cdf0f3874b63b55c9451d844d3"
+    },
+    {
+      "path": "src/prooftrail/exploration/predecessor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9803f6973cebf737464f9adbab8ffb6b1aaf6d2",
+      "size": 968,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b9803f6973cebf737464f9adbab8ffb6b1aaf6d2"
+    },
+    {
+      "path": "src/prooftrail/model",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "78521fb2eff3304137c0852abcd6ca5534d7b775",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/78521fb2eff3304137c0852abcd6ca5534d7b775"
+    },
+    {
+      "path": "src/prooftrail/model/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1591e1a25a46410774e1de837f2eae3ec54a154",
+      "size": 413,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b1591e1a25a46410774e1de837f2eae3ec54a154"
+    },
+    {
+      "path": "src/prooftrail/model/expressions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e1e065bf7e06a26f1eafb545cc288e8d7a4ed3e",
+      "size": 13153,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/3e1e065bf7e06a26f1eafb545cc288e8d7a4ed3e"
+    },
+    {
+      "path": "src/prooftrail/model/parser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba829da2f94bc330c4aad3fe750758938e8b2944",
+      "size": 21100,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/ba829da2f94bc330c4aad3fe750758938e8b2944"
+    },
+    {
+      "path": "src/prooftrail/model/state.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2af643d0f042d1b8a7721f3a949794d615f06aa5",
+      "size": 4255,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/2af643d0f042d1b8a7721f3a949794d615f06aa5"
+    },
+    {
+      "path": "src/prooftrail/model/system.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc76e0ca4982dbf042801378c60a120a94464324",
+      "size": 11572,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/dc76e0ca4982dbf042801378c60a120a94464324"
+    },
+    {
+      "path": "src/prooftrail/model/transition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "831814b7b81fc318df44c384ad27e9211db4cbd8",
+      "size": 949,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/831814b7b81fc318df44c384ad27e9211db4cbd8"
+    },
+    {
+      "path": "src/prooftrail/properties",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d2d5c3de462091e900b13290d3634b8aeb607664",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/d2d5c3de462091e900b13290d3634b8aeb607664"
+    },
+    {
+      "path": "src/prooftrail/properties/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0025220be9fffdf56ac9684abf6b53a5fb57b471",
+      "size": 569,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/0025220be9fffdf56ac9684abf6b53a5fb57b471"
+    },
+    {
+      "path": "src/prooftrail/properties/base.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10cb727aad047c3200835723a50d69c77c18d5c1",
+      "size": 488,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/10cb727aad047c3200835723a50d69c77c18d5c1"
+    },
+    {
+      "path": "src/prooftrail/properties/ctl.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b90f106ae9afa2bb1de49866a8f71c6e481b5e1",
+      "size": 18122,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/1b90f106ae9afa2bb1de49866a8f71c6e481b5e1"
+    },
+    {
+      "path": "src/prooftrail/properties/deadlock.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43445a22489e0bd5c4cc5ce43b91a3be39dd9862",
+      "size": 805,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/43445a22489e0bd5c4cc5ce43b91a3be39dd9862"
+    },
+    {
+      "path": "src/prooftrail/properties/invariant.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f04b1663096a81338b4293b13b412ab25d9f4d52",
+      "size": 721,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/f04b1663096a81338b4293b13b412ab25d9f4d52"
+    },
+    {
+      "path": "src/prooftrail/properties/reachability.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f79854d4c4dae4d0756d5e2aceddb5fc368d3bef",
+      "size": 797,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/f79854d4c4dae4d0756d5e2aceddb5fc368d3bef"
+    },
+    {
+      "path": "src/prooftrail/reporting",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f82ca72534bbd6ebfb59a53002ba589740d466c7",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/f82ca72534bbd6ebfb59a53002ba589740d466c7"
+    },
+    {
+      "path": "src/prooftrail/reporting/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aad341e63136966936260159b504234efa49dd6d",
+      "size": 534,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/aad341e63136966936260159b504234efa49dd6d"
+    },
+    {
+      "path": "src/prooftrail/reporting/json_report.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b786fbad3f4dcbd12a60d7d274d40b3776914e95",
+      "size": 10986,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b786fbad3f4dcbd12a60d7d274d40b3776914e95"
+    },
+    {
+      "path": "src/prooftrail/verification",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4b6e31539ae4186431d90b225a09b56a7eb51c9a",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/4b6e31539ae4186431d90b225a09b56a7eb51c9a"
+    },
+    {
+      "path": "src/prooftrail/verification/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b2ce009a230f42fef965e4e78d04c86b5dadc91",
+      "size": 537,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/4b2ce009a230f42fef965e4e78d04c86b5dadc91"
+    },
+    {
+      "path": "src/prooftrail/verification/counterexample.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f53de9a74c10ac086067ee04d4b98e5c0d6ee90",
+      "size": 12129,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/4f53de9a74c10ac086067ee04d4b98e5c0d6ee90"
+    },
+    {
+      "path": "src/prooftrail/verification/engine.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b248fa80e06c2bff7034e48a4dbb0f9901ec0564",
+      "size": 13984,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/b248fa80e06c2bff7034e48a4dbb0f9901ec0564"
+    },
+    {
+      "path": "src/prooftrail/verification/replay.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cb4530b18449c1909b38e8172e705a2ba6ef284",
+      "size": 3817,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/0cb4530b18449c1909b38e8172e705a2ba6ef284"
+    },
+    {
+      "path": "src/prooftrail/verification/results.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8821caa9a7de367ca03140cc6f5dc53a4e4eb64c",
+      "size": 4405,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/8821caa9a7de367ca03140cc6f5dc53a4e4eb64c"
+    },
+    {
+      "path": "src/prooftrail/visualization",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "61c10a66a3ccba9ebf1108d195ec42c2b721922d",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/61c10a66a3ccba9ebf1108d195ec42c2b721922d"
+    },
+    {
+      "path": "src/prooftrail/visualization/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "436ba4943302adf0077c0ca1d96b92b154add45e",
+      "size": 313,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/436ba4943302adf0077c0ca1d96b92b154add45e"
+    },
+    {
+      "path": "src/prooftrail/visualization/graph.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f933d4b4710dc7c725b616546a0cf1043f4b5674",
+      "size": 7639,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/f933d4b4710dc7c725b616546a0cf1043f4b5674"
+    },
+    {
+      "path": "src/prooftrail_model_checker.egg-info",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b0d4757aabf579e92cffa0f92f6e98377f2483b6",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/b0d4757aabf579e92cffa0f92f6e98377f2483b6"
+    },
+    {
+      "path": "src/prooftrail_model_checker.egg-info/PKG-INFO",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a1e961bc17bde588204352d4448683ece890388",
+      "size": 8797,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/0a1e961bc17bde588204352d4448683ece890388"
+    },
+    {
+      "path": "src/prooftrail_model_checker.egg-info/SOURCES.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f047dca01d8876f80686f2bc52f849294752e41",
+      "size": 1403,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/4f047dca01d8876f80686f2bc52f849294752e41"
+    },
+    {
+      "path": "src/prooftrail_model_checker.egg-info/dependency_links.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/8b137891791fe96927ad78e64b0aad7bded08bdc"
+    },
+    {
+      "path": "src/prooftrail_model_checker.egg-info/entry_points.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "487f5e6d62e253919f44e1f3b65c17ec642ac119",
+      "size": 51,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/487f5e6d62e253919f44e1f3b65c17ec642ac119"
+    },
+    {
+      "path": "src/prooftrail_model_checker.egg-info/requires.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f04b4f209643b906abd4a65dec1f2046e8f961d",
+      "size": 134,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/4f04b4f209643b906abd4a65dec1f2046e8f961d"
+    },
+    {
+      "path": "src/prooftrail_model_checker.egg-info/top_level.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2b9d9248677813e156d7fd60b972c1d4c5cd36c",
+      "size": 11,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/e2b9d9248677813e156d7fd60b972c1d4c5cd36c"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "addd93aaf7f5e92fd155336a17a0e34e18707f48",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/addd93aaf7f5e92fd155336a17a0e34e18707f48"
+    },
+    {
+      "path": "tests/conftest.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5df6aeb9fcd731d500a5aa39a4f956f1868f4d07",
+      "size": 802,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/5df6aeb9fcd731d500a5aa39a4f956f1868f4d07"
+    },
+    {
+      "path": "tests/integration",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "59cb2fdafedea50e4f5316ffd67eb086fce0f77e",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/59cb2fdafedea50e4f5316ffd67eb086fce0f77e"
+    },
+    {
+      "path": "tests/integration/test_end_to_end.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e55f5e52d052abc69badc70ce7a13ffb87e1b43",
+      "size": 6060,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/6e55f5e52d052abc69badc70ce7a13ffb87e1b43"
+    },
+    {
+      "path": "tests/integration/test_security.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64c6c0531abcd6107fad9d1c9ceb0c6fcf7b9c07",
+      "size": 4462,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/64c6c0531abcd6107fad9d1c9ceb0c6fcf7b9c07"
+    },
+    {
+      "path": "tests/properties",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "52b1e60d35564e1f89815deb1c469cc575f42c98",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/52b1e60d35564e1f89815deb1c469cc575f42c98"
+    },
+    {
+      "path": "tests/properties/test_against_reference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c3d4e991ad47cd00324c0447998df8cf266828c",
+      "size": 12308,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/4c3d4e991ad47cd00324c0447998df8cf266828c"
+    },
+    {
+      "path": "tests/regression",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8291cbda0d1c8e06bc21af3ccf9d2277a185b1d0",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/8291cbda0d1c8e06bc21af3ccf9d2277a185b1d0"
+    },
+    {
+      "path": "tests/regression/test_pinned_guards.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86e75e36caffc3547c6a71a5fde1c5379a1d3ca0",
+      "size": 7021,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/86e75e36caffc3547c6a71a5fde1c5379a1d3ca0"
+    },
+    {
+      "path": "tests/support.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "576c7adb44c23e6f5e18ff64c6e17e445d462ce0",
+      "size": 8881,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/576c7adb44c23e6f5e18ff64c6e17e445d462ce0"
+    },
+    {
+      "path": "tests/unit",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cc518b2526101f88d8a5c5d386fb922f2e83beab",
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/trees/cc518b2526101f88d8a5c5d386fb922f2e83beab"
+    },
+    {
+      "path": "tests/unit/test_benchmark_generators.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e8f43e542d1ab35457ed4724fa4470580ab5d7c",
+      "size": 2397,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/2e8f43e542d1ab35457ed4724fa4470580ab5d7c"
+    },
+    {
+      "path": "tests/unit/test_cli.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ade8c7f88d2a71b595843a54033ef9333cc0db03",
+      "size": 13349,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/ade8c7f88d2a71b595843a54033ef9333cc0db03"
+    },
+    {
+      "path": "tests/unit/test_corpus.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02685e03ded7dcd87a585ef15a36610791b7f89f",
+      "size": 7528,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/02685e03ded7dcd87a585ef15a36610791b7f89f"
+    },
+    {
+      "path": "tests/unit/test_ctl.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "482493e2027ec0770a1ad3300b31b8f2505de203",
+      "size": 8756,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/482493e2027ec0770a1ad3300b31b8f2505de203"
+    },
+    {
+      "path": "tests/unit/test_engine.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da6d1aaca7f24503f1402030a2f6e3d7234ef985",
+      "size": 13164,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/da6d1aaca7f24503f1402030a2f6e3d7234ef985"
+    },
+    {
+      "path": "tests/unit/test_exploration.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08f001be7e4acb1421dada8b3a6627159a09d280",
+      "size": 8088,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/08f001be7e4acb1421dada8b3a6627159a09d280"
+    },
+    {
+      "path": "tests/unit/test_expressions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48b2f7565c63571f51fadd88c47f588dd624d35f",
+      "size": 7450,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/48b2f7565c63571f51fadd88c47f588dd624d35f"
+    },
+    {
+      "path": "tests/unit/test_parser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7526bfe0d33f3b451e4127cee54971965e8f7c62",
+      "size": 11965,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/7526bfe0d33f3b451e4127cee54971965e8f7c62"
+    },
+    {
+      "path": "tests/unit/test_reporting.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c02fb71ecd3b1b4772381e336070e8871d18e9e",
+      "size": 11268,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/9c02fb71ecd3b1b4772381e336070e8871d18e9e"
+    },
+    {
+      "path": "tests/unit/test_state.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf84b36fb29fd68c709c52adbf2b546802ad2d8a",
+      "size": 2946,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/cf84b36fb29fd68c709c52adbf2b546802ad2d8a"
+    },
+    {
+      "path": "tests/unit/test_system.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eff6533b35a43e127ccd54c1f1675d06efe3c1ef",
+      "size": 9258,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/eff6533b35a43e127ccd54c1f1675d06efe3c1ef"
+    },
+    {
+      "path": "tests/unit/test_traces.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71e9576b3f66d6877b10eaf76867d436e4c1e144",
+      "size": 5137,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/71e9576b3f66d6877b10eaf76867d436e4c1e144"
+    },
+    {
+      "path": "tests/unit/test_visualization.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68d4274325a1542f5387e9ebb3703b0cf75de565",
+      "size": 3544,
+      "url": "https://api.github.com/repos/thanhmaitran/ProofTrail/git/blobs/68d4274325a1542f5387e9ebb3703b0cf75de565"
+    }
+  ],
+  "truncated": false
+}

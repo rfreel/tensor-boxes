@@ -1,0 +1,4 @@
+4 (1, 0, 2, 0)
+'T4.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T4.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T4.insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]

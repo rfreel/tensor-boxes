@@ -1,0 +1,148 @@
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+git version 2.56.1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+✔ [2/10] Built Syntax (263ms)
+✔ [4/10] Built Spec (397ms)
+✔ [6/10] Built Learned (241ms)
+⚠ [8/10] Built Challenge (525ms)
+warning: Challenge.lean:5:8: declaration uses `sorry`
+warning: Challenge.lean:6:8: declaration uses `sorry`
+warning: Challenge.lean:7:8: declaration uses `sorry`
+warning: Challenge.lean:8:8: declaration uses `sorry`
+warning: Challenge.lean:9:8: declaration uses `sorry`
+warning: Challenge.lean:10:8: declaration uses `sorry`
+warning: Challenge.lean:11:8: declaration uses `sorry`
+warning: Challenge.lean:12:8: declaration uses `sorry`
+warning: Challenge.lean:13:8: declaration uses `sorry`
+warning: Challenge.lean:14:8: declaration uses `sorry`
+warning: Challenge.lean:15:8: declaration uses `sorry`
+warning: Challenge.lean:16:8: declaration uses `sorry`
+warning: Challenge.lean:17:8: declaration uses `sorry`
+warning: Challenge.lean:18:8: declaration uses `sorry`
+warning: Challenge.lean:19:8: declaration uses `sorry`
+warning: Challenge.lean:20:8: declaration uses `sorry`
+warning: Challenge.lean:21:8: declaration uses `sorry`
+warning: Challenge.lean:22:8: declaration uses `sorry`
+warning: Challenge.lean:23:8: declaration uses `sorry`
+warning: Challenge.lean:24:8: declaration uses `sorry`
+warning: Challenge.lean:25:8: declaration uses `sorry`
+warning: Challenge.lean:26:8: declaration uses `sorry`
+warning: Challenge.lean:27:8: declaration uses `sorry`
+warning: Challenge.lean:28:8: declaration uses `sorry`
+warning: Challenge.lean:29:8: declaration uses `sorry`
+warning: Challenge.lean:30:8: declaration uses `sorry`
+warning: Challenge.lean:31:8: declaration uses `sorry`
+warning: Challenge.lean:32:8: declaration uses `sorry`
+warning: Challenge.lean:33:8: declaration uses `sorry`
+warning: Challenge.lean:34:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+warning: Challenge.lean:36:8: declaration uses `sorry`
+warning: Challenge.lean:37:8: declaration uses `sorry`
+warning: Challenge.lean:38:8: declaration uses `sorry`
+warning: Challenge.lean:39:8: declaration uses `sorry`
+warning: Challenge.lean:40:8: declaration uses `sorry`
+warning: Challenge.lean:41:8: declaration uses `sorry`
+warning: Challenge.lean:42:8: declaration uses `sorry`
+warning: Challenge.lean:43:8: declaration uses `sorry`
+warning: Challenge.lean:44:8: declaration uses `sorry`
+warning: Challenge.lean:45:8: declaration uses `sorry`
+warning: Challenge.lean:46:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:48:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
+warning: Challenge.lean:50:8: declaration uses `sorry`
+warning: Challenge.lean:51:8: declaration uses `sorry`
+warning: Challenge.lean:52:8: declaration uses `sorry`
+warning: Challenge.lean:53:8: declaration uses `sorry`
+warning: Challenge.lean:54:8: declaration uses `sorry`
+warning: Challenge.lean:55:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:57:8: declaration uses `sorry`
+warning: Challenge.lean:58:8: declaration uses `sorry`
+warning: Challenge.lean:59:8: declaration uses `sorry`
+warning: Challenge.lean:60:8: declaration uses `sorry`
+warning: Challenge.lean:61:8: declaration uses `sorry`
+warning: Challenge.lean:62:8: declaration uses `sorry`
+warning: Challenge.lean:63:8: declaration uses `sorry`
+warning: Challenge.lean:64:8: declaration uses `sorry`
+warning: Challenge.lean:65:8: declaration uses `sorry`
+warning: Challenge.lean:66:8: declaration uses `sorry`
+warning: Challenge.lean:67:8: declaration uses `sorry`
+warning: Challenge.lean:68:8: declaration uses `sorry`
+warning: Challenge.lean:69:8: declaration uses `sorry`
+warning: Challenge.lean:70:8: declaration uses `sorry`
+warning: Challenge.lean:71:8: declaration uses `sorry`
+warning: Challenge.lean:72:8: declaration uses `sorry`
+warning: Challenge.lean:73:8: declaration uses `sorry`
+warning: Challenge.lean:74:8: declaration uses `sorry`
+warning: Challenge.lean:75:8: declaration uses `sorry`
+warning: Challenge.lean:76:8: declaration uses `sorry`
+warning: Challenge.lean:77:8: declaration uses `sorry`
+warning: Challenge.lean:78:8: declaration uses `sorry`
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:80:8: declaration uses `sorry`
+warning: Challenge.lean:81:8: declaration uses `sorry`
+warning: Challenge.lean:82:8: declaration uses `sorry`
+warning: Challenge.lean:83:8: declaration uses `sorry`
+warning: Challenge.lean:84:8: declaration uses `sorry`
+warning: Challenge.lean:85:8: declaration uses `sorry`
+warning: Challenge.lean:86:8: declaration uses `sorry`
+warning: Challenge.lean:87:8: declaration uses `sorry`
+warning: Challenge.lean:88:8: declaration uses `sorry`
+warning: Challenge.lean:89:8: declaration uses `sorry`
+warning: Challenge.lean:90:8: declaration uses `sorry`
+warning: Challenge.lean:91:8: declaration uses `sorry`
+warning: Challenge.lean:92:8: declaration uses `sorry`
+warning: Challenge.lean:93:8: declaration uses `sorry`
+warning: Challenge.lean:94:8: declaration uses `sorry`
+warning: Challenge.lean:95:8: declaration uses `sorry`
+warning: Challenge.lean:96:8: declaration uses `sorry`
+warning: Challenge.lean:97:8: declaration uses `sorry`
+warning: Challenge.lean:98:8: declaration uses `sorry`
+warning: Challenge.lean:99:8: declaration uses `sorry`
+warning: Challenge.lean:100:8: declaration uses `sorry`
+warning: Challenge.lean:101:8: declaration uses `sorry`
+warning: Challenge.lean:102:8: declaration uses `sorry`
+warning: Challenge.lean:103:8: declaration uses `sorry`
+warning: Challenge.lean:104:8: declaration uses `sorry`
+warning: Challenge.lean:105:8: declaration uses `sorry`
+warning: Challenge.lean:106:8: declaration uses `sorry`
+warning: Challenge.lean:107:8: declaration uses `sorry`
+warning: Challenge.lean:108:8: declaration uses `sorry`
+warning: Challenge.lean:109:8: declaration uses `sorry`
+warning: Challenge.lean:110:8: declaration uses `sorry`
+warning: Challenge.lean:111:8: declaration uses `sorry`
+warning: Challenge.lean:112:8: declaration uses `sorry`
+Build completed successfully (10 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, stride, nonperiodic, escapeAll, finiteFailure, exponents, tensorRule, B8K3.ok, B8K3.necessary, B8K1.ok, B8K1.necessary, B8K1.strict, B8K1.factor, B8K1.needed, B8K1.residual, B8K1.nested, B8K1.refute, B64K9.ok, B64K9.necessary, B64K1.ok, B64K1.necessary, B64K1.strict, B64K1.factor, B64K1.needed, B64K1.residual, B64K1.nested, B64K1.refute, B216K1.ok, B216K1.necessary, B216K1.strict, B216K1.factor, B216K1.needed, B216K1.residual, B216K1.nested, B216K1.refute, B1000K7.ok, B1000K7.necessary, B1000K1.ok, B1000K1.necessary, B1000K1.strict, B1000K1.factor, B1000K1.needed, B1000K1.residual, B1000K1.nested, B1000K1.refute, B2K78557.ok, B2K78557.fixed, B2K21181.ok, B2K21181.necessary, B144K59.ok, B144K59.fixed, B144K1.ok, B144K1.necessary, B144K1.strict, B144K1.factor, B144K1.needed, B144K1.residual, B104K4.ok, B104K4.fixed, B104K1.ok, B104K1.necessary, B104K1.strict, B104K1.factor, B104K1.needed, B104K1.residual, B174K6.ok, B174K6.fixed, B174K4.ok, B174K4.necessary, B92K32.ok, B92K32.fixed, B92K1.ok, B92K1.necessary, B92K1.strict, B92K1.factor, B92K1.needed, B92K1.residual, B86K28.ok, B86K28.fixed, B86K1.ok, B86K1.necessary, B86K1.strict, B86K1.factor, B86K1.needed, B86K1.residual, B68K22.ok, B68K22.fixed, B68K1.ok, B68K1.necessary, B68K1.strict, B68K1.factor, B68K1.needed, B68K1.residual, B168K9244.ok, B168K9244.fixed, B168K1.ok, B168K1.necessary, B168K1.strict, B168K1.factor, B168K1.needed, B168K1.residual, B122K40.ok, B122K40.fixed, B122K1.ok, B122K1.necessary, B122K1.strict, B122K1.factor, B122K1.needed, B122K1.residual, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Answers
+✔ [8/16] Built Kernel (281ms)
+✔ [10/16] Built Sound (463ms)
+✔ [12/16] Built Escape (747ms)
+✔ [14/16] Built Answers (1.0s)
+Build completed successfully (16 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, stride, nonperiodic, escapeAll, finiteFailure, exponents, tensorRule, B8K3.ok, B8K3.necessary, B8K1.ok, B8K1.necessary, B8K1.strict, B8K1.factor, B8K1.needed, B8K1.residual, B8K1.nested, B8K1.refute, B64K9.ok, B64K9.necessary, B64K1.ok, B64K1.necessary, B64K1.strict, B64K1.factor, B64K1.needed, B64K1.residual, B64K1.nested, B64K1.refute, B216K1.ok, B216K1.necessary, B216K1.strict, B216K1.factor, B216K1.needed, B216K1.residual, B216K1.nested, B216K1.refute, B1000K7.ok, B1000K7.necessary, B1000K1.ok, B1000K1.necessary, B1000K1.strict, B1000K1.factor, B1000K1.needed, B1000K1.residual, B1000K1.nested, B1000K1.refute, B2K78557.ok, B2K78557.fixed, B2K21181.ok, B2K21181.necessary, B144K59.ok, B144K59.fixed, B144K1.ok, B144K1.necessary, B144K1.strict, B144K1.factor, B144K1.needed, B144K1.residual, B104K4.ok, B104K4.fixed, B104K1.ok, B104K1.necessary, B104K1.strict, B104K1.factor, B104K1.needed, B104K1.residual, B174K6.ok, B174K6.fixed, B174K4.ok, B174K4.necessary, B92K32.ok, B92K32.fixed, B92K1.ok, B92K1.necessary, B92K1.strict, B92K1.factor, B92K1.needed, B92K1.residual, B86K28.ok, B86K28.fixed, B86K1.ok, B86K1.necessary, B86K1.strict, B86K1.factor, B86K1.needed, B86K1.residual, B68K22.ok, B68K22.fixed, B68K1.ok, B68K1.necessary, B68K1.strict, B68K1.factor, B68K1.needed, B68K1.residual, B168K9244.ok, B168K9244.fixed, B168K1.ok, B168K1.necessary, B168K1.strict, B168K1.factor, B168K1.needed, B168K1.residual, B122K40.ok, B122K40.fixed, B122K1.ok, B122K1.necessary, B122K1.strict, B122K1.factor, B122K1.needed, B122K1.residual, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Answers
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl B1000K7.necessary._proof_1_1: lean4lean took 1141
+checked 3021 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 3020 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 3020 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

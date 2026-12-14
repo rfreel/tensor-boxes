@@ -1,0 +1,9 @@
+PASS 22 deliveries, 2547 imported files, 21 import tags
+Copied 62 files into work/sample. No commit made.
+start.py: error: destination exists or is a symlink
+changed/missing imported files: ['core/tensor/zwicky.py']
+[test/revert 7a8fdff] Revert "Deliberate drift"
+ Date: Mon Dec 14 06:14:32 2026 +0000
+ 1 file changed, 2 deletions(-)
+PASS 22 deliveries, 2547 imported files, 21 import tags
+PASS tree equality after revert and detached worktree recovery

@@ -1,0 +1,6 @@
+✔ [2/12] Built Syntax (268ms)
+✔ [4/12] Built Kernel (229ms)
+✔ [6/12] Built Inputs (2.2s)
+✔ [8/12] Built Guesses (385ms)
+✔ [10/12] Built Invariants (3.8s)
+Build completed successfully (12 jobs).

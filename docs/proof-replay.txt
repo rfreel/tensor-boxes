@@ -1,0 +1,23 @@
+PASS 22 deliveries, 2547 imported files, 21 import tags
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS applications/hendel/08/windows/theorem.ndjson
+PASS applications/hendel/12/theorem.ndjson
+PASS applications/hendel/13/theorem.ndjson
+PASS core/lean/solution.ndjson
+PASS core/lean/tensor/solution.ndjson
+PASS discovery/adaptive/Degree/solution.ndjson
+PASS discovery/adaptive/OE/solution.ndjson
+PASS discovery/adaptive/solution.ndjson
+PASS discovery/escape/solution.ndjson
+PASS discovery/recursive/Math/solution.ndjson
+PASS discovery/recursive/Supplement/solution.ndjson
+PASS discovery/recursive/solution.ndjson
+PASS discovery/symbolic/Final/solution.ndjson
+PASS discovery/symbolic/Fresh/solution.ndjson
+PASS discovery/symbolic/solution.ndjson
+'Case101.published_2_3' depends on axioms: [propext, Quot.sound]
+'Case103.published_2_5' depends on axioms: [propext, Quot.sound]
+'Case106.published_3_4' depends on axioms: [propext, Quot.sound]
+'Case107.published_3_5' depends on axioms: [propext, Quot.sound]
+'Case111.published_4_5' depends on axioms: [propext, Quot.sound]
+PASS Five.lean build and replay

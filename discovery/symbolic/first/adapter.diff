@@ -1,0 +1,11 @@
+--- first/draw.py	2026-12-14 05:22:58.552858150 +0000
++++ draw.py	2026-12-14 05:22:58.557523917 +0000
+@@ -34,7 +34,7 @@
+         t[r.randrange(n)] += nonzero()
+ 
+         def enc(vec):
+-            return list(p * s.Matrix(vec) + t)
++            return list(p * s.Matrix(list(vec)) + t)
+ 
+         def dec(vec):
+             return list(p.inv() * (s.Matrix(vec) - t))

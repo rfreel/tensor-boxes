@@ -1,0 +1,80 @@
+Full.lean:5:26: error: Tactic `decide` proved that the proposition
+  1 ≤ 0
+is false
+Full.lean:10:3: error: Tactic `decide` proved that the proposition
+  ∀ (j : Nat),
+    j ∈ List.range 59 →
+      j ≠ 0 →
+        1 ≤
+            (let y :=
+                    let y :=
+                      let y :=
+                        let y := [1, 0, 1, 1];
+                        0 :: 1 :: 0 :: 0 :: y;
+                      1 :: 1 :: 0 :: 0 :: 0 :: 1 :: 0 :: y;
+                    let y :=
+                      let y := 0 :: 0 :: 0 :: 1 :: y;
+                      0 :: 1 :: 1 :: 1 :: y;
+                    1 :: 0 :: 0 :: 1 :: 0 :: 1 :: 1 :: y;
+                  let y :=
+                    let y :=
+                      let y := 1 :: 0 :: 1 :: 1 :: y;
+                      0 :: 1 :: 1 :: 1 :: y;
+                    1 :: 1 :: 0 :: 0 :: 1 :: 0 :: 1 :: y;
+                  let y := 1 :: 1 :: 1 :: 1 :: 0 :: 0 :: 1 :: y;
+                  0 :: 0 :: 0 :: 1 :: 1 :: 0 :: 0 :: y)[j]?.getD
+              0 ∧
+          checkPrime
+              (term 144 j
+                ((let y :=
+                        let y :=
+                          let y :=
+                            let y := [1, 0, 1, 1];
+                            0 :: 1 :: 0 :: 0 :: y;
+                          1 :: 1 :: 0 :: 0 :: 0 :: 1 :: 0 :: y;
+                        let y :=
+                          let y := 0 :: 0 :: 0 :: 1 :: y;
+                          0 :: 1 :: 1 :: 1 :: y;
+                        1 :: 0 :: 0 :: 1 :: 0 :: 1 :: 1 :: y;
+                      let y :=
+                        let y :=
+                          let y := 1 :: 0 :: 1 :: 1 :: y;
+                          0 :: 1 :: 1 :: 1 :: y;
+                        1 :: 1 :: 0 :: 0 :: 1 :: 0 :: 1 :: y;
+                      let y := 1 :: 1 :: 1 :: 1 :: 0 :: 0 :: 1 :: y;
+                      0 :: 0 :: 0 :: 1 :: 1 :: 0 :: 0 :: y)[j]?.getD
+                  0)) =
+            true
+is false
+Full.lean:12:26: error: Tactic `decide` proved that the proposition
+  1 ≤ 0
+is false
+Full.lean:17:3: error: Tactic `decide` proved that the proposition
+  ∀ (j : Nat),
+    j ∈ List.range 4 → j ≠ 0 → 1 ≤ [0, 0, 0, 1][j]?.getD 0 ∧ checkPrime (term 104 j ([0, 0, 0, 1][j]?.getD 0)) = true
+is false
+Full.lean:19:26: error: Tactic `decide` proved that the proposition
+  1 ≤ 0
+is false
+Full.lean:24:3: error: Tactic `decide` proved that the proposition
+  ∀ (j : Nat),
+    j ∈ List.range 6 →
+      j ≠ 0 → 1 ≤ [0, 0, 1, 1, 0, 0][j]?.getD 0 ∧ checkPrime (term 174 j ([0, 0, 1, 1, 0, 0][j]?.getD 0)) = true
+is false
+Full.lean:26:26: error: Tactic `decide` proved that the proposition
+  1 ≤ 0
+is false
+Full.lean:31:3: error: Tactic `decide` proved that the proposition
+  ∀ (j : Nat),
+    j ∈ List.range 32 →
+      j ≠ 0 →
+        1 ≤
+            [0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 2, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0][j]?.getD
+              0 ∧
+          checkPrime
+              (term 92 j
+                ([0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 2, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0,
+                        0][j]?.getD
+                  0)) =
+            true
+is false

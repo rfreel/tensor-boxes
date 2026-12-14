@@ -1,0 +1,10 @@
+import Goals
+import Guesses
+open Box
+namespace T4
+theorem oneStep (k : Int) (x : St) :
+    inv k x ↔ goal k x ∧ goal k (box.step k x true 0 0) := by sorry
+theorem necessary (p : Int → St → Prop) (h : Closed box p)
+    (enough : ∀ k x, p k x → goal k x) (k : Int) (x : St) (hx : p k x) : inv k x := by sorry
+theorem insufficient : ¬ Closed box goal := by sorry
+end T4

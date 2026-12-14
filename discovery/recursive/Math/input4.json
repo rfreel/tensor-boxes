@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "model": {
+    "id": "ring4",
+    "variables": {
+      "x": {
+        "type": "integer",
+        "min": 0,
+        "max": 5,
+        "initial": 5
+      },
+      "y": {
+        "type": "integer",
+        "min": 0,
+        "max": 5,
+        "initial": 0
+      },
+      "z": {
+        "type": "integer",
+        "min": 0,
+        "max": 5,
+        "initial": 0
+      }
+    },
+    "transitions": [
+      {
+        "id": "move0",
+        "when": "x >= 2",
+        "updates": {
+          "x": "x-2",
+          "y": "y+1",
+          "z": "z+1"
+        }
+      },
+      {
+        "id": "move1",
+        "when": "y >= 2",
+        "updates": {
+          "x": "x+1",
+          "y": "y-2",
+          "z": "z+1"
+        }
+      },
+      {
+        "id": "move2",
+        "when": "z >= 2",
+        "updates": {
+          "x": "x+1",
+          "y": "y+1",
+          "z": "z-2"
+        }
+      }
+    ]
+  },
+  "properties": [
+    {
+      "id": "mass",
+      "type": "invariant",
+      "expression": "x+y+z == 5"
+    },
+    {
+      "id": "positive",
+      "type": "invariant",
+      "expression": "x != 0"
+    },
+    {
+      "id": "collision",
+      "type": "invariant",
+      "expression": "x != y or y != z"
+    },
+    {
+      "id": "active",
+      "type": "invariant",
+      "expression": "x >= 2 or y >= 2 or z >= 2"
+    }
+  ]
+}
