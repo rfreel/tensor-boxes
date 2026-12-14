@@ -1,0 +1,16 @@
+name = "hendel"
+defaultTargets = ["WindowProof"]
+[[lean_lib]]
+name = "Spec"
+[[lean_lib]]
+name = "ExactProof"
+[[lean_lib]]
+name = "WindowChallenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "WindowSpec"
+[[lean_lib]]
+name = "WindowProof"

@@ -1,0 +1,11 @@
+name = "hendel"
+defaultTargets = ["ExactProof"]
+[[lean_lib]]
+name = "Spec"
+[[lean_lib]]
+name = "ExactProof"
+[[lean_lib]]
+name = "ExactChallenge"
+
+[[lean_lib]]
+name = "Solution"

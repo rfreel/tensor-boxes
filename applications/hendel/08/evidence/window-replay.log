@@ -1,0 +1,18 @@
+Audit.lean: OK
+ExactProof.lean: OK
+Solution.lean: OK
+Spec.lean: OK
+WindowChallenge.lean: OK
+WindowSpec.lean: OK
+comparator.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+✔ [10/12] Built WindowProof (341ms)
+Build completed successfully (12 jobs).
+'Runs.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spec replay passed
+WindowSpec replay passed
+Solution replay passed
+ExactProof replay passed
+WindowProof replay passed

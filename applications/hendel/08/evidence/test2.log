@@ -1,0 +1,67 @@
+seed 283107597339491305384752029244915813138 case SHA256 71a7d26c816bbb568af789b3f6d3fdef87b7f7323d68da5b021075b49be8a17a
+direct matches 100 raw symbols 534130
+m=2 depth 4096 states 4 merges 16384 imbalance exponent 2048 seconds 0.026690247002989054 closed runs [1, 2, 3, 4]
+3 states 6 cycle 9 2 distinct 7
+4 states 8 cycle 12 2 distinct 9
+5 states 10 cycle 15 2 distinct 11
+6 states 12 cycle 18 2 distinct 13
+7 states 14 cycle 21 2 distinct 15
+8 states 16 cycle 24 2 distinct 17
+9 states 18 cycle 27 2 distinct 19
+10 states 20 cycle 30 2 distinct 21
+11 states 22 cycle 33 2 distinct 23
+12 states 24 cycle 36 2 distinct 25
+13 states 26 cycle 39 2 distinct 27
+14 states 28 cycle 42 2 distinct 29
+15 states 30 cycle 45 2 distinct 31
+16 states 32 cycle 48 2 distinct 33
+17 states 34 cycle 51 2 distinct 35
+18 states 36 cycle 54 2 distinct 37
+19 states 38 cycle 57 2 distinct 39
+20 states 40 cycle 60 2 distinct 41
+21 states 42 cycle 63 2 distinct 43
+22 states 44 cycle 66 2 distinct 45
+23 states 46 cycle 69 2 distinct 47
+24 states 48 cycle 72 2 distinct 49
+25 states 50 cycle 75 2 distinct 51
+26 states 52 cycle 78 2 distinct 53
+27 states 54 cycle 81 2 distinct 55
+28 states 56 cycle 84 2 distinct 57
+29 states 58 cycle 87 2 distinct 59
+30 states 60 cycle 90 2 distinct 61
+31 states 62 cycle 93 2 distinct 63
+32 states 64 cycle 96 2 distinct 65
+33 states 66 cycle 99 2 distinct 67
+34 states 68 cycle 102 2 distinct 69
+35 states 70 cycle 105 2 distinct 71
+36 states 72 cycle 108 2 distinct 73
+37 states 74 cycle 111 2 distinct 75
+38 states 76 cycle 114 2 distinct 77
+39 states 78 cycle 117 2 distinct 79
+40 states 80 cycle 120 2 distinct 81
+41 states 82 cycle 123 2 distinct 83
+42 states 84 cycle 126 2 distinct 85
+43 states 86 cycle 129 2 distinct 87
+44 states 88 cycle 132 2 distinct 89
+45 states 90 cycle 135 2 distinct 91
+46 states 92 cycle 138 2 distinct 93
+47 states 94 cycle 141 2 distinct 95
+48 states 96 cycle 144 2 distinct 97
+49 states 98 cycle 147 2 distinct 99
+50 states 100 cycle 150 2 distinct 101
+51 states 102 cycle 153 2 distinct 103
+52 states 104 cycle 156 2 distinct 105
+53 states 106 cycle 159 2 distinct 107
+54 states 108 cycle 162 2 distinct 109
+55 states 110 cycle 165 2 distinct 111
+56 states 112 cycle 168 2 distinct 113
+57 states 114 cycle 171 2 distinct 115
+58 states 116 cycle 174 2 distinct 117
+59 states 118 cycle 177 2 distinct 119
+60 states 120 cycle 180 2 distinct 121
+61 states 122 cycle 183 2 distinct 123
+62 states 124 cycle 186 2 distinct 125
+63 states 126 cycle 189 2 distinct 127
+64 states 128 cycle 192 2 distinct 129
+infinite checks seconds 6.072285273003217
+lost boundary rejected

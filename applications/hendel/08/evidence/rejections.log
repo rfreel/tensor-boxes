@@ -1,0 +1,15 @@
+✔ [2/12] Built Spec (293ms)
+✔ [4/12] Built WindowSpec (357ms)
+✔ [6/12] Built Solution (1.4s)
+✔ [8/12] Built ExactProof (1.4s)
+✔ [10/12] Built WindowProof (389ms)
+Build completed successfully (12 jobs).
+error: Challenge and solution theorem statement do not match: 'Runs.classification'
+✔ [2/12] Built Spec (322ms)
+✔ [4/12] Built WindowSpec (301ms)
+✔ [6/12] Built Solution (1.4s)
+✔ [8/12] Built ExactProof (1.2s)
+⚠ [10/12] Built WindowProof (339ms)
+warning: WindowProof.lean:37:8: declaration uses `sorry`
+Build completed successfully (12 jobs).
+error: Illegal axiom detected: 'sorryAx'

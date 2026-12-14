@@ -1,0 +1,9 @@
+Spec.lean: OK
+Challenge.lean: OK
+comparator.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+'Runs.hendel8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel replay passed
