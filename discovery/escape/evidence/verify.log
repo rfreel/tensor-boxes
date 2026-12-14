@@ -1,0 +1,31 @@
+beacon.py: OK
+engine.py: OK
+seed.py: OK
+selectrows.py: OK
+solve.py: OK
+tables.py: OK
+export.sh: OK
+isolated.sh: OK
+reuse.sh: OK
+verify.sh: OK
+protocol.md: OK
+Spec.lean: OK
+Syntax.lean: OK
+Kernel.lean: OK
+Sound.lean: OK
+Escape.lean: OK
+training.json: OK
+previous.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+evidence/source.html: OK
+seed.txt: OK
+new.json: OK
+Answers.lean: OK
+Challenge.lean: OK
+Audit.lean: OK
+Learned.lean: OK
+certs.json: OK
+comparator.json: OK
+Your solution is okay!
+Your solution is okay!

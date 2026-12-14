@@ -1,0 +1,20 @@
+✔ [2/16] Built Syntax (294ms)
+✔ [4/16] Built Kernel (228ms)
+✔ [6/16] Built Spec (313ms)
+✔ [8/16] Built Learned (273ms)
+✔ [10/16] Built Sound (341ms)
+✔ [12/16] Built Escape (559ms)
+✔ [14/16] Built Answers (2.0s)
+Build completed successfully (16 jobs).
+error: Challenge and solution theorem statement do not match: 'B144K59.fixed'
+✔ [2/16] Built Syntax (282ms)
+✔ [4/16] Built Kernel (272ms)
+✔ [6/16] Built Spec (397ms)
+✔ [8/16] Built Sound (356ms)
+✔ [10/16] Built Learned (352ms)
+✔ [12/16] Built Escape (668ms)
+⚠ [14/16] Built Answers (2.1s)
+warning: Answers.lean:55:8: declaration uses `sorry`
+Build completed successfully (16 jobs).
+error: Illegal axiom detected: 'sorryAx'
+error: Answers.lean:54:50: Tactic `decide` proved that the proposition
