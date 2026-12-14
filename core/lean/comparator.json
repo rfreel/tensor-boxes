@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Z.allWords",
+    "Z.recursiveMinimum",
+    "Z.noSmaller",
+    "Z.recursiveIso",
+    "Z.invariantMask",
+    "Z.finiteDiscovery",
+    "Z.executableMatchesTree",
+    "Z.contextStep",
+    "Z.contextNecessary",
+    "Z.contextSufficient",
+    "Z.feedbackMinimum",
+    "Z.fourClasses",
+    "Z.contextNotAutonomous"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,21 @@
+Spec.lean: OK
+Challenge.lean: OK
+comparator.json: OK
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+Build completed successfully (6 jobs).
+'Z.allWords' does not depend on any axioms
+'Z.recursiveMinimum' depends on axioms: [propext, Quot.sound]
+'Z.noSmaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z.recursiveIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z.invariantMask' depends on axioms: [propext, Quot.sound]
+'Z.finiteDiscovery' depends on axioms: [propext, Quot.sound]
+'Z.executableMatchesTree' depends on axioms: [propext, Quot.sound]
+'Z.contextStep' depends on axioms: [Quot.sound]
+'Z.contextNecessary' depends on axioms: [Quot.sound]
+'Z.contextSufficient' does not depend on any axioms
+'Z.feedbackMinimum' depends on axioms: [propext, Quot.sound]
+'Z.fourClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z.contextNotAutonomous' does not depend on any axioms
+kernel replay passed

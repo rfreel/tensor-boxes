@@ -1,0 +1,13 @@
+name = "zwicky"
+defaultTargets = ["TensorSolution"]
+[[lean_lib]]
+name = "Spec"
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "TensorChallenge"
+
+[[lean_lib]]
+name = "TensorSpec"
+[[lean_lib]]
+name = "TensorSolution"

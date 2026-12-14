@@ -1,0 +1,31 @@
+✔ [2/6] Built Spec (420ms)
+✔ [4/6] Built Solution (476ms)
+Build completed successfully (6 jobs).
+error: Challenge and solution theorem statement do not match: 'Z.fourClasses'
+weaker rejected
+warning: Challenge.lean:48:8: declaration uses `sorry`
+warning: Challenge.lean:53:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:60:8: declaration uses `sorry`
+Build completed successfully (6 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Z.allWords, Z.recursiveMinimum, Z.noSmaller, Z.recursiveIso, Z.invariantMask, Z.finiteDiscovery, Z.executableMatchesTree, Z.contextStep, Z.contextNecessary, Z.contextSufficient, Z.feedbackMinimum, Z.fourClasses, Z.contextNotAutonomous, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (6 jobs).
+error: Challenge and solution theorem statement do not match: 'Z.fourClasses'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Z.allWords, Z.recursiveMinimum, Z.noSmaller, Z.recursiveIso, Z.invariantMask, Z.finiteDiscovery, Z.executableMatchesTree, Z.contextStep, Z.contextNecessary, Z.contextSufficient, Z.feedbackMinimum, Z.fourClasses, Z.contextNotAutonomous, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+✔ [2/6] Built Spec (373ms)
+⚠ [4/6] Built Solution (350ms)
+warning: Solution.lean:284:8: declaration uses `sorry`
+Build completed successfully (6 jobs).
+error: Illegal axiom detected: 'sorryAx'
+forbidden rejected
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:60:8: declaration uses `sorry`
+Build completed successfully (6 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Z.allWords, Z.recursiveMinimum, Z.noSmaller, Z.recursiveIso, Z.invariantMask, Z.finiteDiscovery, Z.executableMatchesTree, Z.contextStep, Z.contextNecessary, Z.contextSufficient, Z.feedbackMinimum, Z.fourClasses, Z.contextNotAutonomous, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [4/6] Replayed Solution
+warning: Solution.lean:284:8: declaration uses `sorry`
+Build completed successfully (6 jobs).
+error: Illegal axiom detected: 'sorryAx'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Z.allWords, Z.recursiveMinimum, Z.noSmaller, Z.recursiveIso, Z.invariantMask, Z.finiteDiscovery, Z.executableMatchesTree, Z.contextStep, Z.contextNecessary, Z.contextSufficient, Z.feedbackMinimum, Z.fourClasses, Z.contextNotAutonomous, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
