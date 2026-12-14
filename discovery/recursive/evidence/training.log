@@ -1,0 +1,39 @@
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+git version 2.56.1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [10/12] Built Challenge (276ms)
+warning: Challenge.lean:5:8: declaration uses `sorry`
+warning: Challenge.lean:6:8: declaration uses `sorry`
+warning: Challenge.lean:9:8: declaration uses `sorry`
+warning: Challenge.lean:11:8: declaration uses `sorry`
+warning: Challenge.lean:14:8: declaration uses `sorry`
+warning: Challenge.lean:17:8: declaration uses `sorry`
+warning: Challenge.lean:19:8: declaration uses `sorry`
+warning: Challenge.lean:21:8: declaration uses `sorry`
+warning: Challenge.lean:23:8: declaration uses `sorry`
+warning: Challenge.lean:26:8: declaration uses `sorry`
+warning: Challenge.lean:29:8: declaration uses `sorry`
+warning: Challenge.lean:32:8: declaration uses `sorry`
+warning: Challenge.lean:37:8: declaration uses `sorry`
+warning: Challenge.lean:42:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:48:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
+warning: Challenge.lean:50:8: declaration uses `sorry`
+warning: Challenge.lean:51:8: declaration uses `sorry`
+warning: Challenge.lean:54:8: declaration uses `sorry`
+warning: Challenge.lean:55:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+Build completed successfully (12 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, D.least, D.witness, D.certified, D.exactCertificate, D.total, D.verdict, D.recursiveExact, D.recursiveDecision, D.grammarExact, D.selectExact, D.distinguish, D.pairTotal, D.quotientSafety, D.necessary, M0.claim0, M0.claim1, M0.claim2, M0.claim3, M0.claim4, M1.claim0, M1.claim1, M1.claim2, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Answers
+Build completed successfully (16 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, D.least, D.witness, D.certified, D.exactCertificate, D.total, D.verdict, D.recursiveExact, D.recursiveDecision, D.grammarExact, D.selectExact, D.distinguish, D.pairTotal, D.quotientSafety, D.necessary, M0.claim0, M0.claim1, M0.claim2, M0.claim3, M0.claim4, M1.claim0, M1.claim1, M1.claim2, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Answers
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

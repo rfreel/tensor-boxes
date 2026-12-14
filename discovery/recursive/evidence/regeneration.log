@@ -1,0 +1,32 @@
+✔ [14/16] Built Answers (1.9s)
+Build completed successfully (16 jobs).
+. reproduced
+examples/peterson/broken_mutex.yaml mutual-exclusion VIOLATED ['examples/peterson/broken_mutex.yaml.0.json', 'examples/peterson/broken_mutex.yaml.1.json']
+examples/peterson/model.yaml mutual-exclusion HOLDS ['examples/peterson/model.yaml.0.json', 'examples/peterson/model.yaml.1.json']
+examples/peterson/model.yaml deadlock-free HOLDS ['examples/peterson/model.yaml.0.json', 'examples/peterson/model.yaml.1.json']
+examples/peterson/model.yaml p0-can-enter HOLDS ['examples/peterson/model.yaml.0.json', 'examples/peterson/model.yaml.1.json']
+✔ [14/16] Built Answers (2.0s)
+Build completed successfully (16 jobs).
+Supplement reproduced
+freeze.sha256: OK
+draw.py: OK
+mathcases.py: OK
+math.sh: OK
+replay_adapter.py: OK
+verify.sh: OK
+export.sh: OK
+negative.sh: OK
+precommit.txt: OK
+Build completed successfully (16 jobs).
+Math reproduced
+Build completed successfully (10 jobs).
+. challenge declarations 40
+. {'states': 25, 'instances': 5, 'edges': 114, 'synthesized': 66, 'empty': 0, 'excluded': 7, 'refuted': 2, 'claims': 14, 'proved': 12}
+tensor {'states': 40, 'instances': 4, 'edges': 80, 'synthesized': 292, 'empty': 0, 'excluded': 0, 'proved': 6, 'claims': 12, 'refuted': 6}
+Supplement challenge declarations 22
+Supplement {'states': 104, 'instances': 4, 'edges': 832, 'synthesized': 108, 'empty': 0, 'excluded': 6, 'refuted': 2, 'claims': 8, 'proved': 6}
+Math challenge declarations 36
+Math {'states': 75, 'instances': 6, 'edges': 125, 'synthesized': 11, 'empty': 4, 'excluded': 0, 'proved': 13, 'claims': 22, 'refuted': 9}
+total obligations 56 Counter({'proved': 37, 'refuted': 19})
+single start + tensor + math Counter({'proved': 31, 'refuted': 17})
+independent math graph replay passed

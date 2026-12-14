@@ -1,0 +1,57 @@
+suite,theorem,input,property,kind,outcome,action witness,reachable states,auxiliary clauses
+.,M0.claim0,examples/producer_consumer/buffer_overflow.yaml,buffer-bounds,invariant,refuted,"[0, 0, 0, 0]",5,1
+.,M1.claim0,examples/producer_consumer/model.yaml,buffer-bounds,invariant,proved,,4,1
+.,M1.claim1,examples/producer_consumer/model.yaml,can-fill,reachability,proved,"[0, 0, 0]",4,1
+.,M1.claim2,examples/producer_consumer/model.yaml,no-deadlock,deadlock_free,proved,,4,1
+.,M2.claim0,examples/resource_protocol/model.yaml,mutual-exclusion,invariant,proved,,6,22
+.,M2.claim1,examples/resource_protocol/model.yaml,ownership-consistent,invariant,proved,,6,22
+.,M2.claim2,examples/resource_protocol/model.yaml,deadlock-free,deadlock_free,refuted,"[3, 0]",6,22
+.,M2.claim3,examples/resource_protocol/model.yaml,p1-can-finish,reachability,proved,"[0, 1]",6,22
+.,M3.claim0,examples/resource_protocol/ordered.yaml,mutual-exclusion,invariant,proved,,5,24
+.,M3.claim1,examples/resource_protocol/ordered.yaml,deadlock-free,deadlock_free,proved,,5,24
+.,M4.claim0,examples/traffic_light/model.yaml,never-both-green,invariant,proved,,5,18
+.,M4.claim1,examples/traffic_light/model.yaml,one-direction-at-a-time,invariant,proved,,5,18
+.,M4.claim2,examples/traffic_light/model.yaml,no-deadlock,deadlock_free,proved,,5,18
+.,M4.claim3,examples/traffic_light/model.yaml,ns-can-go,reachability,proved,[0],5,18
+tensor,M5.claim0,1072791738,matrix,invariant,proved,,4,96
+tensor,M5.claim1,1072791738,local,invariant,proved,,4,96
+tensor,M5.claim2,1072791738,frozen,invariant,refuted,[0],4,96
+tensor,M6.claim0,682310680,matrix,invariant,proved,,16,48
+tensor,M6.claim1,682310680,local,invariant,refuted,[1],16,48
+tensor,M6.claim2,682310680,frozen,invariant,refuted,[1],16,48
+tensor,M7.claim0,82150785,matrix,invariant,proved,,16,48
+tensor,M7.claim1,82150785,local,invariant,refuted,[1],16,48
+tensor,M7.claim2,82150785,frozen,invariant,refuted,[1],16,48
+tensor,M8.claim0,33152106,matrix,invariant,proved,,4,100
+tensor,M8.claim1,33152106,local,invariant,proved,,4,100
+tensor,M8.claim2,33152106,frozen,invariant,refuted,[0],4,100
+Supplement,M0.claim0,examples/peterson/broken_mutex.yaml.0.json,mutual-exclusion,invariant,refuted,"[0, 1, 4, 5, 6, 2]",32,24
+Supplement,M1.claim0,examples/peterson/broken_mutex.yaml.1.json,mutual-exclusion,invariant,refuted,"[0, 1, 4, 5, 6, 2]",32,24
+Supplement,M2.claim0,examples/peterson/model.yaml.0.json,mutual-exclusion,invariant,proved,,20,30
+Supplement,M2.claim1,examples/peterson/model.yaml.0.json,deadlock-free,deadlock_free,proved,,20,30
+Supplement,M2.claim2,examples/peterson/model.yaml.0.json,p0-can-enter,reachability,proved,"[0, 1, 2]",20,30
+Supplement,M3.claim0,examples/peterson/model.yaml.1.json,mutual-exclusion,invariant,proved,,20,30
+Supplement,M3.claim1,examples/peterson/model.yaml.1.json,deadlock-free,deadlock_free,proved,,20,30
+Supplement,M3.claim2,examples/peterson/model.yaml.1.json,p0-can-enter,reachability,proved,"[0, 1, 2]",20,30
+Math,M0.claim0,input0.json,nonzero,invariant,proved,,24,0
+Math,M0.claim1,input0.json,phase,invariant,proved,,24,0
+Math,M0.claim2,input0.json,repeat,invariant,proved,,24,0
+Math,M1.claim0,input1.json,nonzero,invariant,proved,,12,0
+Math,M1.claim1,input1.json,phase,invariant,refuted,"[0, 0, 0, 0, 0, 0]",12,0
+Math,M1.claim2,input1.json,repeat,invariant,proved,,12,0
+Math,M2.claim0,input2.json,injective,invariant,proved,,10,0
+Math,M2.claim1,input2.json,ordered,invariant,refuted,[1],10,0
+Math,M2.claim2,input2.json,avoid,invariant,refuted,"[1, 0]",10,0
+Math,M2.claim3,input2.json,orientation,invariant,refuted,[1],10,0
+Math,M3.claim0,input3.json,injective,invariant,proved,,18,0
+Math,M3.claim1,input3.json,ordered,invariant,refuted,[1],18,0
+Math,M3.claim2,input3.json,avoid,invariant,refuted,"[0, 0, 0, 1]",18,0
+Math,M3.claim3,input3.json,orientation,invariant,refuted,[1],18,0
+Math,M4.claim0,input4.json,mass,invariant,proved,,7,4
+Math,M4.claim1,input4.json,positive,invariant,refuted,"[0, 0, 1, 0]",7,4
+Math,M4.claim2,input4.json,collision,invariant,proved,,7,4
+Math,M4.claim3,input4.json,active,invariant,proved,,7,4
+Math,M5.claim0,input5.json,mass,invariant,proved,,4,7
+Math,M5.claim1,input5.json,positive,invariant,refuted,"[0, 1, 0]",4,7
+Math,M5.claim2,input5.json,collision,invariant,proved,,4,7
+Math,M5.claim3,input5.json,active,invariant,proved,,4,7

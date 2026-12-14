@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Answers",
+  "theorem_names": [
+    "D.least",
+    "D.witness",
+    "D.certified",
+    "D.exactCertificate",
+    "D.total",
+    "D.verdict",
+    "D.recursiveExact",
+    "D.recursiveDecision",
+    "D.grammarExact",
+    "D.selectExact",
+    "D.distinguish",
+    "D.pairTotal",
+    "D.quotientSafety",
+    "D.necessary",
+    "M0.claim0",
+    "M1.claim0",
+    "M2.claim0",
+    "M2.claim1",
+    "M2.claim2",
+    "M3.claim0",
+    "M3.claim1",
+    "M3.claim2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

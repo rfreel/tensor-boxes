@@ -1,0 +1,8 @@
+Lean default kernel rejects the solution: while replaying declaration 'M2.sealedRows._proof_1_1':
+(kernel) application type mismatch
+  id (Eq.refl Bool.true)
+argument has type
+  Eq Bool.true Bool.true
+but function has type
+  Eq (Decidable.decide (Eq (D.cert M2.g M2.rows) Bool.true)) Bool.true →
+    Eq (Decidable.decide (Eq (D.cert M2.g M2.rows) Bool.true)) Bool.true

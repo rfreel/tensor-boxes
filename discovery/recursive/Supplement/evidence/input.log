@@ -1,0 +1,8 @@
+✔ [2/17] Built Spec (351ms)
+✔ [4/17] Built TensorSpec (400ms)
+✔ [6/17] Built Model (464ms)
+✔ [8/17] Built Solution (457ms)
+✔ [10/17] Built Engine (422ms)
+✔ [12/17] Built Probe (249ms)
+✔ [15/17] Built Inputs (1.4s)
+Build completed successfully (17 jobs).

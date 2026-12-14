@@ -1,0 +1,4 @@
+examples/peterson/broken_mutex.yaml mutual-exclusion VIOLATED ['examples/peterson/broken_mutex.yaml.0.json', 'examples/peterson/broken_mutex.yaml.1.json']
+examples/peterson/model.yaml mutual-exclusion HOLDS ['examples/peterson/model.yaml.0.json', 'examples/peterson/model.yaml.1.json']
+examples/peterson/model.yaml deadlock-free HOLDS ['examples/peterson/model.yaml.0.json', 'examples/peterson/model.yaml.1.json']
+examples/peterson/model.yaml p0-can-enter HOLDS ['examples/peterson/model.yaml.0.json', 'examples/peterson/model.yaml.1.json']
