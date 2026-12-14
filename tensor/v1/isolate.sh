@@ -8,7 +8,7 @@ prefix=$(lean --print-prefix)
 exec unshare -Urn bwrap --unshare-user --uid 1000 --gid 1000 --unshare-pid --unshare-ipc --unshare-uts --new-session --die-with-parent \
  --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind "$(command -v git)" /opt/bin/git \
  --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
- --dir /home --dir /root --dir /run/user --tmpfs /tmp --dev /dev --proc /proc \
+ --dir /var --dir /home --dir /root --dir /run/user --tmpfs /tmp --dev /dev --proc /proc \
  --ro-bind "$prefix" /opt/lean --ro-bind "$PWD" /proof --bind "$PWD/.lake" /proof/.lake \
  --cap-drop ALL --chdir /proof --clearenv --setenv HOME /tmp \
  --setenv PATH /opt/lean/bin:/opt/bin:/usr/bin:/bin \
