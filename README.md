@@ -7,7 +7,7 @@ Lean module names, inputs, frozen experiments, logs and local instructions.
 **Start here** · [current tensor engine](discovery/escape/README.md) ·
 [descent synthesis](descent/strategy/README.md) ·
 [version and recovery guide](docs/versions.md) ·
-[full delivery index](docs/index.md)
+[full delivery index](docs/index.md) · [wiki](wiki/index.md) · [wiki setup](wiki/README.md)
 
 ## Project map
 
