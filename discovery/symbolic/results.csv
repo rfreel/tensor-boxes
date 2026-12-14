@@ -1,0 +1,16 @@
+batch,name,family,lowest degree,basis dimension,retained generators,named family theorems
+.,T0,quadratic_norm,3,1,1,7
+.,T1,moments,2,6,3,7
+.,T2,cubic_cocycle,3,1,1,7
+.,T3,coupled_channels,1,2,2,7
+.,T4,rank_one,2,1,1,7
+Fresh,T0,moments,2,6,3,7
+Fresh,T1,cubic_cocycle,3,1,1,7
+Fresh,T2,coupled_channels,1,2,2,7
+Fresh,T3,quadratic_norm,3,1,1,7
+Fresh,T4,rank_one,2,1,1,7
+Final,T0,cubic_cocycle,3,1,1,7
+Final,T1,quadratic_norm,3,1,1,7
+Final,T2,moments,2,6,4,7
+Final,T3,rank_one,2,1,1,7
+Final,T4,coupled_channels,1,2,2,7

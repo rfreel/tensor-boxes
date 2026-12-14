@@ -1,0 +1,79 @@
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+git version 2.56.1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+✔ [2/12] Built Syntax (226ms)
+✔ [4/12] Built Inputs (11s)
+✔ [6/12] Built Goals (733ms)
+✔ [8/12] Built Guesses (765ms)
+⚠ [10/12] Built Challenge (264ms)
+warning: Challenge.lean:7:8: declaration uses `sorry`
+warning: Challenge.lean:8:8: declaration uses `sorry`
+warning: Challenge.lean:11:8: declaration uses `sorry`
+warning: Challenge.lean:13:8: declaration uses `sorry`
+warning: Challenge.lean:19:8: declaration uses `sorry`
+warning: Challenge.lean:20:8: declaration uses `sorry`
+warning: Challenge.lean:21:8: declaration uses `sorry`
+warning: Challenge.lean:23:8: declaration uses `sorry`
+warning: Challenge.lean:24:8: declaration uses `sorry`
+warning: Challenge.lean:25:8: declaration uses `sorry`
+warning: Challenge.lean:26:8: declaration uses `sorry`
+warning: Challenge.lean:30:8: declaration uses `sorry`
+warning: Challenge.lean:31:8: declaration uses `sorry`
+warning: Challenge.lean:32:8: declaration uses `sorry`
+warning: Challenge.lean:34:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+warning: Challenge.lean:36:8: declaration uses `sorry`
+warning: Challenge.lean:37:8: declaration uses `sorry`
+warning: Challenge.lean:41:8: declaration uses `sorry`
+warning: Challenge.lean:42:8: declaration uses `sorry`
+warning: Challenge.lean:43:8: declaration uses `sorry`
+warning: Challenge.lean:45:8: declaration uses `sorry`
+warning: Challenge.lean:46:8: declaration uses `sorry`
+warning: Challenge.lean:47:8: declaration uses `sorry`
+warning: Challenge.lean:48:8: declaration uses `sorry`
+warning: Challenge.lean:52:8: declaration uses `sorry`
+warning: Challenge.lean:53:8: declaration uses `sorry`
+warning: Challenge.lean:54:8: declaration uses `sorry`
+warning: Challenge.lean:56:8: declaration uses `sorry`
+warning: Challenge.lean:57:8: declaration uses `sorry`
+warning: Challenge.lean:58:8: declaration uses `sorry`
+warning: Challenge.lean:59:8: declaration uses `sorry`
+warning: Challenge.lean:63:8: declaration uses `sorry`
+warning: Challenge.lean:64:8: declaration uses `sorry`
+warning: Challenge.lean:65:8: declaration uses `sorry`
+warning: Challenge.lean:67:8: declaration uses `sorry`
+warning: Challenge.lean:68:8: declaration uses `sorry`
+warning: Challenge.lean:69:8: declaration uses `sorry`
+warning: Challenge.lean:70:8: declaration uses `sorry`
+Build completed successfully (12 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Box.sound, Box.arbitraryTime, Box.least, Box.maximal, T0.stable, T0.discovered, T0.infinite, T0.proper, T0.consequence, T0.claim, T0.forever, T1.stable, T1.discovered, T1.infinite, T1.proper, T1.consequence, T1.claim, T1.forever, T2.stable, T2.discovered, T2.infinite, T2.proper, T2.consequence, T2.claim, T2.forever, T3.stable, T3.discovered, T3.infinite, T3.proper, T3.consequence, T3.claim, T3.forever, T4.stable, T4.discovered, T4.infinite, T4.proper, T4.consequence, T4.claim, T4.forever, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Answers
+✔ [10/16] Built Kernel (202ms)
+✔ [12/16] Built Invariants (5.0s)
+✔ [14/16] Built Answers (625ms)
+Build completed successfully (16 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Box.sound, Box.arbitraryTime, Box.least, Box.maximal, T0.stable, T0.discovered, T0.infinite, T0.proper, T0.consequence, T0.claim, T0.forever, T1.stable, T1.discovered, T1.infinite, T1.proper, T1.consequence, T1.claim, T1.forever, T2.stable, T2.discovered, T2.infinite, T2.proper, T2.consequence, T2.claim, T2.forever, T3.stable, T3.discovered, T3.infinite, T3.proper, T3.consequence, T3.claim, T3.forever, T4.stable, T4.discovered, T4.infinite, T4.proper, T4.consequence, T4.claim, T4.forever, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Answers
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl T2.forkMap._proof_1_4: lean4lean took 2418
+checked 3148 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 3147 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 3147 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

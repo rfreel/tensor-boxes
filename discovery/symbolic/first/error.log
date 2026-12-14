@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/da42a5aec7d3/Poly/draw.py", line 171, in <module>
+    cases = make(random.Random(int(Path("seed.txt").read_text())))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/da42a5aec7d3/Poly/draw.py", line 165, in make
+    cases = [f() for f in [rank, norm, cubic, moments, channels]]
+             ^^^
+  File "/workspace/scratch/da42a5aec7d3/Poly/draw.py", line 65, in rank
+    return encode(
+           ^^^^^^^
+  File "/workspace/scratch/da42a5aec7d3/Poly/draw.py", line 52, in encode
+    "first": apply(step1),
+             ^^^^^^^^^^^^
+  File "/workspace/scratch/da42a5aec7d3/Poly/draw.py", line 48, in apply
+    return [fmt(e.xreplace(subs)) for e in enc(vec)]
+                                           ^^^^^^^^
+  File "/workspace/scratch/da42a5aec7d3/Poly/draw.py", line 37, in enc
+    return list(p * s.Matrix(vec) + t)
+                ~~^~~~~~~~~~~~~~~
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sympy/core/decorators.py", line 118, in binary_op_wrapper
+    return func(self, other)
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 2819, in __mul__
+    return self.multiply(other)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 2846, in multiply
+    raise ShapeError(f"Matrix size mismatch: {self.shape} * {other.shape}.")
+sympy.matrices.exceptions.ShapeError: Matrix size mismatch: (4, 4) * (2, 2).

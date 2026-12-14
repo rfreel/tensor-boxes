@@ -1,0 +1,20 @@
+/:
+bin
+dev
+lib
+lib64
+opt
+proc
+render.py
+synth.py
+tmp
+usr
+work
+
+/work:
+laws.json
+0 [[4, 0], [10, 1, 1]] ['-x0**2 + x1']
+1 [[6, 3, 1, 0], [21, 15, 7, 1, 1]] ['x0*x3 - x1*x2 - 1']
+2 [[5, 0], [15, 3, 3]] ['-x0**2 + x1', '-x0*x1 + x2']
+3 [[5, 0], [15, 3, 3]] ['-k*x0 + x1', '-x0**2 + x2']
+Build completed successfully (16 jobs).

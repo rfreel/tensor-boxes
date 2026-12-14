@@ -1,0 +1,5 @@
+moments dimensions at most [0, 6] basis rank 6 tight True no lower degree True
+cubic_cocycle dimensions at most [0, 0, 1] basis rank 1 tight True no lower degree True
+coupled_channels dimensions at most [2] basis rank 2 tight True no lower degree True
+quadratic_norm dimensions at most [0, 0, 1] basis rank 1 tight True no lower degree True
+rank_one dimensions at most [0, 1] basis rank 1 tight True no lower degree True

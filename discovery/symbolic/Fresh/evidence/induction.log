@@ -1,0 +1,10 @@
+✔ [2/12] Built Syntax (868ms)
+✔ [4/12] Built Kernel (272ms)
+✔ [6/12] Built Inputs (8.1s)
+✔ [8/12] Built Guesses (419ms)
+✖ [10/12] Building Invariants (48s)
+trace: .> LEAN_PATH=/workspace/scratch/da42a5aec7d3/Poly/Fresh/.lake/build/lib/lean /workspace/scratch/da42a5aec7d3/tool/lean-4.36.0-linux/bin/lean /workspace/scratch/da42a5aec7d3/Poly/Fresh/Invariants.lean -o /workspace/scratch/da42a5aec7d3/Poly/Fresh/.lake/build/lib/lean/Invariants.olean -i /workspace/scratch/da42a5aec7d3/Poly/Fresh/.lake/build/lib/lean/Invariants.ilean -c /workspace/scratch/da42a5aec7d3/Poly/Fresh/.lake/build/ir/Invariants.c --setup /workspace/scratch/da42a5aec7d3/Poly/Fresh/.lake/build/ir/Invariants.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- Invariants
+error: build failed

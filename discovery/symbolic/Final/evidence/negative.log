@@ -1,0 +1,19 @@
+✔ [2/16] Built Syntax (276ms)
+✔ [4/16] Built Kernel (230ms)
+✔ [6/16] Built Inputs (1.0s)
+✔ [8/16] Built Goals (389ms)
+✔ [10/16] Built Guesses (360ms)
+✔ [12/16] Built Invariants (4.5s)
+✔ [14/16] Built Answers (634ms)
+Build completed successfully (16 jobs).
+error: Challenge and solution theorem statement do not match: 'T0.forever'
+✔ [2/16] Built Syntax (671ms)
+✔ [4/16] Built Kernel (504ms)
+✔ [6/16] Built Inputs (2.8s)
+✔ [8/16] Built Goals (571ms)
+✔ [10/16] Built Guesses (519ms)
+✔ [12/16] Built Invariants (4.3s)
+⚠ [14/16] Built Answers (464ms)
+warning: Answers.lean:15:8: declaration uses `sorry`
+Build completed successfully (16 jobs).
+error: Illegal axiom detected: 'sorryAx'

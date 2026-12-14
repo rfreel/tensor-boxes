@@ -1,0 +1,17 @@
+import Goals
+import Guesses
+open Box
+namespace Box
+variable {S : Type}
+
+theorem sound (m : Law S) (p : Int → S → Prop) (c : Closed m p) : Holds m p := by sorry
+theorem arbitraryTime (m : Law S) (p : Int → S → Prop) (c : Closed m p)
+    (k : Int) (t : Term) (input : Nat → Bool × Int × Int) (n : Nat) :
+    p k (repeatStep m k (eval m k t) input n) := by sorry
+theorem least (m : Law S) (p : Int → S → Prop) :
+    Holds m p ↔ ∃ q, Closed m q ∧ ∀ k x, q k x → p k x := by sorry
+theorem maximal {V : Type} (step : (V → Prop) → V → Prop) (start : V → Prop)
+    (mono : ∀ a b : V → Prop, (∀ x, a x → b x) → ∀ x, step a x → step b x)
+    (q : V → Prop) (init : ∀ x, q x → start x) (ind : ∀ x, q x → step q x)
+    (n : Nat) : ∀ x, q x → refine step start n x := by sorry
+end Box

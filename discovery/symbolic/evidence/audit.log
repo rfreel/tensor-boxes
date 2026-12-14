@@ -1,0 +1,10 @@
+. 39 named theorems, two comparisons passed
+Fresh 39 named theorems, two comparisons passed
+Final 39 named theorems, two comparisons passed
+final draw
+['Final', 'T0', 'cubic_cocycle', 3, 1, 1, 7]
+['Final', 'T1', 'quadratic_norm', 3, 1, 1, 7]
+['Final', 'T2', 'moments', 2, 6, 4, 7]
+['Final', 'T3', 'rank_one', 2, 1, 1, 7]
+['Final', 'T4', 'coupled_channels', 1, 2, 2, 7]
+total incl. exploratory 15 Counter({'quadratic_norm': 3, 'moments': 3, 'cubic_cocycle': 3, 'coupled_channels': 3, 'rank_one': 3})
