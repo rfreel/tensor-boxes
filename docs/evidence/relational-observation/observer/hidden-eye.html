@@ -1,0 +1,278 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden in one step</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101919;color:#ebe7d9;font:17px/1.52 system-ui,sans-serif;--ice:#84e6cb;--gold:#ffbf75;--rule:#344541}main{max-width:1000px;margin:auto;padding:clamp(14px,4vw,44px)}h1,h2{font:normal clamp(39px,6.4vw,74px)/1 Georgia,serif;letter-spacing:-.045em;margin:19px 0}h2{font-size:31px}p{max-width:740px;margin:12px 0 17px}small,.label,output{font:500 12px/1.5 ui-monospace,monospace;color:var(--ice);letter-spacing:.07em;text-transform:uppercase}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}header{padding-bottom:12px;border-bottom:1px solid var(--rule)}.tools{justify-content:flex-start}button,select{background:#192928;color:#e9e8dc;border:1px solid #435451;border-radius:5px;font:inherit;font-size:15px;min-height:44px;padding:7px 14px;cursor:pointer}button:hover,select:hover,button:focus-visible{border-color:var(--ice)}#play{background:var(--ice);color:#102b24;font-weight:bold;min-width:84px}#play:hover{background:#b2ffea}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,2vw,20px);margin:17px 0 11px}.cap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px;margin:6px 0}.cap output{color:var(--gold);text-transform:none;letter-spacing:0}.pair canvas{width:100%;aspect-ratio:1;display:block;background:#0a1415;border:1px solid #344844;image-rendering:pixelated}.blurb{color:#bfd0cb}.context{margin:17px 0;padding:13px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:15px;color:#ccdbd5}h3{font-size:17px;font-weight:600;color:var(--ice)}.demo{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.demo canvas{width:min(100%,340px);height:auto;image-rendering:pixelated}.demo p{flex:1;min-width:245px}.key{color:var(--gold)}details{border-top:1px solid var(--rule);margin:18px 0;padding:14px 0}summary{cursor:pointer;color:var(--ice)}code,pre{white-space:pre-wrap;font:14px/1.55 monospace;overflow-wrap:anywhere;color:#fbd09a}a{color:var(--ice)}.small{font-size:15px;color:#c0d1cb}#checklog{white-space:pre-line}footer{margin-top:30px}label{font-size:14px;color:#c1d1cb}@media(max-width:560px){body{font-size:16px}.cap{flex-direction:column;gap:1px}.row{gap:9px}button,select{font-size:14px;padding:6px 10px}.tools{gap:6px}.label,output,small{font-size:11px}}
+</style>
+<main>
+<header><small>perspective / time</small><small>1,024 × 1,024 cells</small></header>
+<h1>Hidden in one step</h1>
+<p class="blurb">Every tile starts with five live cells. Their arrangement encodes a picture. One step of the same rule reveals it.</p>
+<div class="row"><div class="tools"><select id="scene" aria-label="Choose a starting world"><option value="0">Eye</option><option value="1">Spiral</option><option value="2">Weave</option><option value="3">Random world</option></select>
+<select id="lens" aria-label="Observation scale"><option value="8">8 × 8 counts</option><option value="2">2 × 2 counts</option><option value="1">Single cells</option><option value="16">16 × 16 counts</option></select></div>
+<div class="tools"><button id="reset">Reset</button><button id="step">+1 step</button><button id="play">Play</button></div></div>
+<div class="pair">
+<div><div class="cap"><span class="label">initial · 0</span><output id="initial"></output></div><canvas id="start" aria-label="Starting population at selected scale"></canvas></div>
+<div><div class="cap"><span class="label" id="clock">step 1</span><output id="now"></output></div><canvas id="field" aria-label="Evolving population at selected scale"></canvas></div>
+</div>
+<div class="row"><label><input type="checkbox" id="follow"> Follow the moving pattern</label><button id="skip">+32 steps</button></div>
+<div id="note" class="context"></div>
+<h2>What did the counts miss?</h2>
+<div class="demo"><canvas id="seeds" width="320" height="178" aria-label="Two five-cell patterns giving different results one step later"></canvas><p>Both patterns give the same four block counts when read in rows, <span class="key">1, 1, 2, 1</span>. The upper pattern travels. The lower one vanishes. Switch between Eye and Spiral to see the same initial counts lead to different futures.</p></div>
+<p>Each of the 16,384 tiles stores one bit. The initial design is deliberately planted. After step zero the simulation only sees cell states. It never looks up the picture again.</p>
+<details><summary>How the four states drive this world</summary>
+<p>Each pair of bits selects one state in the order 00, 10, 01, 11. Three views read the first bit, the second bit, and whether they differ. Disagreement is an extra comparison rule. It takes no additional data.</p>
+<pre>T[p,i,j] = (view[p,i] − view[p,j]) / 2</pre>
+<p>The code composes these matrices and adds them with real coefficients. It constructs the 16 matrices that select a single input and output, then assembles a gate that returns 11 except on input 11, where it returns 00. Either output wire gives NAND.</p>
+<pre id="truth"></pre>
+<p>A circuit of 73 copies of that gate counts live neighbors and enforces Conway’s Life rule. Each cell has eight neighbors. Three live neighbors produce a live cell. Two preserve its previous state. Every other count produces a dead cell. All cells update together. Opposite edges meet.</p>
+<p>The program compiles the matrix into a bitwise lookup so a gate can process 32 sites at once. The tensor supplies operations. The program supplies coefficient choices, wiring, storage, the clock, the rule and the starting world.</p></details>
+<details><summary>What survives a change of scale?</summary><p>The encoded patterns are spaced eight cells apart. A surviving five-cell pattern shifts one cell down and right every four steps. After 32 steps, it has moved one whole tile. Following it compensates for the completed four-step shifts. This changes the measurement grid only.</p>
+<p>The initial choice in each tile is independent. Both patterns fit in a central 4 × 4 square with a two-cell margin, so adjacent tiles cannot interact in the first update. The live pattern then fits inside its own 4 × 4 square at every phase and all survivors translate together. The location of every surviving pattern plus its phase predicts every later cell in this restricted family. Raw counts at step zero cannot tell which patterns will survive. The random world has no such guarantee.</p></details>
+<details><summary>Checks and reproducibility</summary>
+<p>Run a fresh check of all binary 4 × 4 matrices, all local input patterns, the hidden image and a small random world against direct neighbor counting.</p>
+<button id="verify">Run checks</button><p id="checklog" aria-live="polite"></p>
+<h3>Recorded large runs</h3><p class="small">On the random world, the compiled circuit and separate Python neighbor counter produced matching SHA-256 digests over all 1,025 frames, starting with seed 20261215. In the eye world every frame after the first update was checked against a separate reconstruction from glider positions and phases, through step 4,096. The static records below come from those runs. The button above runs the smaller tests locally.</p>
+<pre id="records"></pre>
+<p class="small">Both hashes cover the initial frame and all subsequent frames. Each row is packed into consecutive bytes, leftmost cell in the least significant bit. Download the computational core below to replay the full experiment using Node.js. The full replay also checks the random-world digest against the recorded independent result.</p>
+<button id="replay">Save full replay (.cjs)</button>
+</details>
+<footer class="small">Background &nbsp; <a href="https://plato.stanford.edu/entries/cellular-automata/">Cellular automata</a> &nbsp; · &nbsp; <a href="https://cs.stanford.edu/~ullman/focs/ch12.pdf">Boolean completeness</a></footer>
+</main><script id="model">
+"use strict";
+// Four named states 00, 10, 01, 11. Every computational gate is compiled from these three marks.
+function assert(b,msg){if(!b)throw Error(msg)}
+const ids=[0,1,2,3], marks=[[0,1,0,1],[0,0,1,1],[0,1,1,0]];
+const mat=f=>ids.map(i=>ids.map(j=>f(i,j))),plus=(...A)=>mat((i,j)=>A.reduce((v,a)=>v+a[i][j],0)),
+mul=(a,b,...more)=>{let h=mat((i,j)=>ids.reduce((v,k)=>v+a[i][k]*b[k][j],0));return more.length?mul(h,...more):h},
+scale=(s,a)=>mat((i,j)=>s*a[i][j]), neg=a=>scale(-1,a);
+const J=marks.map(m=>mat((i,j)=>(m[i]-m[j])/2)),[X,Y,Z]=J;
+// P projects onto the uniform direction. Build each single-entry operator E_ij by composition.
+const P=neg(plus(mul(X,X),mul(X,Y,Y,X)));
+const H=ids.map(i=>scale(1,plus(...J.map((g,k)=>scale(2*marks[k][i]-1,g)))));
+const E=ids.map(i=>ids.map(j=>scale(.25,mul(plus(P,mul(H[i],P)),plus(P,neg(mul(P,H[j])))))));
+for(let i of ids)for(let j of ids)for(let a of ids)for(let b of ids)
+ assert(E[i][j][a][b]===Number(a===i&&b===j),'basis');
+function linearMap(rows){return plus(...rows.map((i,j)=>E[i][j]))}
+// Duplicate the output bit on both lines. The chosen gate table and wiring are external program data.
+const gate=linearMap([3,3,3,0]);
+const coeff=ids.map(i=>-gate[3][i]);
+// Bit-slice compiled gate: each word encodes 32 independent input pairs.
+function G(a,b){return ((~a & ~b & coeff[0]) | (a & ~b & coeff[1]) | (~a & b & coeff[2]) | (a & b & coeff[3]))>>>0}
+// Circuit description. Wires 0..7 are neighbors, 8 is the current cell.
+const wires=[];
+function wire(a,b){wires.push([a,b]);return 8+wires.length}
+function inv(a){return wire(a,a)}
+function and(a,b){return inv(wire(a,b))}
+function or(a,b){return wire(inv(a),inv(b))}
+function half(a,b){let t=wire(a,b);return [wire(wire(a,t),wire(b,t)),inv(t)]}
+function full(a,b,c){let [s,t]=half(a,b),[v,w]=half(s,c);return [v,or(t,w)]}
+function triple(L){let [u,v,w]=L.splice(0,3);return full(u,v,w)}
+function build(){
+ let L=[0,1,2,3,4,5,6,7],C=[],D=[];
+ while(L.length>=3){let [s,t]=triple(L);L.push(s);C.push(t)}
+ let [b0,t]=half(...L);C.push(t);
+ while(C.length>=3){let [s,h]=triple(C);C.push(s);D.push(h)}
+ let [b1,k]=half(...C);D.push(k);
+ const high=or(...D);
+ return and(and(b1,inv(high)),or(b0,8))
+}
+const out=build();
+function circuit(a,b,c,d,e,f,g,h,i,tmp){
+ tmp[0]=a;tmp[1]=b;tmp[2]=c;tmp[3]=d;tmp[4]=e;tmp[5]=f;tmp[6]=g;tmp[7]=h;tmp[8]=i;
+ for(let k=0;k<wires.length;k++){const w=wires[k];tmp[k+9]=G(tmp[w[0]],tmp[w[1]])}
+ return tmp[out]
+}
+class World{
+ constructor(n){assert(n>=32&&n%32===0,'width');this.n=n;this.w=n/32;this.a=new Uint32Array(n*this.w);this.b=this.a.slice();this.t=0;this.tmp=new Uint32Array(9+wires.length)}
+ set(x,y,v=1){const j=y*this.w+(x>>>5),bit=1<<(x&31);this.a[j]=v?this.a[j]|bit:this.a[j]&~bit}
+ at(x,y){return (this.a[y*this.w+(x>>>5)]>>>(x&31))&1}
+ random(seed){let x=seed>>>0;for(let j=0;j<this.a.length;j++){x^=x<<13;x^=x>>>17;x^=x<<5;this.a[j]=x}}
+ step(){
+ const {a,b,n,w,tmp}=this;
+ for(let y=0;y<n;y++){
+ const U=((y+n-1)%n)*w,M=y*w,D=((y+1)%n)*w;
+ for(let x=0;x<w;x++){
+ const l=x?x-1:w-1,r=x+1<w?x+1:0,u=a[U+x],m=a[M+x],d=a[D+x];
+ b[M+x]=circuit((u<<1)|(a[U+l]>>>31),u,(u>>>1)|(a[U+r]<<31),
+ (m<<1)|(a[M+l]>>>31),(m>>>1)|(a[M+r]<<31),
+ (d<<1)|(a[D+l]>>>31),d,(d>>>1)|(a[D+r]<<31),m,tmp)
+ }}
+ this.a=b;this.b=a;this.t++;
+ }
+ population(){let c=0;for(let x of this.a){x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);c+=(((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24}return c}
+}
+const seeds=[[[1,0],[2,1],[0,2],[1,2],[2,2]],[[0,0],[2,0],[3,2],[0,3],[1,3]]];
+function stamp(w,q,x,y){for(const [i,j] of seeds[q])w.set(x+i,y+j)}
+function verify(){
+ let tmp=new Uint32Array(9+wires.length);
+ for(let i=0;i<512;i++){
+ const args=Array.from({length:9},(_,j)=>-((i>>j)&1)),count=args.slice(0,8).reduce((a,b)=>a-b,0);
+ const v=circuit(...args,tmp),expect=count===3||count===2&&args[8]===-1;
+ assert(v===(expect?4294967295:0),'neighborhood '+i)
+ }
+ return wires.length
+}
+verify();
+function pattern(i,j,mode=0){
+ const x=i-63.5,y=j-63.5,r=Math.hypot(x,y),a=Math.atan2(y,x),v=Math.abs(y),u=Math.abs(x);
+ if(mode===1)return r<56&&r>4&&Math.cos(4*a-r*.29)>.1;
+ if(mode===2)return Math.abs(Math.sin(i*.19)*Math.sin(j*.19)+Math.cos(.14*(i+j)))>1.03;
+ const lid=29*Math.cos(x*Math.PI/112);
+ if(u<56&&Math.abs(v-lid)<1.5)return true;
+ if(r<25&&r>23)return true;
+ if(r<22&&r>11&&Math.sin(36*a+.14*r)>.1)return true;
+ if(r<=10)return Math.hypot(x+3,y+4)>3;
+ if(r>27&&r<47&&v<lid-5)return ((i+2*j)%7===0);
+ if(r>35&&r<55&&v>lid+8&&Math.abs(Math.sin(a*20))*r<10)return r<46+7*Math.cos(a*20)**2;
+ return false
+}
+function hidden(w,mode=0){
+ let count=0;
+ for(let j=0;j<128;j++)for(let i=0;i<128;i++){
+ const on=pattern(i,j,mode);count+=Number(on);stamp(w,on?0:1,i*8+2,j*8+2)
+ }return count
+}
+function readBlocks(w,k){
+ const n=w.n/k,res=new Uint16Array(n*n)
+ for(let r=0;r<w.a.length;r++){
+ let x=w.a[r],base=Math.floor((r/w.w|0)/k)*n,ox=(r%w.w)*32;
+ while(x){const pos=31-Math.clz32(x&-x);res[base+Math.floor((ox+pos)/k)]++;x&=x-1}
+ }
+ return res
+}
+</script>
+<script>
+const el=id=>document.getElementById(id),nf=n=>n.toLocaleString('en-US');
+let orig,live,timer=0;
+const digests=['3ea6e5aa1c1ed0e290b51d2568128adb2d50102e7fd1c8b2ded50ed9c0224bc6','13ee3c6548c618b240ad6821e4a751645b3bcec10e9470910fb300c696bc2df9'];
+function paint(canvas,w,shift){
+ const k=+el('lens').value, n=w.n/k;
+ if(canvas.width!==n||canvas.height!==n)canvas.width=canvas.height=n;
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n),d=img.data;
+ const res=shift?new Uint16Array(n*n):readBlocks(w,k)
+ if(shift){
+ for(let r=0;r<w.a.length;r++){
+  let bits=w.a[r],y=((r/w.w|0)-shift)&1023,x=(r%w.w)*32;
+  while(bits){let p=31-Math.clz32(bits&-bits);res[Math.floor(y/k)*n+Math.floor(((x+p-shift)&1023)/k)]++;bits&=bits-1}
+ }}
+ const dense=+el('scene').value===3
+ for(let j=0;j<res.length;j++){
+ const v=res[j], f=Math.min(1,Math.sqrt(v/(dense?k*k*.65:Math.max(1,5*k*k/64))));
+ d[4*j]=10+f*122;d[4*j+1]=21+f*210;d[4*j+2]=23+f*168;d[4*j+3]=255
+ }
+ ctx.putImageData(img,0,0);
+}
+function refresh(all=false){
+ if(all){paint(el('start'),orig,0);el('initial').textContent=nf(orig.population())+' live'}
+ const follow=el('follow').checked&&+el('scene').value!==3;
+ paint(el('field'),live,follow?(live.t>>2)%1024:0);
+ el('now').textContent=nf(live.population())+' live';el('clock').textContent='step '+nf(live.t);
+ el('note').textContent=+el('scene').value===3?'Random seed 20261215. Each update uses the same 73-gate circuit. The moving camera is specific to the encoded pictures.':
+ live.t===0?'At the starting scale, each 8 × 8 tile has five live cells. Step once to distinguish the two arrangements.':
+ follow?'The camera moves one cell diagonally every four updates. In that frame the image stays in place.':'The grid wraps around. Surviving patterns travel one cell diagonally every four updates. Play, then follow the pattern.';
+}
+function stop(){clearInterval(timer);timer=0;el('play').textContent='Play'}
+function loadScene(){
+ stop();orig=new World(1024);const mode=+el('scene').value;
+ if(mode===3)orig.random(20261215);else hidden(orig,mode)
+ el('follow').disabled=mode===3;el('follow').checked=false;
+ live=new World(1024);live.a.set(orig.a);live.step();refresh(true)
+}
+el('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>{live.step();refresh()},75);el('play').textContent='Pause'}};
+el('step').onclick=()=>{stop();live.step();refresh()};
+el('skip').onclick=()=>{stop();for(let i=0;i<32;i++)live.step();refresh()};
+el('reset').onclick=()=>{stop();live.a.set(orig.a);live.t=0;refresh()};
+el('follow').onchange=()=>refresh();el('lens').onchange=()=>refresh(true);el('scene').onchange=loadScene;
+el('truth').textContent=gate.map(r=>r.join('  ')).join('\n');
+el('records').textContent='random · 1,024 steps\n'+digests[0]+'\n\neye · 4,096 steps\n'+digests[1];
+function small(){
+ let ctx=el('seeds').getContext('2d');
+ for(let i=0;i<2;i++){
+ let w=new World(32);stamp(w,i,10,10)
+ for(let a=0;a<2;a++){
+ for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+ ctx.fillStyle=w.at(10+x,10+y)?(a?'#84e6cb':'#ffbf75'):'#293c3b'
+ ctx.fillRect(25+a*190+x*19+(x>1?3:0),5+i*90+y*19+(y>1?3:0),17,17)}
+ w.step()
+ }
+ ctx.fillStyle='#bfcdc7';ctx.font='22px system-ui';ctx.fillText('→',145,51+90*i)
+ }}
+function localCheck(){
+ verify();
+ for(let bits=0;bits<65536;bits++){
+ let m=mat(()=>0)
+ for(let k=0;k<16;k++)if(bits>>k&1)m=plus(m,E[k>>2][k&3])
+ for(let k=0;k<16;k++)assert(m[k>>2][k&3]===((bits>>k)&1),'matrix '+bits)
+ }
+ let u=new World(1024),v=new World(1024);hidden(u);hidden(v,1);
+ const d=readBlocks(v,2);assert(readBlocks(u,2).every((x,j)=>x===d[j]),'hidden');
+ u.step();assert(readBlocks(u,8).every((x,j)=>x===5*Number(pattern(j%128,j>>7))),'image');
+ let a=new World(64);a.random(20261215);
+ for(let t=0;t<32;t++){
+ const b=new World(64)
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+ let count=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(i||j)count+=a.at((x+i+64)%64,(y+j+64)%64)
+ b.set(x,y,count===3||count===2&&a.at(x,y))
+ }
+ a.step();assert(a.a.every((x,i)=>x===b.a[i]),'random '+t)
+ }
+ return 'Passed · 65,536 binary maps, 512 neighborhoods, the hidden picture and 32 frames of a 64 × 64 random world.'
+}
+el('verify').onclick=()=>{stop();el('checklog').textContent='Checking…';setTimeout(()=>{try{el('checklog').textContent=localCheck()}catch(e){el('checklog').textContent='Failed · '+e.message}},30)};
+el('replay').onclick=()=>{
+ const blob=new Blob([el('model').textContent,'\n',el('bench').textContent],{type:'text/plain'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='replay.cjs';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+small();loadScene()
+</script>
+<script type="text/plain" id="bench">
+{
+const fs=require('node:fs'),crypto=require('node:crypto');
+console.log({gate,coeff,wires:wires.length});
+for(let bits=0;bits<65536;bits++){
+ let m=mat(()=>0)
+ for(let k=0;k<16;k++)if(bits>>k&1)m=plus(m,E[k>>2][k&3])
+ for(let k=0;k<16;k++)assert(m[k>>2][k&3]===((bits>>k)&1),'truth table');
+}
+console.log('65536 pass')
+function sha(w){return crypto.createHash('sha256').update(w.a).digest('hex')}
+const world=new World(1024);world.random(20261215);let start=Date.now()
+const hash=crypto.createHash('sha256');for(let t=0;t<=1024;t++){
+ hash.update(world.a);
+ if([0,1,32,128,256,512,1024].includes(t))console.log(t,world.population(),sha(world),Date.now()-start)
+ if(t!==1024)world.step()
+}
+const result=hash.digest('hex');console.log('all',result);assert(result==='3ea6e5aa1c1ed0e290b51d2568128adb2d50102e7fd1c8b2ded50ed9c0224bc6','sha256');;
+
+}
+{
+const crypto=require('crypto');
+const sha=(a)=>crypto.createHash('sha256').update(a).digest('hex')
+let w=new World(1024), n=hidden(w),coarse=sha(readBlocks(w,2)),other=new World(1024)
+hidden(other,1);assert(sha(readBlocks(other,2))===coarse,'2x2 visibility');
+console.log({n,coarse,pop:w.population()})
+let reference=null,run=crypto.createHash('sha256');
+const phase=[];
+for(let t=0;t<=4096;t++){
+ if(t===1){
+ let blocks=readBlocks(w,8);assert(blocks.every((x,i)=>x===5*Number(pattern(i%128,i>>7))),'decoded');
+ console.log('decoded',w.t,w.population(),sha(w.a));
+ }
+ if(t>0&&t<=4){
+ const delta=new World(32);stamp(delta,0,10,10);for(let j=0;j<t;j++)delta.step();
+ const b=[];for(let y=0;y<32;y++)for(let x=0;x<32;x++)if(delta.at(x,y))b.push([x-10,y-10])
+ phase.push(b);console.log(t,b)
+ }
+ if(t>0){
+ const q=new World(1024), shift=((t-1)>>2);
+ for(let j=0;j<128;j++)for(let i=0;i<128;i++)if(pattern(i,j))for(let [x,y] of phase[(t-1)&3])q.set((i*8+x+2+shift)%1024,(j*8+y+2+shift)%1024);
+ assert(Buffer.from(w.a.buffer).equals(Buffer.from(q.a.buffer)),'co-moving '+t)
+ }
+ if(t%512===0)console.log('t',t,sha(w.a),Date.now())
+ run.update(w.a);
+ if(t<4096)w.step()
+}
+const result=run.digest('hex');console.log('motionVerified',result);assert(result==='13ee3c6548c618b240ad6821e4a751645b3bcec10e9470910fb300c696bc2df9','sha256');
+
+}
+</script></html>
