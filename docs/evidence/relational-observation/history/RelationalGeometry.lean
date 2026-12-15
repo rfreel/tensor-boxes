@@ -1,0 +1,406 @@
+import Mathlib.Data.Set.Defs
+/-!
+# Relational geometry with stratified evaluation
+Lean 4.36.0, Mathlib.Data.Set.Defs. Run with lake env lean RelationalGeometry.lean.
+
+Claim                               | Construction or condition
+Observable, Measurement             | Defined for all families. Empty gives no witness.
+Profile equivalence, preorder       | Universal. Only evaluation and logic needed.
+Antisymmetry on points              | Equivalent to separation (named Yoneda here).
+Partial order on classes            | Universal using the quotient machinery.
+Topology from tests                 | Least topology, preserves profile order.
+Proper nonempty open                | Equivalent to a splitting test given local LEM.
+LEM from complement closure         | Would already imply unrestricted LEM.
+Choice                              | Indexed selector needed. SharedSelector can fail.
+Foundation                          | Additional condition on a binary predicate.
+Higher order tests                  | Allowed at the next level.
+Unrestricted Russell comprehension  | Impossible by no_russell.
+
+Limits: implication, quantification, types and predicates come from Lean.
+Algebra, numeric metrics, probability, infinity and general category theory
+are not claimed to follow from a bare family. No maximality claim.
+-/
+universe u
+structure Rel (α : Type u) where
+  holds : α → Prop
+namespace Rel
+variable {α : Type u}
+def Distinction (r : Rel α) (x : α) : Prop :=
+  r.holds x
+def available (r : Rel α) (x : α) : Prop :=
+  r.holds x
+def Observable (rs : Set (Rel α)) (x : α) : Prop :=
+  ∃ r ∈ rs, r.holds x
+
+def Measurement (rs : Set (Rel α)) (x : α) := Observable rs x
+def neg (r : Rel α) : Rel α := ⟨fun x => ¬ r.holds x⟩
+def ClosedNeg (rs : Set (Rel α)) := ∀ r ∈ rs, neg r ∈ rs
+def LEM (rs : Set (Rel α)) := ∀ r ∈ rs, ∀ x, r.holds x ∨ ¬ r.holds x
+def Yoneda (rs : Set (Rel α)) :=
+  ∀ x y, (∀ r ∈ rs, r.holds x ↔ r.holds y) → x = y
+def Foundation (r : Rel (α × α)) :=
+  ∀ s : Set α, (∃ x, x ∈ s) → ∃ x ∈ s, ∀ y ∈ s, ¬ r.holds (y,x)
+def full (α : Type u) : Set (Rel α) := {_r | True}
+theorem full_closed : ClosedNeg (full α) := fun _ _ => True.intro
+theorem logic_equivalence :
+    (∀ rs : Set (Rel Unit), ClosedNeg rs → LEM rs) ↔
+    (∀ p : Prop, p ∨ ¬ p) := by
+  constructor
+  · exact fun h p => h (full Unit) full_closed ⟨fun _ => p⟩ True.intro ()
+  · exact fun h _ _ r _ x => h (r.holds x)
+
+-- A single selector versus selection depending on a relation
+def inhabitedFamily (rs : Set (Rel α)) := ∀ r ∈ rs, ∃ x, r.holds x
+def SharedSelector (rs : Set (Rel α)) :=
+  inhabitedFamily rs →
+    ∃ s : Rel α, ∀ r ∈ rs, ∃ x, (s.holds x ∧ r.holds x) ∧
+      ∀ y, (s.holds y ∧ r.holds y) → y = x
+def AC (rs : Set (Rel α)) :=
+  inhabitedFamily rs → ∃ f : {r // r ∈ rs} → α, ∀ r : {r // r ∈ rs}, r.val.holds (f r)
+def single (x : α) : Rel α := ⟨fun y => y = x⟩
+def allPoints (α : Type u) : Rel α := ⟨fun _ => True⟩
+def three : Set (Rel Bool) :=
+  {r | r = single false ∨ r = single true ∨ r = allPoints Bool}
+theorem no_shared_selector : ¬ SharedSelector three := by
+  intro h
+  have hi : inhabitedFamily three := by
+    intro r m
+    change r = single false ∨ r = single true ∨ r = allPoints Bool at m
+    rcases m with h1|h2|h3
+    · exact h1.symm ▸ (show ∃ x, (single false).holds x from ⟨false,rfl⟩)
+    · exact h2.symm ▸ (show ∃ x, (single true).holds x from ⟨true,rfl⟩)
+    · exact h3.symm ▸ (show ∃ x, (allPoints Bool).holds x from ⟨true,True.intro⟩)
+  obtain ⟨s,H⟩ := h hi
+  obtain ⟨a,⟨ha,ea⟩,_⟩ := H (single false) (Or.inl rfl)
+  obtain ⟨b,⟨hb,eb⟩,_⟩ := H (single true) (Or.inr (Or.inl rfl))
+  obtain ⟨c,_,uniq⟩ := H (allPoints Bool) (Or.inr (Or.inr rfl))
+  have eq : false = true := Eq.trans (Eq.symm (show a = false from ea))
+    ((uniq a ⟨ha,True.intro⟩).trans ((uniq b ⟨hb,True.intro⟩).symm.trans eb))
+  cases eq
+
+-- A
+theorem represent (p : α → Prop) :
+    ∃ rs : Set (Rel α), ∀ x, p x ↔ Observable rs x := by
+  refine ⟨{r | r = ⟨p⟩}, ?_⟩
+  intro x
+  constructor
+  · exact fun h => ⟨⟨p⟩, rfl, h⟩
+  · rintro ⟨r, hr, h⟩
+    change r = (⟨p⟩ : Rel α) at hr
+    cases hr
+    exact h
+-- B: closure under arbitrary unions, intersections and complements
+def joinR (f : Set (Rel α)) : Rel α := ⟨Observable f⟩
+def meetR (f : Set (Rel α)) : Rel α := ⟨fun x => ∀ r ∈ f, r.holds x⟩
+def Closed (rs : Set (Rel α)) := ClosedNeg rs ∧
+  ∀ f : Set (Rel α), (∀ r ∈ f, r ∈ rs) → joinR f ∈ rs ∧ meetR f ∈ rs
+def uniform (α : Type u) : Set (Rel α) :=
+  {r | ∀ x y, r.holds x ↔ r.holds y}
+theorem uniform_closed : Closed (uniform α) := by
+  constructor
+  · intro r m x y
+    exact not_congr (m x y)
+  · intro f h
+    constructor
+    · intro x y
+      constructor
+      · rintro ⟨r,m,p⟩
+        exact ⟨r,m,(h r m x y).mp p⟩
+      · rintro ⟨r,m,p⟩
+        exact ⟨r,m,(h r m y x).mp p⟩
+    · intro x y
+      exact ⟨fun a r m => (h r m x y).mp (a r m),
+        fun a r m => (h r m y x).mp (a r m)⟩
+theorem complete_closed : Closed (full α) :=
+  ⟨full_closed, fun _ _ => ⟨True.intro,True.intro⟩⟩
+-- C
+def Identifiable (rs : Set (Rel α)) (x : α) :=
+  Observable rs x ∧ ∀ y, (∀ r ∈ rs, r.holds x ↔ r.holds y) → x = y
+theorem gap (x : Bool) :
+    Observable (uniform Bool) x ∧ ¬ Identifiable (uniform Bool) x ∧
+    Identifiable (full Bool) x := by
+  refine ⟨⟨allPoints Bool, fun _ _ => Iff.rfl, True.intro⟩, ?_, ?_⟩
+  · intro h
+    have bad := h.2 (!x) (fun _ m => m x (!x))
+    cases x <;> cases bad
+  · exact ⟨⟨single x, True.intro,rfl⟩,
+      fun _ h => Eq.symm ((h (single x) True.intro).mp rfl)⟩
+end Rel
+
+namespace Rel
+variable {α : Type u}
+def subrelations (r : Rel α) : Rel (Rel α) :=
+  ⟨fun s => ∀ x, s.holds x → r.holds x⟩
+theorem collapse (rs : Set (Rel α)) (hc : ClosedNeg rs)
+    (hl : LEM rs) (hne : ∃ r, r ∈ rs) (x : α) : Observable rs x := by
+  obtain ⟨r,m⟩ := hne
+  exact (hl r m x).elim (fun h => ⟨r,m,h⟩) (fun h => ⟨neg r,hc r m,h⟩)
+theorem foundation_not_automatic : ¬ Foundation (allPoints (Unit × Unit)) := by
+  intro h
+  obtain ⟨x,m,p⟩ := h {_z | True} ⟨(),True.intro⟩
+  exact p x m True.intro
+theorem full_yoneda : Yoneda (full α) :=
+  fun x _ h => Eq.symm ((h (single x) True.intro).mp rfl)
+end Rel
+
+namespace Rel
+variable {α : Type u} (rs : Set (Rel α))
+def Below (x y : α) := ∀ r ∈ rs, r.holds x → r.holds y
+def Same (x y : α) := ∀ r ∈ rs, r.holds x ↔ r.holds y
+theorem below_refl (x : α) : Below rs x x := fun _ _ a => a
+theorem below_trans {x y z : α} (h : Below rs x y) (k : Below rs y z) :
+    Below rs x z := fun r m a => k r m (h r m a)
+theorem same_equiv : Equivalence (Same rs) :=
+  ⟨fun _ _ _ => Iff.rfl, fun h r m => (h r m).symm,
+   fun h k r m => (h r m).trans (k r m)⟩
+theorem antisym_iff :
+    (∀ x y, Below rs x y → Below rs y x → x = y) ↔ Yoneda rs :=
+  ⟨fun h x y e => h x y (fun r m => (e r m).mp) (fun r m => (e r m).mpr),
+   fun h x y a b => h x y (fun r m => ⟨a r m,b r m⟩)⟩
+theorem neg_closure_collapses (c : ClosedNeg rs) (l : LEM rs) (x y : α) :
+    Below rs x y ↔ Same rs x y := by
+  refine ⟨fun h r m => ⟨h r m, ?_⟩,fun h r m => (h r m).mp⟩
+  intro hy
+  exact (l r m x).elim id (fun hn => False.elim (h (neg r) (c r m) hn hy))
+theorem empty_no (x : α) : ¬ Observable {_r | False} x := by
+  rintro ⟨_,h,_⟩
+  exact h
+theorem inclusion_reverses (ts : Set (Rel α)) (h : ∀ r ∈ rs, r ∈ ts)
+    (x y : α) (k : Below ts x y) : Below rs x y := fun r m => k r (h r m)
+end Rel
+
+namespace Rel
+variable {α : Type u} (rs : Set (Rel α))
+
+theorem availability (r : Rel α) (x : α) : available r x ↔ r.holds x := Iff.rfl
+theorem observable_iff (x : α) : Observable rs x ↔ ∃ r ∈ rs, available r x := Iff.rfl
+theorem measurement_iff (x : α) : Measurement rs x ↔ Observable rs x := Iff.rfl
+
+-- A topology on predicates. These are the topology axioms written directly.
+structure Top (U : Rel α → Prop) : Prop where
+  whole : U (allPoints α)
+  inter : ∀ a b, U a → U b → U ⟨fun x => a.holds x ∧ b.holds x⟩
+  union : ∀ f : Set (Rel α), (∀ a ∈ f, U a) → U (joinR f)
+  congr : ∀ a b, (∀ x, a.holds x ↔ b.holds x) → U a → U b
+
+-- Intersect all topologies containing the given tests.
+def OpenR (a : Rel α) : Prop :=
+  ∀ U : Rel α → Prop, Top U → (∀ r ∈ rs, U r) → U a
+
+theorem generator (r : Rel α) (m : r ∈ rs) : OpenR rs r :=
+  fun _ _ h => h r m
+
+theorem generated : Top (OpenR rs) where
+  whole := fun _ t _ => t.whole
+  inter a b ha hb := fun U t h => t.inter a b (ha U t h) (hb U t h)
+  union f hf := fun U t h => t.union f (fun a m => hf a m U t h)
+  congr a b e ha := fun U t h => t.congr a b e (ha U t h)
+
+theorem least (U : Rel α → Prop) (t : Top U) (h : ∀ r ∈ rs, U r)
+    (a : Rel α) (m : OpenR rs a) : U a := m U t h
+
+def Up (a : Rel α) := ∀ x y, Below rs x y → a.holds x → a.holds y
+theorem upper_top : Top (Up rs) where
+  whole := fun _ _ _ _ => True.intro
+  inter _ _ ha hb := fun x y h z => ⟨ha x y h z.1, hb x y h z.2⟩
+  union _ hf := by
+    rintro x y h ⟨a,m,p⟩
+    exact ⟨a,m,hf a m x y h p⟩
+  congr _ _ e ha := fun x y h z => (e y).mp (ha x y h ((e x).mpr z))
+
+theorem upward (a : Rel α) (m : OpenR rs a) : Up rs a :=
+  m _ (upper_top rs) (fun r mr _ _ h => h r mr)
+
+-- Closing under topology preserves the full implication order.
+def opens : Set (Rel α) := {a | OpenR rs a}
+theorem order_preserved (x y : α) :
+    Below (opens rs) x y ↔ Below rs x y :=
+  ⟨fun h r m => h r (generator rs r m),
+    fun h a m => upward rs a m x y h⟩
+
+def splits (a : Rel α) := ∃ x y, a.holds x ∧ ¬ a.holds y
+theorem nontrivial_iff (dec : LEM rs) :
+    (∃ a, OpenR rs a ∧ splits a) ↔ ∃ a ∈ rs, splits a := by
+  constructor
+  · rintro ⟨a,ha,x,y,hx,hy⟩
+    exact ha (fun b => b.holds x → b.holds y ∨ ∃ r ∈ rs, splits r)
+      { whole := fun _ => Or.inl True.intro
+        inter := by
+          intro b c hb hc z
+          exact (hb z.1).elim (fun p => (hc z.2).elim
+            (fun q => Or.inl ⟨p,q⟩) Or.inr) Or.inr
+        union := by
+          rintro f hf ⟨r,m,p⟩
+          exact (hf r m p).elim (fun q => Or.inl ⟨r,m,q⟩) Or.inr
+        congr := fun _ _ e k p => (k ((e x).mpr p)).elim
+          (fun q => Or.inl ((e y).mp q)) Or.inr }
+      (fun r m p => by
+        exact (dec r m y).elim Or.inl (fun n => Or.inr ⟨r,m,x,y,p,n⟩))
+      hx |>.elim (fun p => (hy p).elim) id
+  · rintro ⟨a,m,h⟩
+    exact ⟨a,generator rs a m,h⟩
+end Rel
+
+namespace Rel
+variable {α : Type u} (rs : Set (Rel α))
+
+-- Without any decidability: no strict separation is created from a uniform family.
+theorem preserves_agreement (x y : α) :
+    Same (opens rs) x y ↔ Same rs x y := by
+  constructor
+  · exact fun h r m => h r (generator rs r m)
+  · intro h r m
+    exact ⟨upward rs r m x y (fun a k => (h a k).mp),
+      upward rs r m y x (fun a k => (h a k).mpr)⟩
+
+-- Compare profiles up to agreement. Equality of classes is the only quotient step.
+def classes : Setoid α := ⟨Same rs, same_equiv rs⟩
+abbrev Point := Quotient (classes rs)
+def point (x : α) : Point rs := Quotient.mk (classes rs) x
+def precedes (a b : Point rs) : Prop :=
+  ∀ x y, point rs x = a → point rs y = b → Below rs x y
+theorem on_points (x y : α) : precedes rs (point rs x) (point rs y) ↔ Below rs x y := by
+  constructor
+  · exact fun h => h x y rfl rfl
+  · intro h u v eu ev r m p
+    have a : Same rs u x := Quotient.exact eu
+    have b : Same rs v y := Quotient.exact ev
+    exact (b r m).mpr (h r m ((a r m).mp p))
+theorem class_order :
+    (∀ a, precedes rs a a) ∧
+    (∀ a b c, precedes rs a b → precedes rs b c → precedes rs a c) ∧
+    (∀ a b, precedes rs a b → precedes rs b a → a = b) := by
+  refine ⟨?_,?_,?_⟩
+  · intro a
+    refine Quotient.inductionOn a (fun x => ?_)
+    exact (on_points rs x x).mpr (below_refl rs x)
+  · intro a b c h k x z ex ez
+    obtain ⟨y,ey⟩ := Quotient.exists_rep b
+    exact below_trans rs (h x y ex ey) (k y z ey ez)
+  · intro a b h k
+    obtain ⟨x,ex⟩ := Quotient.exists_rep a
+    obtain ⟨y,ey⟩ := Quotient.exists_rep b
+    have s : Same rs x y := fun r m =>
+      ⟨h x y ex ey r m,k y x ey ex r m⟩
+    exact ex.symm.trans ((Quotient.sound (s := classes rs) (a := x) (b := y) s).trans ey)
+
+-- An ordinary indexed choice function can be supplied as data.
+theorem choose_given (pick : {r // r ∈ rs} → α)
+    (ok : ∀ r : {r // r ∈ rs}, r.val.holds (pick r)) : AC rs :=
+  fun _ => ⟨pick,ok⟩
+end Rel
+
+-- Stratified language. The derived level n+1 consists of predicates on level n.
+namespace Guard
+def Level (α : Type u) : Nat → Type u
+  | 0 => α
+  | n+1 => Rel (Level α n)
+variable {α : Type u} {n : Nat}
+def eval (r : Level α (n+1)) (x : Level α n) : Prop :=
+  Rel.holds (α := Level α n) r x
+def reenter (p : Level α n → Prop) : Level α (n+1) :=
+  (⟨p⟩ : Rel (Level α n))
+theorem eval_reenter (p : Level α n → Prop) (x : Level α n) :
+    eval (α := α) (n := n) (reenter (α := α) (n := n) p) x ↔ p x := Iff.rfl
+
+-- Example: a relation about relations can test observability at a chosen point.
+def testsAt (x : α) : Level α 2 :=
+  reenter (α := α) (n := 1) (fun r => eval (α := α) (n := 0) r x)
+theorem reflected (x : α) (r : Rel α) :
+    eval (α := α) (n := 1) (testsAt x) r ↔ r.holds x := Iff.rfl
+theorem strict (k : Nat) : k+1 ≠ k := Nat.succ_ne_self k
+
+-- Even with a user-supplied same-level membership relation, the Russell predicate
+-- cannot be represented as a row of that very relation.
+theorem no_russell (mem : α → α → Prop) :
+    ¬ ∃ r, ∀ x, mem x r ↔ ¬ mem x x := by
+  rintro ⟨r,h⟩
+  have nmem : ¬ mem r r := fun p => (h r).mp p p
+  exact nmem ((h r).mpr nmem)
+end Guard
+#print axioms Guard.no_russell
+#print axioms Guard.reflected
+#print axioms Rel.generated
+#print axioms Rel.order_preserved
+#print axioms Rel.nontrivial_iff
+#print axioms Rel.class_order
+
+namespace Rel
+variable {α : Type u}
+-- A perspective is a family of tests. This is a derived three-place relation.
+def Seen (rs : Set (Rel α)) (r : Rel α) (x : α) := r ∈ rs ∧ r.holds x
+theorem seen_iff (rs : Set (Rel α)) (x : α) :
+    Observable rs x ↔ ∃ r, Seen rs r x := Iff.rfl
+theorem perspective_matters :
+    Seen (full Bool) (single true) true ∧
+    ¬ Seen (uniform Bool) (single true) true ∧
+    Observable (uniform Bool) true := by
+  refine ⟨⟨True.intro,rfl⟩,?_,(gap true).1⟩
+  intro h
+  have e : false = true := (h.1 true false).mp h.2
+  cases e
+
+-- Predicate on predicates encodes precisely the family membership test.
+def asTest (rs : Set (Rel α)) : Rel (Rel α) := ⟨fun r => r ∈ rs⟩
+theorem two_evaluations (rs : Set (Rel α)) (r : Rel α) (x : α) :
+    Seen rs r x ↔ (asTest rs).holds r ∧ r.holds x := Iff.rfl
+end Rel
+#print axioms Rel.perspective_matters
+#print axioms Rel.two_evaluations
+
+-- Regression check: self-application must fail, ordinary evaluation must work.
+example {α : Type u} (r : Guard.Level α 1) (x : Guard.Level α 0) : Prop := by
+  fail_if_success exact Guard.eval (α := α) (n := 0) r r
+  exact Guard.eval (α := α) (n := 0) r x
+
+namespace Audit
+variable {α : Type u}
+def pack (rs : Set (Rel α)) : Rel (Rel α × α) :=
+  ⟨fun z => Rel.Seen rs z.1 z.2⟩
+theorem packed (rs : Set (Rel α)) (r : Rel α) (x : α) :
+    (pack rs).holds (r,x) ↔ Rel.Seen rs r x := Iff.rfl
+-- Packing the entire input is lossless. Packing only the positive answers
+-- can erase the membership of a test that is always false.
+def never (α : Type u) : Rel α := ⟨fun _ => False⟩
+def noneR (α : Type u) : Set (Rel α) := {_r | False}
+def oneR (α : Type u) : Set (Rel α) := {r | r = never α}
+theorem missing_test :
+    never α ∈ oneR α ∧ never α ∉ noneR α ∧
+    ∀ z, (pack (oneR α)).holds z ↔ (pack (noneR α)).holds z := by
+  refine ⟨rfl,fun h => h,?_⟩
+  rintro ⟨r,x⟩
+  constructor
+  · rintro ⟨m,p⟩
+    change r = never α at m
+    cases m
+    exact False.elim p
+  · exact fun h => False.elim h.1
+
+-- Encoding a relation via a point permits positive self-membership.
+def decode (b : Bool) : Rel Bool := Rel.single b
+theorem coded_self (b : Bool) : (decode b).holds b := rfl
+-- A decoder always misses its own negative diagonal, even constructively.
+theorem missed (f : α → Rel α) :
+    ∃ p : Rel α, ∀ a, ¬ (∀ x, (f a).holds x ↔ p.holds x) := by
+  refine ⟨⟨fun x => ¬ (f x).holds x⟩,?_⟩
+  intro a h
+  have nh : ¬ (f a).holds a := fun t => (h a).mp t t
+  exact nh ((h a).mpr nh)
+end Audit
+#print axioms Audit.missing_test
+#print axioms Audit.missed
+#print axioms Audit.coded_self
+
+namespace Audit
+variable {α : Type u}
+-- Retain availability separately from a positive result.
+def record (rs : Set (Rel α)) : Rel (Rel α × Option α) :=
+  ⟨fun z => match z.2 with
+    | none => z.1 ∈ rs
+    | some x => Rel.Seen rs z.1 x⟩
+theorem recover (rs : Set (Rel α)) (r : Rel α) :
+    ((record rs).holds (r,none) ↔ r ∈ rs) ∧
+    ∀ x, (record rs).holds (r,some x) ↔ Rel.Seen rs r x :=
+  ⟨Iff.rfl,fun _ => Iff.rfl⟩
+end Audit
+#print axioms Audit.recover

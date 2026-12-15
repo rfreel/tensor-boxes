@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can a perspective generate?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#172e33;font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:clamp(16px,4vw,42px)}h1,h2{font:normal clamp(34px,5vw,52px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:12px 0}h2{font-size:27px}p{margin:12px 0}small,output,.tag{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#17635b}.fig{background:#102f36;color:#f7f6ef;margin:22px 0;padding:16px 18px;border-radius:10px}.fig small,.fig output{color:#85dfd3}.row{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}svg{width:100%;max-height:337px;display:block;touch-action:pan-y}svg text{font:600 17px system-ui,sans-serif;fill:white}button{cursor:pointer;font:inherit;font-size:14px;border:1px solid #497379;background:transparent;color:white;min-height:42px;border-radius:6px;padding:5px 10px}button:hover,button:focus-visible{background:#275860}input{width:100%;accent-color:#fdba77;margin:2px 0;height:32px;cursor:pointer}#result{color:#ffc084;font-size:21px}table{font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:center;width:100%;margin:1em 0}td,th{padding:7px;border-bottom:1px solid #c0cbc5}th:first-child{text-align:left}details{margin-top:17px;border-top:1px solid #b9c8bc;padding-top:14px}summary{cursor:pointer;font-weight:600}pre{font:14px/1.5 monospace;white-space:pre-wrap;color:#063e38}#readout{font-size:15px;color:#cae3e2;min-height:46px}.proof{font:17px/1.55 Georgia,serif}code{font-size:.94em}a{color:#18635b}
+</style><main>
+<small>distinction / relation / perspective</small>
+<h1>What can a perspective generate?</h1>
+<p>Two yes-or-no questions locate four states. A third asks whether the first two answers differ. Change the weight of that comparison to see the square open into a tetrahedron.</p>
+<div class="fig">
+<div class="row"><small id="shape"></small><strong id="result"></strong></div>
+<svg viewBox="0 0 420 314" role="img" aria-label="Four states in perspective coordinates. A and D agree on both answers internally. B and C each have two different answers." id="plot"></svg>
+<div class="row"><label for="scale">weight of disagreement</label><output id="pct" for="scale"></output></div>
+<input id="scale" type="range" min="0" max="100" value="0">
+<div class="row"><button id="flat">square</button><button id="turn">turn view</button><button id="full">tetrahedron</button></div>
+<p id="readout" aria-live="polite"></p></div>
+<h2>What changes?</h2>
+<table><thead><tr><th>view</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+<tr><th>first</th><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><th>second</th><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr id="third"><th>disagree × weight</th><td>0</td><td id="b"></td><td id="c"></td><td>0</td></tr></tbody></table>
+<p>Every corner already has a unique address. The extra view compares the answers at each corner. It uses no new observations. It adds a rule for combining them.</p>
+<p>Turning the drawing only changes the camera. The slider changes which distinctions the operator can use. A tiny positive weight suffices in exact arithmetic. A noisy observer may struggle to detect it.</p>
+<details open><summary>The operator and its limit</summary>
+<p>For each view p, subtract its answer at j from its answer at i. These differences form one matrix per view. Together they make a tensor.</p>
+<pre>T[p,i,j] = m[p,i] − m[p,j]
+(XY)[i,j] = ∑ₖ X[i,k] Y[k,j]</pre>
+<p>Allow finite real linear combinations of products of one or more such matrices. Re-entry here means that the result of a linear operation can become the next input. We supply linearity, the state basis, and the rule for composition.</p>
+<p>At zero weight the vector h = (1, −1, −1, 1) compares the two diagonals. Both matrices send h to zero. Every allowed product therefore sends h to zero, as does every sum. The disagreement matrix sends it to (2, 2, 2, 2). That proves the limit at every depth.</p>
+<p>We can compute disagreement outside this calculus as |first − second| at each state. Once available as a view it supplies the missing direction.</p></details>
+<details><summary>Why the guarantee holds</summary>
+<div class="proof">
+<p>Take n ≥ 3 states and any real views. All n × n real matrices are obtainable exactly when the state profiles are affinely independent. Equivalently, the rows of answers together with a row of ones must span ℝⁿ.</p>
+<p>If they fail to span, a nonzero vector perpendicular to every row and to the ones is killed by every matrix Tₚ = mₚ 1ᵀ − 1 mₚᵀ. Products and sums cannot recover that direction.</p>
+<p>If they span, choose an orthonormal basis with e₀ along the all-ones vector. The centered views span all the other directions. By taking linear combinations we get Jᵢ = Eᵢ₀ − E₀ᵢ for each i &gt; 0. Here Eᵢⱼ is a single-entry matrix in this basis.</p>
+<p>For distinct positive i and j, JᵢJⱼ = −Eᵢⱼ. Both directions exist because n ≥ 3. Multiplying EᵢⱼEⱼᵢ gives Eᵢᵢ. Then EᵢᵢJᵢ and −JᵢEᵢᵢ give Eᵢ₀ and E₀ᵢ. The product E₀ᵢEᵢ₀ gives E₀₀. These entries span every matrix.</p>
+<p>With just two states, every difference matrix is proportional to one skew matrix, whose square is proportional to the identity. This gives at most two independent matrices. The theorem concerns expressive power. Selecting a true relation needs evidence.</p></div></details>
+<details><summary>Replay the finite checks</summary>
+<p>The check enumerates every subset of nonconstant binary views on four labeled states, counting a view and its complement once. It grows the product space until its dimension stops changing and compares it with the geometric prediction. Elimination uses exact arithmetic modulo 1009. For these small integer matrices, an independent rational calculation was also run during preparation.</p>
+<pre id="log"></pre></details>
+</main><script>
+const el=id=>document.getElementById(id), seq=n=>Array.from({length:n},(_,i)=>i), n=4, I=seq(n);
+const T=m=>I.flatMap(i=>I.map(j=>m[i]-m[j]));
+const mod=x=>((x%1009)+1009)%1009;
+function add(b,v){
+ let a=v.map(mod);for(let i=0;i<a.length;i++){
+ if(!a[i])continue;
+ if(!b[i]){b[i]=a;return true}
+ let t=a[i],s=b[i][i]; for(let j=i;j<a.length;j++)a[j]=mod(a[j]*s-b[i][j]*t)
+ }return false
+}
+function product(x,y){return I.flatMap(i=>I.map(j=>mod(I.reduce((s,k)=>s+x[4*i+k]*y[4*k+j],0))))}
+function check(M){
+ let B=[],W=[],Q=[],G=M.map(T);
+ add(W,[1,1,1,1]);M.forEach(m=>add(W,m));
+ for(let x of G)if(add(B,x))Q.push(x);
+ for(let x of Q)for(let y of G){let c=product(x,y);if(add(B,c))Q.push(c)}
+ let r=W.filter(Boolean).length-1;
+ if(Q.length!==(r===0?0:r===1?2:(r+1)**2))throw Error('Dimension mismatch');
+ return Q.length
+}
+const marks=seq(7).map(k=>I.map(i=>(k+1)>>(3-i)&1));
+const counts={};for(let s=0;s<128;s++){const d=check(marks.filter((_,i)=>s>>i&1));counts[d]=(counts[d]||0)+1}
+el('log').textContent=Object.entries(counts).map(([d,num])=>num+(num===1?" family generates dimension ":" families generate dimension ")+d).join('\n')+'\nAll 128 comparisons passed.';
+let angle=-.18;
+function draw(){
+ const raw=+el('scale').value,w=raw/100, answer=[0,w,w,0], M=[[0,1,0,1],[0,0,1,1],answer], dim=check([M[0],M[1],[0,raw,raw,0]]);
+ el('shape').textContent=w===0?'square':w===1?'regular tetrahedron':'lifted square';
+ el('pct').textContent=raw+'%';el('result').textContent=dim+' / 16 patterns';
+ el('b').textContent=el('c').textContent=w;el('third').style.color=w?'#116559':'#646965';
+ el('readout').textContent=w?'All 16 independent matrix entries can be generated. The new view separates the two diagonals.':'The four states are distinct. Only 9 independent matrix patterns can be generated. The diagonal comparison is missing.';
+ const c=Math.cos(angle),s=Math.sin(angle),v=.52,proj=I.map(i=>{
+ let [x,y,z]=M.map((m,j)=>m[i]-(j===2?w/2:.5)),u=x*c-y*s,t=x*s+y*c;
+ return [210+144*u,157+144*(t*Math.cos(v)-z*Math.sin(v)),t*Math.sin(v)+z*Math.cos(v)]});
+ let svg='';
+ for(let [i,j] of [[0,3],[1,2],[0,1],[1,3],[3,2],[2,0]]){
+ let [x,y]=proj[i],[a,b]=proj[j],diag=i+j===3;
+ svg+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+(diag?'#ffbc79':'#74ddcb')+'" stroke-width="'+(diag?1.9:2.4)+'" '+(diag&&!w?'stroke-dasharray="5 6"':'')+'/>';
+ }
+ for(let i of I.slice().sort((a,b)=>proj[a][2]-proj[b][2])){
+ let [x,y]=proj[i],dx=x-210,dy=y-157,r=Math.max(1,Math.hypot(dx,dy));
+ svg+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(i===1||i===2?'#ffbc79':'#74ddcb')+'" stroke="#102f36" stroke-width="2"/><text text-anchor="middle" x="'+(x+dx/r*23)+'" y="'+(y+dy/r*23+6)+'">'+'ABCD'[i]+'</text>'
+ }el('plot').innerHTML=svg;
+}
+el('scale').oninput=draw;el('full').onclick=()=>{el('scale').value=100;draw()};el('flat').onclick=()=>{el('scale').value=0;draw()};el('turn').onclick=()=>{angle+=Math.PI/2;draw()};draw()
+</script></html>

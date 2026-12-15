@@ -1,0 +1,38 @@
++-------------- one boundary -------------+
+|       outside      |      inside        |
+|       start o------|------>o            |
+|                    |       |            |
+|         end o<-----|-------+            |
+|                    |                    |
+|          cross, then cross back         |
++-----------------------------------------+
+
++--------- perspective: position ---------+
+|               which side?               |
+|                                         |
+|          outside    |    inside         |
+|               distinction               |
+|                                         |
+|  start -------- same side -------- end  |
+|                 relation                |
++-----------------------------------------+
+
++---------- perspective: history ---------+
+|         which way did we cross?         |
+|                                         |
+|         entering    |    leaving        |
+|               distinction               |
+|                                         |
+|  entering ------ before ------ leaving  |
+|                 relation                |
++-----------------------------------------+
+
++---------------- re-entry ---------------+
+|  what does this view leave out?         |
+|       |                                 |
+|       v                                 |
+|  include the question in its own view   |
+|       |                                 |
+|       v                                 |
+|  what does this question leave out?     |
++-----------------------------------------+
