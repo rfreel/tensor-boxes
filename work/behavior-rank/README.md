@@ -5,6 +5,10 @@ The existing [solver](../../core/quotient/symbolic.py) already distinguishes sta
 entire future behavior. Here the encoder, sensor and actions stay as binary masks even
 when the number of different behaviors rules out a table.
 
+For a unit rotation, [the cyclic sensor theorem](cyclic/README.md) computes
+the exact width by polynomial GCD and tests which hidden parities are
+recoverable. See the [Lean and native C results](cyclic/RESULTS.md).
+
 ## The shortest counterexample
 
 Take the [six original configurations](../../core/quotient/demo.py). Both

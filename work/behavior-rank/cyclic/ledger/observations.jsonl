@@ -1,0 +1,3 @@
+{"attempt":1,"kind":"draft","note":"Missing ZMod field instance, ambiguous algebra map, modulus rewrite. No theorem accepted."}
+{"attempt":2,"kind":"draft","note":"Lean passed rank and recovery. Extending the target to the dual restriction code."}
+{"attempt":3,"kind":"draft","note":"Rank, recovery, onto, equality of codes, injection lower bound and width passed on Lean 4.37.1."}

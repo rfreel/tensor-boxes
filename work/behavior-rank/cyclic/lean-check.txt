@@ -1,0 +1,9 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Cyclic.cyclic_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.single_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.same_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rejected false recovery criterion
