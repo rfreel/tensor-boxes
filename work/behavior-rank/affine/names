@@ -1,0 +1,17 @@
+BehaviorRank.fromProbes
+BehaviorRank.Affine.affExt
+BehaviorRank.Affine.checks_iff
+BehaviorRank.Affine.sound
+BehaviorRank.Affine.lower
+BehaviorRank.Affine.sharp
+BehaviorRank.Affine.complete
+BehaviorRank.Affine.Packed.columnsSpec
+BehaviorRank.Affine.Packed.verify_iff
+BehaviorRank.Affine.Packed.agree
+BehaviorRank.Affine.Packed.accepted
+BehaviorRank.Affine.Packed.exists_iff
+BehaviorRank.Affine.states
+BehaviorRank.Affine.Boundary.minimal
+BehaviorRank.Affine.Boundary.impossible
+BehaviorRank.Affine.Masks.represent
+BehaviorRank.Affine.Masks.exactWidth
