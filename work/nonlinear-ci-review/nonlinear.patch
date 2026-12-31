@@ -1,0 +1,82 @@
+--- a/.github/workflows/tensor-contract.yml
++++ b/.github/workflows/tensor-contract.yml
+@@ -56,6 +56,79 @@
+           echo "REBUILT=$RUNNER_TEMP/checkers" >> "$GITHUB_ENV"
+       - name: Require every mechanical gate
+         run: bash tensor/v1/ci.sh "$RUNNER_TEMP/evidence"
++      - name: Verify pinned nonlinear proofs and all 4096 unary machines
++        shell: bash
++        run: |
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          src=$(mktemp -d)
++          out="$RUNNER_TEMP/evidence/nonlinear"
++          pins="$src/inputs"
++          cat > "$pins" <<'PINS'
++          a3262fc6372d577b3cc69304054e1cb88036f589247a712fe8b22797e7c38f62  core/lean/Solution.lean
++          a792fdf55ae32647200efcdaae08c5227f15b59a3a20590508b574e90096b2a0  core/lean/Spec.lean
++          4c9c63aee2411eeb8f2bc6f22eaed46051629794254165df35daff11bcdf550b  tensor/v1/Challenge.lean
++          4c0f713b24af94b782159b6da9287fb406120929e321d335e331aeae25508d78  tensor/v1/Goals.lean
++          d99e72e9b6fc5d009958584d51cbb908459b3cd9c1246b83342b4d5c29131128  tensor/v1/ROOT
++          318beb0f520babde4fc82a63fa11727845613a2b850c982581225d1bc272385b  tensor/v1/build-checkers.sh
++          4d59a34f46e82d9d2f8f59810a39bec9faacb41beee793263db4e22ff410949f  tensor/v1/build.py
++          8cc425cefd729cfdb0d38e16b9b71e1bf9c415d009f0b443e3ffa7dfba2515f1  tensor/v1/comparator.json
++          0669f33c6543b236faed944c8bbfdc33e134d0a4f4ebbb42cbda9c841abc977e  tensor/v1/extras
++          db2432c7777f7715953d481f908a8919cf73a9368f67b3e844a3e79faa4d1a4b  tensor/v1/freeze.sha256
++          85969df365ab7f676d1a355a1c986a32bbf333e77dd6664b7a59d7f39752ba12  tensor/v1/isolate.sh
++          8293f2013e7fc5ff6f82b42ba1a30468472545f1037c2900cdc9daa571d7f1e2  tensor/v1/lake-manifest.json
++          870dc4b18ac43200fd32b49b7435bfb0d01200ca4419e384667ff9fdd24053aa  tensor/v1/lakefile.toml
++          4d10c110b08834d36f8a86de6d74367cbeee54644f49f68d56c80fa241804697  tensor/v1/lean4lean.patch
++          60b923b7d7a2aeaa1d4d7230dcc3381951e0f125cd1c7fcb139109e9cda913c4  tensor/v1/nano.json
++          1e9d7e707ae908aaf38e465678d642c1f847507226d3f181dd77c19d8fe92299  tensor/v1/nanoda.patch
++          3450c4920dfb3922aa91b0e5e9d4416d7426846701c2e2dd8ce243ed746d1ed7  tensor/v1/reference_v2/Challenge.lean
++          3674c98f2543090fba10598b724297e000f6b54589ac73c6939dc83cac8dd590  tensor/v1/replay.py
++          0f86e53acb982de233093a9b3ce705def38823a10e0d0423397b0d2960a3410c  tensor/v1/src/Five.lean
++          eceefdf0c81cf01f1e9526e5ded2e85015799e683abf724373cd3797ce6cc307  tensor/v1/src/Gate.lean
++          47cfa2cffa3be0406731e9d13163c9274c9abb451a5592f5ac1c9d775b653769  tensor/v1/src/Negative.lean
++          40fd7c17949d0f3465962d156ee93de0fb921067494da612e1a6561e92a23719  tensor/v1/src/Negative.txt
++          127384a2260e649b4c46cc12d97fea633b9354cf822c6c7e4509e342a392974d  tensor/v1/src/Positive.lean
++          ad4aa04cac7f9f62d9538619f45708c550238437ad47762d8c39250c2b25f659  tensor/v1/src/Positive.txt
++          1778e09e105c7c17d0f77d0ffe839f59098e93aa54676c1e3b0fbfb45f89ddd9  work/behavior-rank/Behavior.lean
++          a28202e2ba3634b16c6c15b3a6ed8e26ff4abb24052d09d2e9d78f34b83a8f21  work/behavior-rank/affine/AffineCheck.lean
++          581978109b59239384745714402a6c64faa3f057d4e35017a7936526a5761db4  work/behavior-rank/affine/AffineCore.lean
++          4e774aa0869db73f77e3584f635d33eefb73dac7db14cdfda0e7d385edd1a213  work/behavior-rank/affine/Counting.lean
++          6183c025ccb77303594ad5d2b90dd1f21b90457dc82c5b289cb8fda98ae0ff2c  work/behavior-rank/affine/base.sha256
++          59b9cfbc699336c0b1a982c1cb56a1f8f74330f44dbb874a3595b4ec703e1908  work/behavior-rank/agreement.py
++          f5f9d7ce21d95dc5628ba5fb7eb4fbdd89f3d93b7e46606387bc7284123f04c1  work/behavior-rank/exhaustive.py
++          ec377f5d7c007d61612b8bdc86f1a63ea33ed54b0dfda1bdc4e4c3cb8597a5ac  work/behavior-rank/machine.py
++          679f26b59c57465dde6e437c25ba6ed5c9118935f7f74c057aae6a5f4bb79530  work/behavior-rank/nonlinear/Context.lean
++          8a1597442a7182aa939c3f22a0e50e860ea1b5ce52f4e72c3418e42872b80d3b  work/behavior-rank/nonlinear/Discovery.lean
++          fd1e5ee215ae84cf29ccaa29d9ac0c4e15975a10eb2a507ff360846908e717d0  work/behavior-rank/nonlinear/Examples.lean
++          5b8acd07ecaf76914ae82adeeaa4537988e3b85e52d7c6d7aebc60c6d2fb1905  work/behavior-rank/nonlinear/Nonlinear.lean
++          b9852f16d4c4b04ccbc44dcb7efa079682e69bc4b95761075cc06fc673b64434  work/behavior-rank/nonlinear/audit.py
++          8e1d3e2855f4bf228bf6e980e08592ed7de0f12a62648a3d7733e56a13dea227  work/behavior-rank/nonlinear/check.sh
++          4ad3fe2e39bbf7177dcfb17e97afcd4c3cd8b52b37d61bb0096bfa4462e843cb  work/behavior-rank/nonlinear/names
++          78177151b88dce35340071052f345f1b2ce5cfbb97d8fb099cccd90a0ed08ab3  work/behavior-rank/nonlinear/pairs.py
++          736dd7fdc94ec60ffe6f10dff83ac29dd002faf02505876fb704f31df5fb5227  work/behavior-rank/nonlinear/replay_checks.py
++          e3dad9c01ddea943e322031d4e725a5736f292c9b7c3f61fd93847b2f4bba34e  work/behavior-rank/observable.py
++          f209a4e659933000cccc53049bb20dfcb0be5b0ef60ccdd2d8e8306cb77a0218  work/behavior-rank/verify_code.py
++          PINS
++          # Materialize only reviewed regular blobs. Never execute the worktree's scripts.
++          while read -r digest path; do
++            entry=$(git ls-tree "$GITHUB_SHA" -- "$path")
++            [[ "$entry" == "100644 blob "* || "$entry" == "100755 blob "* ]]
++            mkdir -p "$src/$(dirname "$path")"
++            git cat-file blob "$GITHUB_SHA:$path" > "$src/$path"
++          done < "$pins"
++          cd "$src"
++          sha256sum --strict -c "$pins"
++          dir=work/behavior-rank/nonlinear
++          bash "$dir/check.sh" "$out"
++          LEAN_PATH="$out" "$REBUILT/bin/lean" --run "$dir/Examples.lean" |
++            tee "$out/cases.jsonl" | python3 -I "$dir/pairs.py" | tee "$out/correspondence.log"
++          sha256sum --strict -c "$pins"
++          cp "$pins" "$out/reviewed.sha256"
++          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$out/revision"
++          cd "$RUNNER_TEMP/evidence"
++          find nonlinear -type f -print0 | sort -z | xargs -0 sha256sum > nonlinear.sha256
++          sha256sum mechanical.json nonlinear.sha256 > binding.sha256
++          sha256sum -c binding.sha256
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: always()
+         with:
