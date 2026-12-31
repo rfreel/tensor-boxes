@@ -5,6 +5,12 @@ The existing [solver](../../core/quotient/symbolic.py) already distinguishes sta
 entire future behavior. Here the encoder, sensor and actions stay as binary masks even
 when the number of different behaviors rules out a table.
 
+The [general affine checker](affine/README.md) connects the four certificate
+checks to `fromProbes`. It proves that an accepted certificate exists exactly
+at the least binary width, including when competing encoders are nonlinear.
+The [pinned replay record](affine/RESULTS.md) separates Lean proofs from
+finite comparisons with Python and from the frozen bundle workflow.
+
 For a unit rotation, [the cyclic sensor theorem](cyclic/README.md) computes
 the exact width by polynomial GCD and tests which hidden parities are
 recoverable. See the [Lean and native C results](cyclic/RESULTS.md).
