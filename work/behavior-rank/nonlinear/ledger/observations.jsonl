@@ -1,0 +1,2 @@
+{"stage":"export setup","outcome":"failed","reason":"Context not yet built in fresh directory"}
+{"stage":"local frozen CI","outcome":"blocked after EACCES","reason":"nested bwrap NETLINK_ROUTE denied by host","next":"unchanged GitHub Actions workflow"}
