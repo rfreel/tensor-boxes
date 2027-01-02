@@ -49,3 +49,32 @@ jobs:
             if grep -Eq 'Sanitizer|runtime error:' "$RUNNER_TEMP/result"; then exit 1; fi
           done
           sha256sum right_diagram_kernel.c
+      - name: Fail closed on internal corruption and unavailable evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS='|' read -r defect edit; do
+            echo "Injecting $defect"
+            sed "$edit" right_diagram_kernel.c > "$RUNNER_TEMP/fault.c"
+            if cmp -s right_diagram_kernel.c "$RUNNER_TEMP/fault.c"; then exit 1; fi
+            gcc -std=c11 -Wall -Wextra -Werror -Wshadow -Wconversion -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -pedantic -O2 -fsanitize=address,undefined -DRDK_TEST_MAIN "$RUNNER_TEMP/fault.c" -lm -o "$RUNNER_TEMP/fault"
+            rc=0
+            "$RUNNER_TEMP/fault" > "$RUNNER_TEMP/output" 2>&1 || rc=$?
+            cat "$RUNNER_TEMP/output"
+            test "$rc" = 1
+            grep -q '^fail at ' "$RUNNER_TEMP/output"
+            if grep -Eq 'Sanitizer|runtime error:' "$RUNNER_TEMP/output"; then exit 1; fi
+          done <<'FAULTS'
+          glue-phase|/if(!verify_gluing_witness(v,n,q,/i\ r.best_phi[0]=-1;
+          primal|/if(!field_replay(m,n,h,b,prime,r.sol/i\ r.sol[0]=-1;
+          dual|/if(!field_replay(m,n,h,b,prime,r.cokernel_witness/i\ r.cokernel_witness[0]=-1;
+          missing-control|s/if(!controls())return U;/if(controls())return U;/
+          missing-glue-receipt|/if(!intent_validate(ir,127).*b.glue.witness_verified/i\ b.glue.witness_verified=false;
+          missing-field-receipt|/if(!intent_validate(ir,127).*b.glue.witness_verified/i\ b.code.primal_verified=false;
+          forced-fuel-stop|s/if(r->steps_used>=fuel)/if(r->steps_used>=fuel || r->steps_used==1)/
+          curvature|s/if(!same_mat(n,\&c,\&zero))return F;/if(!same_mat(n,\&c,\&zero))return T;/
+          hull-bound|s/r.hi+=2u\*scale\*/r.hi+=1u*scale*/
+          bypass-intent|s/!a->authorized_objective_change/a->authorized_objective_change/
+          FAULTS
+          git diff --exit-code
+          sha256sum right_diagram_kernel.c
