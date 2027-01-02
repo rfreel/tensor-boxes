@@ -1,0 +1,51 @@
+name: Right diagram native verification
+on:
+  push:
+    branches: ['ci/right-diagram-20270101']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      ASAN_OPTIONS: halt_on_error=1:detect_leaks=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bind revision and compile using original flags
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "$GITHUB_SHA"
+          gcc --version
+          sha256sum right_diagram_kernel.c
+          gcc -std=c11 -Wall -Wextra -Werror -Wshadow -Wconversion -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -pedantic -O2 -fsanitize=address,undefined -DRDK_TEST_MAIN right_diagram_kernel.c -lm -o right_diagram_kernel
+          ldd right_diagram_kernel | tee "$RUNNER_TEMP/libs"
+          grep -q libasan "$RUNNER_TEMP/libs"
+          grep -q libubsan "$RUNNER_TEMP/libs"
+      - name: Run instrumented controls twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./right_diagram_kernel
+          ./right_diagram_kernel
+      - name: Negative controls must fail for the intended reason
+        shell: bash
+        run: |
+          set -euo pipefail
+          for fault in 's/return a==T&&b==T?T:U;/return T;/' 's/42,-132/42,-131/' 's/if(v<2)return false;/if(v<2)return true;/'; do
+            sed "$fault" right_diagram_kernel.c > "$RUNNER_TEMP/m.c"
+            if cmp -s "$RUNNER_TEMP/m.c" right_diagram_kernel.c; then exit 1; fi
+            gcc -std=c11 -Wall -Wextra -Werror -Wshadow -Wconversion -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -pedantic -O2 -fsanitize=address,undefined -DRDK_TEST_MAIN "$RUNNER_TEMP/m.c" -lm -o "$RUNNER_TEMP/m"
+            rc=0
+            "$RUNNER_TEMP/m" > "$RUNNER_TEMP/result" 2>&1 || rc=$?
+            cat "$RUNNER_TEMP/result"
+            test "$rc" = 1
+            grep -q '^fail at ' "$RUNNER_TEMP/result"
+            if grep -Eq 'Sanitizer|runtime error:' "$RUNNER_TEMP/result"; then exit 1; fi
+          done
+          sha256sum right_diagram_kernel.c
