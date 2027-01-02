@@ -75,6 +75,39 @@ jobs:
           curvature|s/if(!same_mat(n,\&c,\&zero))return F;/if(!same_mat(n,\&c,\&zero))return T;/
           hull-bound|s/r.hi+=2u\*scale\*/r.hi+=1u*scale*/
           bypass-intent|s/!a->authorized_objective_change/a->authorized_objective_change/
+          hn-load|s/r\[i\]\.load!=/r[i].load==/
+          hn-slope|s/if(!rat_make(d,w,/if(!rat_make(d+1,w,/
+          hn-cap|s/if(cost>s->cap)/if(cost>=s->cap)/
+          hn-dependency|s/if(!(take\&no)\&\&/if((take\&no)\&\&/
+          hn-fuel|s/if(!explore(\&s,0,0))return U;/if(!explore(\&s,0,0))return T;/
           FAULTS
           git diff --exit-code
           sha256sum right_diagram_kernel.c
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check certificate and loss proof with repository Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(cat tensor/v1/lean-toolchain)" = leanprover/lean4:v4.36.0
+          sha256sum HN.lean right_diagram_kernel.c
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.zst" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.36.0-linux/bin/lean"
+          "$lean" --version
+          if grep -Ew 'sorry|admit|axiom|unsafe|native_decide' HN.lean; then exit 1; fi
+          "$lean" HN.lean | tee "$RUNNER_TEMP/axioms"
+          for name in dual_loss certificate_loss; do
+            grep -F "'HN.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/axioms"
+          done
+          sed 's/0 ≤ e.a ∧ 0 ≤ e.b ∧ e.a + e.b = e.c ∧/True ∧ True ∧ e.a + e.b = e.c ∧/' HN.lean > "$RUNNER_TEMP/Broken.lean"
+          if "$lean" "$RUNNER_TEMP/Broken.lean" > "$RUNNER_TEMP/negative" 2>&1; then exit 1; fi
+          grep 'omega could not prove' "$RUNNER_TEMP/negative"
+          echo 'PASS: missing share nonnegativity rejected'

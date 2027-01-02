@@ -471,6 +471,261 @@ static inline K3Status kernel_run(const IntentRoot *ir,const KernelInput *in,Bun
  if(!intent_validate(ir,127)||!b.glue.witness_verified||!b.code.primal_verified)return U;
  *out=b;return T;
 }
+
+/* Finite HN graph adapter. Stack storage. Integral costs and nonnegative
+ * per-item benefits via loops. Solver and replay always use the same graph. */
+#define HN_V 16
+#define HN_E 64
+typedef i128 Z;
+typedef Rat hn_rat;
+typedef enum {HN_OK,HN_ERR_INVALID,HN_ERR_RANGE,HN_ERR_CERTIFICATE} hn_status;
+typedef struct {size_t u,v;int64_t weight;} hn_edge;
+typedef struct {size_t n_verts,n_edges;const int64_t *vert_weights;const hn_edge *edges;} hn_graph;
+typedef struct {
+ size_t n_verts,n_edges,n_blocks,block_of[HN_V];
+ Rat slopes[HN_V];int64_t cum_w[HN_V],cum_d[HN_V];
+ Rat alpha_u[HN_E],alpha_v[HN_E];
+} hn_filtration;
+static Z gcdz(Z a,Z b){
+ if(a<0)a=-a;
+ while(b){Z t=a%b;a=b;b=t;}
+ return a;
+}
+static int64_t wt(const hn_graph *g,size_t i){return g->vert_weights?g->vert_weights[i]:1;}
+static hn_status input(const hn_graph *g){
+ if(!g||(g->n_edges&&!g->edges))return HN_ERR_INVALID;
+ if(g->n_verts>HN_V||g->n_edges>HN_E)return HN_ERR_RANGE;
+ Z w=0,d=0;
+ for(size_t i=0;i<g->n_verts;i++){
+  int64_t a=wt(g,i);if(a<=0)return HN_ERR_INVALID;
+  w+=a;if(w>INT64_MAX)return HN_ERR_RANGE;
+ }
+ for(size_t j=0;j<g->n_edges;j++){
+  hn_edge a=g->edges[j];if(a.u>=g->n_verts||a.v>=g->n_verts||a.weight<=0)return HN_ERR_INVALID;
+  d+=a.weight;if(d>INT64_MAX)return HN_ERR_RANGE;
+ }
+ return HN_OK;
+}
+typedef struct {size_t to,next;Z cap;} arc;
+typedef struct {size_t *head,*queue,*par,used;arc *a;} net;
+static void link_arc(net *g,size_t u,size_t v,Z cap){
+ g->a[g->used]=(arc){v,g->head[u],cap};g->head[u]=g->used++;
+ g->a[g->used]=(arc){u,g->head[v],0};g->head[v]=g->used++;
+}
+static bool path(net *g,size_t s,size_t t){
+ for(size_t i=0;i<=t;i++)g->par[i]=SIZE_MAX;
+ g->par[s]=0;g->queue[0]=s;size_t count=1;
+ for(size_t i=0;i<count;i++){
+  size_t u=g->queue[i];
+  for(size_t j=g->head[u];j!=SIZE_MAX;j=g->a[j].next){
+   size_t v=g->a[j].to;
+   if(g->par[v]!=SIZE_MAX||!g->a[j].cap)continue;
+   g->par[v]=j;g->queue[count++]=v;
+   if(v==t)return true;
+  }
+ }
+ return false;
+}
+/* Current ordered partition. A deficient flow splits block k by
+   residual reachability. A saturated flow certifies the whole block. */
+static hn_status refine(const hn_graph *g,hn_filtration *f,net *h,size_t k,bool *split){
+ size_t n=g->n_verts,m=g->n_edges,s=n+m,t=s+1,*b=f->block_of;
+ int64_t w=0,d=0;
+ for(size_t i=0;i<n;i++)if(b[i]==k)w+=wt(g,i);
+ for(size_t j=0;j<m;j++){
+  hn_edge e=g->edges[j];
+  if((b[e.u]>b[e.v]?b[e.u]:b[e.v])==k)d+=e.weight;
+ }
+ if(!w)return HN_ERR_CERTIFICATE;
+ for(size_t i=0;i<=t;i++)h->head[i]=SIZE_MAX;
+ h->used=0;Z total=(Z)d*w,remain=total;
+ for(size_t i=0;i<n;i++)if(b[i]==k)link_arc(h,i,t,(Z)d*wt(g,i));
+ for(size_t j=0;j<m;j++){
+  hn_edge e=g->edges[j];
+  if((b[e.u]>b[e.v]?b[e.u]:b[e.v])!=k)continue;
+  link_arc(h,s,n+j,(Z)e.weight*w);
+  if(b[e.u]==k)link_arc(h,n+j,e.u,total+1);
+  if(b[e.v]==k&&e.v!=e.u)link_arc(h,n+j,e.v,total+1);
+ }
+ while(remain&&path(h,s,t)){
+  Z delta=remain;
+  for(size_t i=t;i!=s;){
+   size_t j=h->par[i];if(h->a[j].cap<delta)delta=h->a[j].cap;
+   i=h->a[j^1u].to;
+  }
+  for(size_t i=t;i!=s;){
+   size_t j=h->par[i];h->a[j].cap-=delta;h->a[j^1u].cap+=delta;i=h->a[j^1u].to;
+  }
+  remain-=delta;
+ }
+ *split=remain!=0;
+ if(*split){
+  if(f->n_blocks>=n)return HN_ERR_CERTIFICATE;
+  size_t yes=0,no=0;
+  for(size_t i=0;i<n;i++)if(b[i]==k){
+   if(h->par[i]!=SIZE_MAX)yes++;else no++;
+  }
+  if(!yes||!no)return HN_ERR_CERTIFICATE;
+  for(size_t i=0;i<n;i++)if(b[i]>k||(b[i]==k&&h->par[i]==SIZE_MAX))b[i]++;
+  f->n_blocks++;return HN_OK;
+ }
+ if(!rat_make(d,w,&f->slopes[k]))return HN_ERR_RANGE;
+ f->cum_w[k]=w+(k?f->cum_w[k-1]:0);f->cum_d[k]=d+(k?f->cum_d[k-1]:0);
+ for(size_t j=0;j<m;j++)if(h->head[n+j]!=SIZE_MAX){
+  Z u=0;
+  for(size_t a=h->head[n+j];a!=SIZE_MAX;a=h->a[a].next)
+   if(h->a[a].to==g->edges[j].u)u=h->a[a^1u].cap;
+  if(!rat_make(u,w,&f->alpha_u[j])||!rat_make((Z)g->edges[j].weight*w-u,w,&f->alpha_v[j]))return HN_ERR_RANGE;
+ }
+ return HN_OK;
+}
+/* Independent replay. The running denominator is an LCM, never a float. */
+typedef struct {int64_t w,d,den;Z load;} record;
+static hn_status credit(record *v,hn_rat x){
+ Z den=(Z)v->den/gcdz(v->den,x.den)*x.den;
+ if(den>INT64_MAX)return HN_ERR_RANGE;
+ v->load=v->load*(den/v->den)+(Z)x.num*(den/x.den);
+ v->den=(int64_t)den;return HN_OK;
+}
+static hn_status hn_filtration_verify(const hn_graph *g,const hn_filtration *f){
+ hn_status e=input(g);if(e)return e;
+ size_t n=g->n_verts,m=g->n_edges;
+ if(!f||f->n_verts!=n||f->n_edges!=m||f->n_blocks>n)return HN_ERR_CERTIFICATE;
+ if(!n)return HN_OK;
+ size_t k=f->n_blocks;
+ if(!k)return HN_ERR_CERTIFICATE;
+ record r[HN_V]={0};
+ e=HN_ERR_CERTIFICATE;
+ for(size_t i=0;i<n;i++){
+  size_t j=f->block_of[i];if(j>=k)goto done;
+  r[j].w+=wt(g,i);r[i].den=1;
+ }
+ for(size_t i=0;i<m;i++){
+  hn_edge a=g->edges[i];size_t u=f->block_of[a.u],v=f->block_of[a.v];
+  hn_rat x=f->alpha_u[i],y=f->alpha_v[i];
+  if(!rat_valid(x)||!rat_valid(y)||x.num<0||y.num<0||x.den!=y.den||
+     (Z)x.num+y.num!=(Z)a.weight*x.den||(u<v&&x.num)||(v<u&&y.num))goto done;
+  r[u>v?u:v].d+=a.weight;
+  if(credit(&r[a.u],x)||credit(&r[a.v],y)){e=HN_ERR_RANGE;goto done;}
+ }
+ int64_t w=0,d=0;
+ for(size_t i=0;i<k;i++){
+  hn_rat s=f->slopes[i];w+=r[i].w;d+=r[i].d;
+  if(!r[i].w||!rat_valid(s)||(Z)s.num*r[i].w!=(Z)s.den*r[i].d||
+     (i&&!rat_lt(s,f->slopes[i-1]))||f->cum_w[i]!=w||f->cum_d[i]!=d)goto done;
+ }
+ for(size_t i=0;i<n;i++){
+  hn_rat s=f->slopes[f->block_of[i]];
+  Z y=(Z)s.num*wt(g,i),z=gcdz(y,s.den);
+  if(r[i].den%(s.den/z)||r[i].load!=(y/z)*(r[i].den/(s.den/z)))goto done;
+ }
+ e=HN_OK;
+done:return e;
+}
+
+static hn_status hn_graph_filtration(const hn_graph *g,hn_filtration *out){
+ if(!out)return HN_ERR_INVALID;
+ *out=(hn_filtration){0};
+ hn_status e=input(g);if(e||!g->n_verts)return e;
+ size_t head[HN_V+HN_E+2],queue[HN_V+HN_E+2],par[HN_V+HN_E+2];
+ arc arcs[2*HN_V+6*HN_E];
+ net h={head,queue,par,0,arcs};
+ hn_filtration f={.n_verts=g->n_verts,.n_edges=g->n_edges,.n_blocks=1};
+ for(size_t k=0;!e&&k<f.n_blocks;){
+  bool split=false;e=refine(g,&f,&h,k,&split);if(!split)k++;
+ }
+ if(!e)e=hn_filtration_verify(g,&f);
+ if(!e)*out=f;
+ return e;
+}
+typedef struct {uint32_t mask;int64_t cost,value,upper;size_t visits;} Selection;
+typedef struct {Bundle original;hn_filtration filtration;Selection choice;} HNBundle;
+typedef struct {
+ const hn_graph *g;uint32_t needs[HN_V];int64_t cap;size_t fuel;Selection best;
+} BudgetSearch;
+static uint32_t bit_at(size_t i){return UINT32_C(1)<<i;}
+static int64_t earned(const hn_graph *g,uint32_t mask){
+ int64_t value=0;
+ for(size_t i=0;i<g->n_edges;i++){
+  hn_edge e=g->edges[i];
+  if((mask&bit_at(e.u))&&(mask&bit_at(e.v)))value+=e.weight;
+ }
+ return value;
+}
+/* Fractional HN polygon upper bound, outward rounded down for integral degree. */
+static int64_t polygon(const hn_filtration *f,int64_t cap){
+ int64_t w=0,d=0;
+ for(size_t i=0;i<f->n_blocks;i++){
+  if(f->cum_w[i]>cap)return d+(int64_t)((i128)(cap-w)*f->slopes[i].num/f->slopes[i].den);
+  w=f->cum_w[i];d=f->cum_d[i];
+ }
+ return d;
+}
+/* Branch on an undecided item. Inclusion closes all dependencies.
+ * Exclusion loses all benefits incident to excluded endpoints. */
+static bool explore(BudgetSearch *s,uint32_t yes,uint32_t no){
+ if(s->best.visits>=s->fuel)return false;
+ s->best.visits++;
+ int64_t cost=0;size_t n=s->g->n_verts,first=n;
+ for(size_t i=0;i<n;i++){
+  if(yes&bit_at(i))cost+=wt(s->g,i);
+  else if(!(no&bit_at(i))&&first==n)first=i;
+ }
+ if(cost>s->cap)return true;
+ int64_t val=earned(s->g,yes);
+ if(val>s->best.value||(val==s->best.value&&cost<s->best.cost)){
+  s->best.value=val;s->best.cost=cost;s->best.mask=yes;
+ }
+ int64_t upper=earned(s->g,~no);
+ if(upper>s->best.upper)upper=s->best.upper;
+ if(first==n||upper<s->best.value||(upper==s->best.value&&cost>=s->best.cost))return true;
+ uint32_t take=s->needs[first];
+ if(!(take&no)&&!explore(s,yes|take,no))return false;
+ return explore(s,yes,no|bit_at(first));
+}
+static K3Status solve_cap(const hn_graph *g,const hn_filtration *f,const uint32_t *needs,
+                         int64_t cap,size_t fuel,Selection *out){
+ if(!out)return F;
+ *out=(Selection){0};
+ if(cap<0||!g)return F;
+ if(hn_filtration_verify(g,f)!=HN_OK)return U;
+ BudgetSearch s={.g=g,.cap=cap,.fuel=fuel<RDK_CAP?fuel:RDK_CAP};
+ size_t n=g->n_verts;
+ for(size_t i=0;i<n;i++){
+  s.needs[i]=(needs?needs[i]:0)|bit_at(i);
+  if(s.needs[i]>>n)return F;
+ }
+ for(size_t j=0;j<n;j++)for(size_t i=0;i<n;i++)
+  if(s.needs[i]&bit_at(j))s.needs[i]|=s.needs[j];
+ s.best.upper=polygon(f,cap);
+ if(!explore(&s,0,0))return U;
+ if(s.best.value>s.best.upper||s.best.value!=earned(g,s.best.mask))return U;
+ int64_t cost=0;
+ for(size_t i=0;i<n;i++)if(s.best.mask&bit_at(i)){
+  if(needs&&(needs[i]&~s.best.mask))return U;
+  cost+=wt(g,i);
+ }
+ if(cost!=s.best.cost||cost>cap)return U;
+ *out=s.best;return T;
+}
+/* The original gate stays mandatory. The cap prices the supplied graph only.
+ * Caller owns valid arrays and disjoint output as in kernel_run. */
+static inline K3Status kernel_run_hn(const IntentRoot *ir,const KernelInput *in,
+ const hn_graph *g,const uint32_t *needs,int64_t cap,size_t fuel,HNBundle *out){
+ if(!out)return F;
+ *out=(HNBundle){0};
+ HNBundle temp={0};
+ K3Status status=kernel_run(ir,in,&temp.original);
+ if(status!=T)return status;
+ if(!g||!g->n_verts)return F;
+ hn_status e=hn_graph_filtration(g,&temp.filtration);
+ if(e!=HN_OK)return e==HN_ERR_INVALID?F:U;
+ status=solve_cap(g,&temp.filtration,needs,cap,fuel,&temp.choice);
+ if(status!=T)return status;
+ if(!intent_validate(ir,INV_EXEMPLAR_ALL))return F;
+ *out=temp;return T;
+}
+
 #ifdef RDK_TEST_MAIN
 #define TEST(expr) do {if(!(expr)){fprintf(stderr,"fail at %d: %s\n",__LINE__,#expr);return 1;}}while(0)
 static int adversarial(void){
@@ -617,7 +872,126 @@ static int limits_suite(void){
  TEST(verify_flat(&ir,3,&x,&y,&z,w)==T);
  return 0;
 }
+#include <inttypes.h>
+#include <assert.h>
+#include <stdlib.h>
+#define REQUIRE(expr) do {if(!(expr)){fprintf(stderr,"fail at %d: %s\n",__LINE__,#expr);exit(1);}}while(0)
+#ifdef NDEBUG
+#error "test assertions must run"
+#endif
+static const int64_t costs[]={9749,14880,9629,19272,12298,103,12062,2896,3961,12904,7949,19930,15145,13004,15845};
+static const hn_edge edges[]={{1,4,1},{2,13,1},{3,9,1},{5,2,1},{5,8,1},{6,1,1},{7,11,1},{7,6,1},{8,13,1},{8,7,1},{9,0,1},{10,3,1},{11,14,1},{12,10,1},{13,11,1},{13,12,1},{14,1,1},{14,10,1}};
+static const char *names[]={"ConvexAnalysis","Degree","FiniteProducts","HarderNarasimhanSteps","Height","Main","Morphism","MorphismSlopes","Packing","RankDegreeLattice","StepsUnderIsomorphisms","SubquotientSlopes","TensorSlopes","TensorSlopes02","TwistedSlopes"};
+static unsigned count;
+static size_t queries;
+static int64_t vertex(const hn_graph *g,size_t i){return g->vert_weights?g->vert_weights[i]:1;}
+static void compare(const hn_graph *g,const hn_filtration *f,int64_t p,int64_t q){
+ int64_t best=0;unsigned largest=0,actual=0;
+ for(unsigned mask=0;mask<(1u<<g->n_verts);mask++){
+  int64_t value=0;
+  for(size_t i=0;i<g->n_verts;i++)if(mask&(1u<<i))value-=p*vertex(g,i);
+  for(size_t j=0;j<g->n_edges;j++){
+   hn_edge a=g->edges[j];
+   if((mask&(1u<<a.u))&&(mask&(1u<<a.v)))value+=q*a.weight;
+  }
+  if(value>best){best=value;largest=mask;}else if(value==best)largest|=mask;
+ }
+ for(size_t i=0;i<g->n_verts;i++){
+  hn_rat s=f->slopes[f->block_of[i]];
+  if(s.num*q>=s.den*p)actual|=1u<<i;
+ }
+ REQUIRE(actual==largest);queries++;
+}
+static void exercise(const hn_graph *g,bool print){
+ hn_filtration f={0};REQUIRE(hn_graph_filtration(g,&f)==HN_OK);
+ REQUIRE(hn_filtration_verify(g,&f)==HN_OK);count++;
+ compare(g,&f,-1,1);
+ for(size_t i=0;i<f.n_blocks;i++){
+  hn_rat s=f.slopes[i],t=i?f.slopes[i-1]:(hn_rat){s.num+1,s.den};
+  compare(g,&f,s.num,s.den);compare(g,&f,s.num+t.num,s.den+t.den);
+  if(print){
+   printf("%" PRId64 "/%" PRId64 " bytes=%" PRId64 " internal=%" PRId64,s.num,s.den,f.cum_w[i],f.cum_d[i]);
+   for(size_t j=0;j<g->n_verts;j++)if(f.block_of[j]==i)printf(" %s",names[j]);
+   puts("");
+  }
+  f.slopes[i].num++;REQUIRE(hn_filtration_verify(g,&f)==HN_ERR_CERTIFICATE);f.slopes[i]=s;
+  f.cum_w[i]++;REQUIRE(hn_filtration_verify(g,&f)==HN_ERR_CERTIFICATE);f.cum_w[i]--;
+  f.cum_d[i]++;REQUIRE(hn_filtration_verify(g,&f)==HN_ERR_CERTIFICATE);f.cum_d[i]--;
+ }
+ if(g->n_edges){
+  hn_rat a=f.alpha_u[0];f.alpha_u[0].num=-1;
+  REQUIRE(hn_filtration_verify(g,&f)==HN_ERR_CERTIFICATE);f.alpha_u[0]=a;
+ }
+ if(f.n_verts){
+  f.block_of[0]=f.n_blocks;REQUIRE(hn_filtration_verify(g,&f)==HN_ERR_CERTIFICATE);
+ }
+}
+static void budget_oracle(const hn_graph *g,const uint32_t *deps,int64_t limit){
+ hn_filtration f={0};Selection got={0};int64_t best=0,mincost=0;
+ REQUIRE(hn_graph_filtration(g,&f)==HN_OK);
+ REQUIRE(solve_cap(g,&f,deps,limit,RDK_CAP,&got)==T);
+ for(unsigned mask=0;mask<(1u<<g->n_verts);mask++){
+  int64_t cost=0,val=0;bool ok=true;
+  for(size_t i=0;i<g->n_verts;i++)if(mask&(1u<<i)){
+   if(deps&&(deps[i]&~mask))ok=false;
+   cost+=vertex(g,i);
+  }
+  if(!ok||cost>limit)continue;
+  for(size_t j=0;j<g->n_edges;j++){
+   hn_edge e=g->edges[j];
+   if((mask&(1u<<e.u))&&(mask&(1u<<e.v)))val+=e.weight;
+  }
+  if(val>best||(val==best&&cost<mincost)){best=val;mincost=cost;}
+ }
+ REQUIRE(got.value==best&&got.cost==mincost&&got.upper>=best);
+}
+static int hn_tests(void){
+ hn_graph gln={15,18,costs,edges};exercise(&gln,true);
+ hn_edge ed[15];int64_t w[]={1,2,3,4,5,6};
+ const uint32_t require[]={2,1,0,4,8,1};
+ for(unsigned mask=0;mask<32768;mask++){
+  unsigned k=0;size_t m=0;
+  for(size_t i=0;i<6;i++)for(size_t j=0;j<i;j++){
+   if(mask&(1u<<k))ed[m++]=(hn_edge){j,i,(int64_t)(1+k%4)};
+   k++;
+  }
+  hn_graph g={6,m,w,ed};exercise(&g,false);
+  budget_oracle(&g,mask%2?require:NULL,(int64_t)((mask/2)%22));
+ }
+ hn_edge special[]={{0,0,5},{0,1,2},{1,0,4},{2,3,6}};
+ hn_graph multi={5,4,NULL,special};exercise(&multi,false);
+ hn_graph empty={0,0,NULL,NULL};exercise(&empty,false);
+ hn_filtration f={0};Selection z={0};
+ special[0].v=5;TEST(hn_graph_filtration(&multi,&f)==HN_ERR_INVALID);
+ special[0].v=0;special[0].weight=INT64_MAX;TEST(hn_graph_filtration(&multi,&f)==HN_ERR_RANGE);
+ special[0].weight=5;
+ TEST(hn_graph_filtration(&multi,&f)==HN_OK);
+ f.alpha_v[0].den=0;TEST(solve_cap(&multi,&f,NULL,3,100,&z)==U&&!z.mask);
+ uint32_t deps[15]={0};
+ for(size_t i=0;i<18;i++)deps[edges[i].u]|=bit_at(edges[i].v);
+ for(size_t i=0;i<15;i++)ed[i]=(hn_edge){i,i,1};
+ hn_graph gln_cap={15,15,costs,ed};
+ TEST(hn_graph_filtration(&gln_cap,&f)==HN_OK);
+ TEST(solve_cap(&gln_cap,&f,deps,22047,RDK_CAP,&z)==T);
+ TEST(z.value==2&&z.cost==22047&&z.mask==17);
+ TEST(solve_cap(&gln_cap,&f,deps,22047,1,&z)==U&&!z.mask);
+ TEST(solve_cap(&gln_cap,&f,deps,-1,30,&z)==F);
+ for(size_t i=0;i<15;i++)budget_oracle(&gln_cap,deps,f.cum_w[i]);
+ deps[0]=bit_at(15);TEST(solve_cap(&gln_cap,&f,deps,0,10,&z)==F);
+ hn_edge one={0,1,1};hn_graph pair={2,1,NULL,&one};
+ TEST(hn_graph_filtration(&pair,&f)==HN_OK);
+ f.alpha_u[0]=(Rat){1,1};f.alpha_v[0]=(Rat){0,1};
+ TEST(hn_filtration_verify(&pair,&f)==HN_ERR_CERTIFICATE);
+ hn_graph invalid={17,1,NULL,&one};
+ TEST(hn_graph_filtration(&invalid,&f)==HN_ERR_RANGE);
+ invalid.n_verts=2;invalid.n_edges=65;
+ TEST(hn_graph_filtration(&invalid,&f)==HN_ERR_RANGE);
+ printf("HN PASS graphs=%u thresholds=%zu cap comparisons=32783 GLN cap=22047 optimum=2\n",count,queries);
+ return 0;
+}
+
 int main(void){
+ TEST(hn_tests()==0);
  TEST(limits_suite()==0);
  TEST(adversarial()==0);
  const IntentRoot ir=intent_create_exemplar();
@@ -634,6 +1008,11 @@ int main(void){
  RatMat x,y,a;mat_zero(&x);mat_zero(&y);mat_zero(&a);
  x.m[0][1]=(Rat){2,1};y.m[1][2]=(Rat){3,1};
  KernelInput in={v,3,5,100,&h,3,5,b,5,tri,3,1000000,2,&x,&y,w,3};
+ HNBundle bundle;const hn_graph target_graph={15,18,costs,edges};
+ TEST(kernel_run_hn(&ir,&in,&target_graph,NULL,6960,RDK_CAP,&bundle)==T);
+ TEST(bundle.choice.value==2&&bundle.choice.cost==6960);
+ TEST(kernel_run_hn(&ir,&in,&target_graph,NULL,6960,0,&bundle)==U&&!bundle.original.code.primal_verified);
+ TEST(kernel_run_hn(NULL,&in,&target_graph,NULL,6960,RDK_CAP,&bundle)==F);
  Bundle out;
  TEST(kernel_run(&ir,&in,&out)==T);
  TEST(out.glue.valid_count==1&&out.glue.best_cost.num==3);
